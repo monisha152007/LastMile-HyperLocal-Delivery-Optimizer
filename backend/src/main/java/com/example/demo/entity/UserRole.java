@@ -1,3 +1,6 @@
 public enum UserRole{
-    DISPATCH
+    DISPATCH_MANAGER,
+    MERCHANT_PARTNER,
+    FIELD_COURIER,
+    PLATFORM_ADMIN
 }
