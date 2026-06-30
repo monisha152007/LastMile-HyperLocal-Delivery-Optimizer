@@ -9,6 +9,7 @@ import lombok.*;
 @Entity
 @NoArgsConstructor
 @AllArgsConstructor
+@Builder
 @Table(name = "delivery_tasks")
 public class DeliveryTask{
     @Id
@@ -26,7 +27,11 @@ public class DeliveryTask{
     @Column(columnDefinition="TEXT",nullable=false)
     private String deliveryLocation;
 
-    
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private TaskStatus status;
+
+
 
     
 
