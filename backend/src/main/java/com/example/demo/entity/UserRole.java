@@ -1,3 +1,5 @@
+package com.example.demo.entity;
+
 public enum UserRole{
     DISPATCH_MANAGER,
     MERCHANT_PARTNER,
