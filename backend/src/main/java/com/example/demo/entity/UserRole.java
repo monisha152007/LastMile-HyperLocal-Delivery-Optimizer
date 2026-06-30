@@ -4,3 +4,11 @@ public enum UserRole{
     FIELD_COURIER,
     PLATFORM_ADMIN
 }
+
+public enum TaskStatus{
+    OPEN,
+    PENDING,
+    PICKED_UP,
+    COMPLETED,
+    CANCELLED
+}
