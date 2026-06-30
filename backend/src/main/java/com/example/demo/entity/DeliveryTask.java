@@ -15,6 +15,10 @@ public class DeliveryTask{
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column()
+    @Column(unique=True,nullable=false)
+    private String parcelName;
+
+    @Column(,nullable=false)
+
 
 }
