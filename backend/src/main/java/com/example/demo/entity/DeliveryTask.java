@@ -19,6 +19,18 @@ public class DeliveryTask{
     private String parcelName;
 
     @Column(,nullable=false)
+    private String pickupLocation;
+
+    @Column(,nullable=false)
+    private String pickup;
+
+    @Column(,nullable=false)
+    private String pickupLocation;
+
+    @Column(,nullable=false)
+    private String pickupLocation;
+
+    
 
 
 }
