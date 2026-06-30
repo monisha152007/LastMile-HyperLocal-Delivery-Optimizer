@@ -2,7 +2,6 @@ package com.example.demo.entity;
 
 import jakarta.persistence.*;
 import java.util.List;
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.*;
 @Setter
 @Getter
@@ -24,5 +23,5 @@ public class MerchantStore{
 
     @ManyToOne
     @JoinColumn(name="owner_id")
-    private SystemUser courier;  
+    private SystemUser owner;  
 }
