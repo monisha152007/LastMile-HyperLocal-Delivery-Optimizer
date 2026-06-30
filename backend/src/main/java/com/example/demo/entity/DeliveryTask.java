@@ -16,16 +16,17 @@ public class DeliveryTask{
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(nullable=false)
     private String parcelName;
 
     @Column(columnDefinition="TEXT",nullable=false)
     private String pickupLocation;
 
-    @Column(nullable=false)
-    private Double packageWeightKg;
-
     @Column(columnDefinition="TEXT",nullable=false)
     private String deliveryLocation;
+
+    @Column(nullable=false)
+    private Double packageWeightKg;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
