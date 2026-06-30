@@ -22,10 +22,10 @@ public class DeliveryTask{
     private String pickupLocation;
 
     @Column(,nullable=false)
-    private String pickup;
+    private String packageWeightKg;
 
     @Column(,nullable=false)
-    private String pickupLocation;
+    private String deliveryLocation;
 
     @Column(,nullable=false)
     private String pickupLocation;
