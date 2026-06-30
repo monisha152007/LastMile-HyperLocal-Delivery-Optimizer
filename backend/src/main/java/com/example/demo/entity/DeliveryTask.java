@@ -11,8 +11,10 @@ import lombok.*;
 @AllArgsConstructor
 @Table(name = "delivery_tasks")
 public class DeliveryTask{
-     @Id
+    @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    
+
+    @Column()
+
 }
