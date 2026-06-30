@@ -17,4 +17,8 @@ public class MerchantStore{
     private Long id;
 
     @Column(nullable=false)
+    private String name;
+
+    @Column(columnDefinition="TEXT",nullable=false)
+    private String address;
 }
