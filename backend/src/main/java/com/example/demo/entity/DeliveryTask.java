@@ -34,12 +34,12 @@ public class DeliveryTask{
     @Builder.Default
     private Integer priority=1;
 
-    
+    @ManyToOne 
+    @JoinColumn(name="merchant_id")
+    private MerchantStore merchant;
 
-
-
-
-    
+    @ManyToOne
+    @JoinColumn(name="courier")  
 
 
 }
