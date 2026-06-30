@@ -15,20 +15,18 @@ public class DeliveryTask{
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(unique=True,nullable=false)
     private String parcelName;
 
-    @Column(,nullable=false)
+    @Column(columnDefinition="TEXT",nullable=false)
     private String pickupLocation;
 
-    @Column(,nullable=false)
-    private String packageWeightKg;
+    @Column(nullable=false)
+    private Double packageWeightKg;
 
-    @Column(,nullable=false)
+    @Column(columnDefinition="TEXT",nullable=false)
     private String deliveryLocation;
 
-    @Column(,nullable=false)
-    private String pickupLocation;
+    
 
     
 
