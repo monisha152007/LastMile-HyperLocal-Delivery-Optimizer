@@ -39,7 +39,8 @@ public class DeliveryTask{
     private MerchantStore merchant;
 
     @ManyToOne
-    @JoinColumn(name="courier")  
+    @JoinColumn(name="courier_id",nullable=true)
+    private SystemUser courier;  
 
 
 }
