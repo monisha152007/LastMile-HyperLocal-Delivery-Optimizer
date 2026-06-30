@@ -21,4 +21,8 @@ public class MerchantStore{
 
     @Column(columnDefinition="TEXT",nullable=false)
     private String address;
+
+    @ManyToOne
+    @JoinColumn(name="owner_id")
+    private SystemUser courier;  
 }
