@@ -31,6 +31,12 @@ public class DeliveryTask{
     @Column(nullable = false)
     private TaskStatus status;
 
+    @Builder.Default
+    private Integer priority=1;
+
+    
+
+
 
 
     
