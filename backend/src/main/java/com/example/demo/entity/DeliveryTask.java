@@ -9,4 +9,5 @@ import lombok.*;
 @Entity
 @NoArgsConstructor
 @AllArgsConstructor
-@Table(name = "deliveery")
+@Table(name = "delivery_tasks")
+public class Delivery
