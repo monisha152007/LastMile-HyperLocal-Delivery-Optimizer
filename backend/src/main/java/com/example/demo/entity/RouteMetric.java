@@ -15,15 +15,13 @@ public class RouteMetric{
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ManyToOne
-    @JoinColumn(name="task")
-    private SystemUser owner;  
+    @OneToOne
+    @JoinColumn(name="task_id")
+    private DeliveryTask task;  
 
-    @Column(nullable=false)
     private Double distanceKm;
 
-    @Column(nullable=false)
     private Integer timeTakenMinutes;
 
-    @
+    private Double efficiencyScore;
 }
