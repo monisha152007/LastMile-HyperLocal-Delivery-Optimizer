@@ -10,5 +10,4 @@ public interface RouteMetricRepository extends JpaRepository<RouteMetric, Long> 
 
     @Query("SELECT AVG(m.efficiencyScore) FROM RouteMetric m")
     Double getAverageEfficiencyScore();
-
 }
