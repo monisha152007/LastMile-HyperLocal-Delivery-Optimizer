@@ -1,2 +1,4 @@
 @Repository
-public interface Delivery
+public interface DeliveryTaskRepository extends JpaRepository<DeliveryTask,Long>{
+    List
+}
