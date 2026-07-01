@@ -1,4 +1,4 @@
 @Repository
 public interface DeliveryTaskRepository extends JpaRepository<DeliveryTask,Long>{
-    List<DeliveryTask> findByS
+    List<DeliveryTask> findByStatus(TaskStatus status);
 }
