@@ -33,6 +33,10 @@ public class TaskDispatchService {
         SystemUser courier = systemUserRepository.findById(courierId)
                 .orElseThrow(() -> new RuntimeException("Courier not found"));
 
+        if (courier.getRole() != UserRole.FIELD_COURIER) {
+            throw new RuntimeException("User is not a courier");
+        }
+
         task.setCourier(courier);
         task.setStatus(TaskStatus.PENDING);
 
@@ -54,6 +58,7 @@ public class TaskDispatchService {
     }
 
     public List<SystemUser> getAvailableCouriers() {
+
         return systemUserRepository.findAll()
                 .stream()
                 .filter(user -> user.getRole() == UserRole.FIELD_COURIER)
@@ -76,7 +81,6 @@ public class TaskDispatchService {
                         TaskStatus.PENDING,
                         TaskStatus.PICKED_UP,
                         TaskStatus.COMPLETED
-                )
-        );
+                ));
     }
 }
