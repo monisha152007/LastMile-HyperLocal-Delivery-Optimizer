@@ -7,9 +7,7 @@ import com.example.demo.entity.SystemUser;
 
 @Repository
 public interface SystemUserRepository extends JpaRepository<SystemUser, Long> {
-
     Optional<SystemUser> findByUsername(String username);
-
 }
 
 
