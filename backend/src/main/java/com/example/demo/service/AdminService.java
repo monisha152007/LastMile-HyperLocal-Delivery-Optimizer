@@ -9,7 +9,7 @@ import org.springframework.stereotype.Service;
 
 import com.example.demo.entity.DeliveryTask;
 import com.example.demo.entity.SystemUser;
-import com.example.demo.enums.TaskStatus;
+import com.example.demo.entity.TaskStatus;
 import com.example.demo.repository.DeliveryTaskRepository;
 import com.example.demo.repository.SystemUserRepository;
 
