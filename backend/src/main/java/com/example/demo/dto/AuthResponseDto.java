@@ -1,6 +1,6 @@
 package com.example.demo.dto;
 
-import com.example.demo.enums.UserRole;
+import com.example.demo.entity.UserRole;
 
 public class AuthResponseDto {
 

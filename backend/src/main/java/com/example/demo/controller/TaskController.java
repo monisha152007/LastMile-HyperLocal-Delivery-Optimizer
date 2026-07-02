@@ -6,7 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import com.example.demo.entity.DeliveryTask;
-import com.example.demo.enums.TaskStatus;
+import com.example.demo.entity.TaskStatus;
 import com.example.demo.service.TaskDispatchService;
 
 @RestController
