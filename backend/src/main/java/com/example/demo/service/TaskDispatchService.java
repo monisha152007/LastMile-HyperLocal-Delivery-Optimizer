@@ -76,4 +76,9 @@ public class TaskDispatchService {
                 )
         );
     }
+    public DeliveryTask getTaskById(Long id) {
+
+    return deliveryTaskRepository.findById(id)
+            .orElseThrow(() -> new RuntimeException("Task not found"));
+}
 }
