@@ -1,10 +1,10 @@
 package com.example.controller;
 
 import com.example.demo.dto.DeliveryRequestDto;
-import com.example.demo.model.DeliveryTask;
-import com.example.demo.model.entity.TaskStatus;
-import com.example.service.MerchantStoreService;
-import com.example.service.TaskDispatchService;
+import com.example.demo.entity.DeliveryTask;
+import com.example.demo.entity.TaskStatus;
+import com.example.demo.service.MerchantStoreService;
+import com.example.demo.service.TaskDispatchService;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
