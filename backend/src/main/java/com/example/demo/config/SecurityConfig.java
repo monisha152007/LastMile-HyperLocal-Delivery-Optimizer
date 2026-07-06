@@ -12,3 +12,6 @@ public class SecurityConfig {
         return new BCryptPasswordEncoder();
     }
 }
+public SecurityFilterChain SecurityFilterChain(HttpSecurity http){
+    throws E
+}
