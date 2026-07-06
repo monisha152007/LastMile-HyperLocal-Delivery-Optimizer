@@ -36,13 +36,13 @@ public class MerchantStoreService {
 
         DeliveryTask task = new DeliveryTask();
 
+        task.setParcelName(dto.getParcelName());
+        task.setPickupLocation(dto.getPickupLocation());
+        task.setDeliveryLocation(dto.getDeliveryLocation());
+        task.setPackageWeightKg(dto.getPackageWeightKg());
         task.setMerchant(store);
-        task.setPickupAddress(dto.getPickupAddress());
-        task.setDeliveryAddress(dto.getDeliveryAddress());
-        task.setCustomerName(dto.getCustomerName());
-        task.setCustomerPhone(dto.getCustomerPhone());
-        task.setPackageDescription(dto.getPackageDescription());
         task.setStatus(TaskStatus.OPEN);
+        task.setPriority(1);
 
         return deliveryTaskRepository.save(task);
     }
