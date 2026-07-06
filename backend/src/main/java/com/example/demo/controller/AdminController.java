@@ -1,0 +1,49 @@
+package com.example.controller;
+
+import com.example.model.enums.UserRole;
+import com.example.service.AdminService;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/api/admin")
+@CrossOrigin(origins = "http://localhost:3000")
+@PreAuthorize("hasRole('ADMIN')")
+public class AdminController {
+
+    private final AdminService adminService;
+
+    public AdminController(AdminService adminService) {
+        this.adminService = adminService;
+    }
+
+    @GetMapping("/users")
+    public ResponseEntity<?> getAllUsers() {
+        return ResponseEntity.ok(adminService.getAllUsers());
+    }
+
+    @PutMapping("/users/{id}/role")
+    public ResponseEntity<?> updateRole(
+            @PathVariable Long id,
+            @RequestParam UserRole role) {
+
+        return ResponseEntity.ok(adminService.updateUserRole(id, role));
+    }
+
+    @PutMapping("/users/{id}/toggle")
+    public ResponseEntity<?> toggleUserStatus(@PathVariable Long id) {
+        return ResponseEntity.ok(adminService.toggleUserStatus(id));
+    }
+
+    @DeleteMapping("/users/{id}")
+    public ResponseEntity<?> deleteUser(@PathVariable Long id) {
+        adminService.deleteUser(id);
+        return ResponseEntity.ok("User deleted successfully");
+    }
+
+    @GetMapping("/tasks")
+    public ResponseEntity<?> getAllTasks() {
+        return ResponseEntity.ok(adminService.getAllTasks());
+    }
+}

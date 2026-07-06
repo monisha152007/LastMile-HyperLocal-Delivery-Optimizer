@@ -1,4 +1,4 @@
-package com.example.demo.dto;
+package com.example.dto;
 
 public class AuthRequestDto {
 
@@ -6,6 +6,11 @@ public class AuthRequestDto {
     private String password;
 
     public AuthRequestDto() {
+    }
+
+    public AuthRequestDto(String username, String password) {
+        this.username = username;
+        this.password = password;
     }
 
     public String getUsername() {
