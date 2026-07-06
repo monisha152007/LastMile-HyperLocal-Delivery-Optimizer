@@ -13,5 +13,8 @@ public class SecurityConfig {
     }
 }
 public SecurityFilterChain SecurityFilterChain(HttpSecurity http){
-    throws E
+    throws Exception{
+        http.
+        csrf(Cstrtf)
+    }
 }
