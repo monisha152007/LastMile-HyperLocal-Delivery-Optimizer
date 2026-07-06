@@ -1,9 +1,9 @@
-package com.example.controller;
+package com.example.demo.controller;
 
-import com.example.dto.AuthRequestDto;
-import com.example.dto.AuthResponseDto;
-import com.example.dto.RegisterDto;
-import com.example.service.AuthService;
+import com.example.demo.dto.AuthRequestDto;
+import com.example.demo.dto.AuthResponseDto;
+import com.example.demo.dto.RegisterDto;
+import com.example.demo.service.AuthService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 

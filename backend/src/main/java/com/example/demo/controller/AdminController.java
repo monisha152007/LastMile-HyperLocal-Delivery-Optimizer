@@ -1,7 +1,7 @@
-package com.example.controller;
+package com.example.demo.controller;
 
-import com.example.model.entity.UserRole;
-import com.example.service.AdminService;
+import com.example.demo.model.entity.UserRole;
+import com.example.demo.service.AdminService;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
