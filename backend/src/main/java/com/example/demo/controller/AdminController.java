@@ -1,6 +1,6 @@
 package com.example.controller;
 
-import com.example.model.enums.UserRole;
+import com.example.model.entity.UserRole;
 import com.example.service.AdminService;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.http.ResponseEntity;

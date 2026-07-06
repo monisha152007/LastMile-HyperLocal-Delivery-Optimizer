@@ -2,7 +2,7 @@ package com.example.controller;
 
 import com.example.dto.DeliveryRequestDto;
 import com.example.model.DeliveryTask;
-import com.example.model.enums.TaskStatus;
+import com.example.model.entity.TaskStatus;
 import com.example.service.MerchantStoreService;
 import com.example.service.TaskDispatchService;
 import org.springframework.security.access.prepost.PreAuthorize;
