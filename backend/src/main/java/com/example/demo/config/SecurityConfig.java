@@ -16,6 +16,6 @@ public SecurityFilterChain SecurityFilterChain(HttpSecurity http){
     throws Exception{
         http.
         csrf(CsrfConfigurer<HttpSecurity> csrf -> csrf.disable()).
-        authorie
+        authorizeHttpRequests()
     }
 }
