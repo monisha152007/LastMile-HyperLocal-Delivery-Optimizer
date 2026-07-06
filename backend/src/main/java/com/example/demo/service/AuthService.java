@@ -40,7 +40,7 @@ public class AuthService {
         return new AuthResponseDto(
                 token,
                 user.getUsername(),
-                user.getRole().name()
+                user.getRole()
         );
     }
 
@@ -54,11 +54,7 @@ public class AuthService {
 
         user.setUsername(dto.getUsername());
         user.setPassword(passwordEncoder.encode(dto.getPassword()));
-
-        // Remove these if your entity doesn't have them
-        user.setFullName(dto.getFullName());
         user.setEmail(dto.getEmail());
-
         user.setRole(dto.getRole());
         user.setActive(true);
 
