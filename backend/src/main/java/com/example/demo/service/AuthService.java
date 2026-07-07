@@ -7,6 +7,7 @@ import com.example.demo.entity.SystemUser;
 import com.example.demo.repository.SystemUserRepository;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
+import com.example.demo.exception.ResourceNotFoundException;
 
 @Service
 public class AuthService {
