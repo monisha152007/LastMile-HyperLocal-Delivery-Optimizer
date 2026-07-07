@@ -29,7 +29,7 @@ public class AuthService {
                 .orElseThrow(() -> new RuntimeException("Invalid username or password"));
 
         if (!passwordEncoder.matches(dto.getPassword(), user.getPassword())) {
-            throw new RuntimeException("Invalid username or password");
+            throw new ResourceNotFoundException("Task not found");
         }
 
         String token = jwtService.generateToken(
@@ -47,7 +47,7 @@ public class AuthService {
     public String register(RegisterDto dto) {
 
         if (systemUserRepository.findByUsername(dto.getUsername()).isPresent()) {
-            throw new RuntimeException("Username already exists");
+            throw new ResourceNotFoundException("Task not found");
         }
 
         SystemUser user = new SystemUser();

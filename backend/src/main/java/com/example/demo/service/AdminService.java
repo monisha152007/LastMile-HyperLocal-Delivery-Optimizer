@@ -54,7 +54,7 @@ public class AdminService {
     public void deleteUser(Long id) {
 
         if (!systemUserRepository.existsById(id)) {
-            throw new RuntimeException("User not found");
+            throw new ResourceNotFoundException("Task not found");
         }
 
         systemUserRepository.deleteById(id);
