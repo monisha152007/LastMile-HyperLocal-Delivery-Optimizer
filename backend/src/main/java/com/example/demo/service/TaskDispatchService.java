@@ -4,6 +4,7 @@ import com.example.demo.entity.DeliveryTask;
 import com.example.demo.entity.SystemUser;
 import com.example.demo.entity.TaskStatus;
 import com.example.demo.entity.UserRole;
+import com.example.demo.exception.ResourceNotFoundException;
 import com.example.demo.repository.DeliveryTaskRepository;
 import com.example.demo.repository.SystemUserRepository;
 import org.springframework.stereotype.Service;
@@ -27,10 +28,10 @@ public class TaskDispatchService {
     public DeliveryTask assignTaskToCourier(Long taskId, Long courierId) {
 
         DeliveryTask task = deliveryTaskRepository.findById(taskId)
-                .orElseThrow(() -> new RuntimeException("Task not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Task not found"));
 
         SystemUser courier = systemUserRepository.findById(courierId)
-                .orElseThrow(() -> new RuntimeException("Courier not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Courier not found"));
 
         task.setCourier(courier);
         task.setStatus(TaskStatus.PENDING);
@@ -41,7 +42,7 @@ public class TaskDispatchService {
     public DeliveryTask updateTaskStatus(Long taskId, TaskStatus status) {
 
         DeliveryTask task = deliveryTaskRepository.findById(taskId)
-                .orElseThrow(() -> new RuntimeException("Task not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Task not found"));
 
         task.setStatus(status);
 
@@ -66,7 +67,7 @@ public class TaskDispatchService {
     public List<DeliveryTask> getCourierTasks(String username) {
 
         SystemUser courier = systemUserRepository.findByUsername(username)
-                .orElseThrow(() -> new RuntimeException("Courier not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Courier not found"));
 
         return deliveryTaskRepository.findByCourierIdAndStatusIn(
                 courier.getId(),
@@ -76,9 +77,10 @@ public class TaskDispatchService {
                 )
         );
     }
+
     public DeliveryTask getTaskById(Long id) {
 
-    return deliveryTaskRepository.findById(id)
-            .orElseThrow(() -> new RuntimeException("Task not found"));
-}
+        return deliveryTaskRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Task not found"));
+    }
 }
