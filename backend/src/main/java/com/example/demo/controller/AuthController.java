@@ -17,12 +17,10 @@ public class AuthController {
     public AuthController(AuthService authService) {
         this.authService = authService;
     }
-
     @PostMapping("/login")
     public ResponseEntity<AuthResponseDto> login(@RequestBody AuthRequestDto dto) {
         return ResponseEntity.ok(authService.authenticate(dto));
     }
-
     @PostMapping("/register")
     public ResponseEntity<String> register(@RequestBody RegisterDto dto) {
         return ResponseEntity.ok(authService.register(dto));
