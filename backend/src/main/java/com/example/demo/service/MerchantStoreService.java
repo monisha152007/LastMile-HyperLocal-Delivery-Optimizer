@@ -11,7 +11,6 @@ import com.example.demo.repository.MerchantStoreRepository;
 import com.example.demo.repository.SystemUserRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
 import java.util.List;
 
 @Service
