@@ -20,7 +20,6 @@ public class MerchantStoreService {
     private final MerchantStoreRepository merchantStoreRepository;
     private final DeliveryTaskRepository deliveryTaskRepository;
     private final SystemUserRepository systemUserRepository;
-
     public MerchantStoreService(MerchantStoreRepository merchantStoreRepository,
                                 DeliveryTaskRepository deliveryTaskRepository,
                                 SystemUserRepository systemUserRepository) {
