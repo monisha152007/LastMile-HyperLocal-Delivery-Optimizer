@@ -13,19 +13,20 @@ import java.util.Date;
 @Service
 public class JwtService {
 
-    // MUST be private according to specification
+    // Private secret key (not injected from properties)
     private final String SECRET =
             "mySuperSecretKeyForJwtAuthentication12345";
 
     private final Key key;
 
-    // No-argument constructor required
+    // No-argument constructor
     public JwtService() {
         this.key = Keys.hmacShaKeyFor(
                 SECRET.getBytes(StandardCharsets.UTF_8)
         );
     }
 
+    // Generate JWT Token
     public String generateToken(String username, String role) {
 
         return Jwts.builder()
@@ -33,23 +34,28 @@ public class JwtService {
                 .claim("role", role)
                 .setIssuedAt(new Date())
                 .setExpiration(
-                        new Date(System.currentTimeMillis() + 1000 * 60 * 60 * 10)
+                        new Date(System.currentTimeMillis() + 1000L * 60 * 60 * 10)
                 )
                 .signWith(key, SignatureAlgorithm.HS256)
                 .compact();
     }
 
-    public String extractUsername(String token) {
+    // Extract all claims
+    private Claims extractAllClaims(String token) {
 
-        Claims claims = Jwts.parserBuilder()
+        return Jwts.parserBuilder()
                 .setSigningKey(key)
                 .build()
                 .parseClaimsJws(token)
                 .getBody();
-
-        return claims.getSubject();
     }
 
+    // Extract username
+    public String extractUsername(String token) {
+        return extractAllClaims(token).getSubject();
+    }
+
+    // Validate token
     public boolean isTokenValid(String token) {
         try {
             extractUsername(token);
