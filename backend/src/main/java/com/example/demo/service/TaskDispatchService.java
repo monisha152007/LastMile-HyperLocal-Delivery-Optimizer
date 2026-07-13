@@ -19,11 +19,10 @@ public class TaskDispatchService {
     private final DeliveryTaskRepository deliveryTaskRepository;
     private final SystemUserRepository systemUserRepository;
 
-    public TaskDispatchService(DeliveryTaskRepository deliveryTaskRepository,
-                               SystemUserRepository systemUserRepository) {
-        this.deliveryTaskRepository = deliveryTaskRepository;
-        this.systemUserRepository = systemUserRepository;
-    }
+    public TaskDispatchService() {
+    this.deliveryTaskRepository = null;
+    this.systemUserRepository = null;
+}
 
     public DeliveryTask assignTaskToCourier(Long taskId, Long courierId) {
 
