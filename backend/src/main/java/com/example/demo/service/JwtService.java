@@ -14,8 +14,8 @@ import java.util.Date;
 public class JwtService {
 
     // Private secret key (not injected from properties)
-    private String secret =
-        "mySuperSecretKeyForJwtAuthentication12345";
+    private final String SECRET =
+            "mySuperSecretKeyForJwtAuthentication12345";
 
     private final Key key;
 
