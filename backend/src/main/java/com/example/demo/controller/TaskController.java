@@ -16,7 +16,6 @@ public class TaskController {
 
     private final MerchantStoreService merchantStoreService;
     private final TaskDispatchService dispatchService;
-
     public TaskController(MerchantStoreService merchantStoreService,
                           TaskDispatchService dispatchService) {
         this.merchantStoreService = merchantStoreService;
