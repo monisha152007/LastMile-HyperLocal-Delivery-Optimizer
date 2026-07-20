@@ -25,7 +25,6 @@ public class TaskController {
         merchantStoreService.createDeliveryRequest(dto);
         return "Task created successfully";
     }
-
     @PutMapping("/{id}/assign")
     @PreAuthorize("hasRole('DISPATCH_MANAGER')")
     public DeliveryTask assignTask(
@@ -34,7 +33,6 @@ public class TaskController {
 
         return dispatchService.assignTaskToCourier(id, payload.get("courierId"));
     }
-
     @PutMapping("/{id}/status")
     @PreAuthorize("hasRole('FIELD_COURIER') or hasRole('DISPATCH_MANAGER')")
     public DeliveryTask updateStatus(
