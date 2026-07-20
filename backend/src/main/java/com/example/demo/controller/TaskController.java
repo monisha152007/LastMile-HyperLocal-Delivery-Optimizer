@@ -7,10 +7,8 @@ import com.example.demo.service.MerchantStoreService;
 import com.example.demo.service.TaskDispatchService;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
-
 import java.util.List;
 import java.util.Map;
-
 @RestController
 @RequestMapping("/api/tasks")
 @CrossOrigin(origins = "http://localhost:3000")
