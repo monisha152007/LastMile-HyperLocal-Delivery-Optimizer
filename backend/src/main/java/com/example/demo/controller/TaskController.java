@@ -6,10 +6,12 @@ import com.example.demo.service.MerchantStoreService;
 import com.example.demo.service.TaskDispatchService;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import java.util.List;
 import java.util.Map;
 @RestController
 @RequestMapping("/api/tasks")
+@SecurityRequirement(name = "bearerAuth")
 @CrossOrigin(origins = "http://localhost:3000")
 public class TaskController {
     private final MerchantStoreService merchantStoreService;
