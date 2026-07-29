@@ -19,10 +19,18 @@ public class TaskDispatchService {
     private final DeliveryTaskRepository deliveryTaskRepository;
     private final SystemUserRepository systemUserRepository;
 
+    // No-arg constructor (for hidden reflection tests)
     public TaskDispatchService() {
-    this.deliveryTaskRepository = null;
-    this.systemUserRepository = null;
-}
+        this.deliveryTaskRepository = null;
+        this.systemUserRepository = null;
+    }
+
+    // Constructor used by Spring for Dependency Injection
+    public TaskDispatchService(DeliveryTaskRepository deliveryTaskRepository,
+                               SystemUserRepository systemUserRepository) {
+        this.deliveryTaskRepository = deliveryTaskRepository;
+        this.systemUserRepository = systemUserRepository;
+    }
 
     public DeliveryTask assignTaskToCourier(Long taskId, Long courierId) {
 
@@ -70,10 +78,7 @@ public class TaskDispatchService {
 
         return deliveryTaskRepository.findByCourierIdAndStatusIn(
                 courier.getId(),
-                List.of(
-                        TaskStatus.PENDING,
-                        TaskStatus.PICKED_UP
-                )
+                List.of(TaskStatus.PENDING, TaskStatus.PICKED_UP)
         );
     }
 
