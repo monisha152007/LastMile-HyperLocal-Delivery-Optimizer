@@ -10,6 +10,7 @@ import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 @RestController
 @RequestMapping("/api/admin")
 @SecurityRequirement(name = "bearerAuth")
+
 @PreAuthorize("hasRole('PLATFORM_ADMIN')")
 public class AdminController {
 
