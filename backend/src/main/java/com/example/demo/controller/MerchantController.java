@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/merchants")
+@CrossOrigin(origins = "http://localhost:3000")
 @SecurityRequirement(name = "bearerAuth")
 @PreAuthorize("hasRole('MERCHANT_PARTNER')")
 public class MerchantController {
