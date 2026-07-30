@@ -7,7 +7,6 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/couriers")
-@CrossOrigin(origins = "http://localhost:3000")
 @PreAuthorize("hasRole('FIELD_COURIER')")
 public class CourierController {
 
