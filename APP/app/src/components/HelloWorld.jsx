@@ -1,5 +1,5 @@
 import {component} from 'react';
-class HelloWorld extends Component{
+class HelloWorld extends component{
     render(){
         const msg=<h1>Hello World to all</h1>
         return <div>{msg}</div>
