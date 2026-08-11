@@ -1,5 +1,5 @@
 
-import HelloWorld from './components/HelloWorld';
+import HelloWorld from './component/HelloWorld';
 function App() {
   return (
     <div className="App">
