@@ -11,7 +11,7 @@ function App() {
   return (
     <div className="App">
       {/* <HelloWorld></HelloWorld> */
-      <PropsFunction1></PropsFunction1>}
+      <PropsFunction1 name="Monisha"></PropsFunction1>}
     </div>
   );
 }
