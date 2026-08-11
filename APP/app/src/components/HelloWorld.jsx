@@ -1,4 +1,6 @@
 import {component} from 'react';
 class HelloWorld extends Component{
-    render
+    render(){
+        return <div>{this.msg}</div>
+    }
 }
