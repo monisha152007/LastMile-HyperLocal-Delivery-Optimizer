@@ -23,4 +23,4 @@ import {Component} from 'react';
 function HelloWorld(){
     return<h1>Hello World</h1>
 }
-export default HelloWord
+export default HelloWorld;
