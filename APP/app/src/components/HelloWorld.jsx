@@ -28,6 +28,8 @@ import {Component} from 'react';
 // export default HelloWorld;
 
 
-function PropsFunction(props){
-    const element=<h1></h1>
+function PropsFunction1(props){
+    const element=<h1>Hello,{props.name}</h1>
+    return<div>{element}</div>
 }
+export default PropsFunction1;

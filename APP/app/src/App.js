@@ -4,12 +4,14 @@
 //import {HelloWorld as Hel} from "./components/HelloWorld";---->Hel-> first letter should be caps
 
 
+import PropsFunction1 from "./components/HelloWorld";
 import HelloWorld from "./components/HelloWorld";
 
 function App() {
   return (
     <div className="App">
-      <HelloWorld></HelloWorld>
+      {/* <HelloWorld></HelloWorld> */
+      <PropsFunction1></PropsFunction1>}
     </div>
   );
 }
