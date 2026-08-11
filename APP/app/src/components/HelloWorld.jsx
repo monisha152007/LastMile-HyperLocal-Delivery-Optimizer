@@ -20,9 +20,14 @@ import {Component} from 'react';
 // }
 // export default HelloWorld
 
-function HelloWorld(){
-    // return<h1>Hello World </h1>
-    const data=<h2>Hello iam moni</h2>
-    return data
+// function HelloWorld(){
+//     // return<h1>Hello World </h1>
+//     const data=<h2>Hello iam moni</h2>
+//     return data
+// }
+// export default HelloWorld;
+
+
+function PropsFunction(props){
+    const element=<h1></h1>
 }
-export default HelloWorld;
