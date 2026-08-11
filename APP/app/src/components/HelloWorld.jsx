@@ -11,3 +11,5 @@ export class HelloWorld2 extends Component{
         return <div>{msg}</div>
     }
 }
+
+
