@@ -29,7 +29,7 @@ import {Component} from 'react';
 
 
 function PropsFunction1(props){
-    const element=<h1>Hello,{props.name}</h1>
+    const element=<h1>Hello,{props.name} Age is {props.age}</h1>
     return<div>{element}</div>
 }
 export default PropsFunction1;
