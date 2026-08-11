@@ -19,4 +19,6 @@ export default App;
 
 
 
-
+//in backend
+//props{
+// name:"mONISHA"}
