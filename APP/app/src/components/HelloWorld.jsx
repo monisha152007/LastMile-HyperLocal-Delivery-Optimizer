@@ -4,8 +4,8 @@ import {Component} from 'react';
 //         const msg=<h1>Hello World to all</h1>
 //         return <div>{msg}</div>
 //     }
-// }
-// export class HelloWorld2 extends Component{
+// }                                                          
+// export class HelloWorld2 extends Component{        -------------->export using named
 //     render(){
 //         const msg=<h1>Hello World2</h1>
 //         return <div>{msg}</div>
@@ -15,7 +15,7 @@ import {Component} from 'react';
 //  class HelloWorld extends Component{
 //     render(){
 //         const msg=<h1>Hello World to all</h1>
-//         return <div>{msg}</div>
+//         return <div>{msg}</div>                   ------------------->export using default
 //     }
 // }
 // export default HelloWorld
