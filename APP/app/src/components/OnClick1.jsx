@@ -4,7 +4,7 @@ function OnClickCode1(){
     }
 return(
     <div>
-        <button >Click Me!</button>
+        <button onClick={handleClick}>Click Me!</button>
     </div>
 )
 }
