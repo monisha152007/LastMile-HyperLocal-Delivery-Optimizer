@@ -38,14 +38,14 @@ import {Component} from 'react';
 //         {student.map((student)=>(<li>{student}</li>))}
 //     </ul>)
 // }
-function ConditionalRendering(){
-    const IsLoggedIN=true
-    if (IsLoggedIN){
-        return(<h1>User Logged In</h1>)
+// function ConditionalRendering(){
+//     const IsLoggedIN=true
+//     if (IsLoggedIN){
+//         return(<h1>User Logged In</h1>)
 
-    }
-    else{
-        return(<h1>Not Logged in</h1>)
-    }
-}
-export default ConditionalRendering;
+//     }
+//     else{
+//         return(<h1>Not Logged in</h1>)
+//     }
+// }
+// export default ConditionalRendering;
