@@ -7,6 +7,6 @@
 // ? Internal CSS
 function InternalCss()
 {
-    return <div><style></style></div>
+    return <div><style>body{background-color:lightred;}</style></div>
 
 }
