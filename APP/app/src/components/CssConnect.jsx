@@ -10,8 +10,19 @@ function InternalCss()
     return <div>
         <style>
             {`
-            body{background-color:yellow;}`
-            }</style></div>
+            body{
+            background-color:yellow;
+            }
+
+            h1{
+            color:green;
+            text-align:center;
+            }
+            
+            `}
+            </style>
+            <
+            </div>
 
 }
 export default InternalCss;
