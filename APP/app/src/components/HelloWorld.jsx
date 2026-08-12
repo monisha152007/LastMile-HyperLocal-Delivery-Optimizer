@@ -41,6 +41,10 @@ import {Component} from 'react';
 function ConditionalRendering(){
     const IsLoggedIN=True
     if IsLoggedIN{
-        return(<h1></h1>)
+        return(<h1>User Logged In</h1>)
+
+    }
+    else{
+        return(<h1>Not Logged in</h1>)
     }
 }

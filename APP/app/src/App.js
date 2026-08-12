@@ -6,7 +6,7 @@
 import StudentList from "./components/HelloWorld";
 import PropsFunction1 from "./components/HelloWorld";
 import HelloWorld from "./components/HelloWorld";
-
+import ConditionalRendering from "./components/HelloWorld";
 function App() {
   const student=['Arun','Ram','Sam']
   return (
@@ -14,7 +14,8 @@ function App() {
 
        {/* <HelloWorld></HelloWorld> 
        <PropsFunction1 ></PropsFunction1> */}
-      <StudentList student={student}/>
+      {/* <StudentList student={student}/> */}
+      <ConditionalRendering/>
     </div>
   );
 }
