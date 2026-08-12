@@ -1,5 +1,7 @@
+import Child from "./Child";
+
 function Parent({name}){
-    return <h2>IAM Parent {name}</h2>
+    return <Child name={name}/>
 
 }
 export default Parent;
