@@ -15,7 +15,8 @@ function App() {
        {/* <HelloWorld></HelloWorld> 
        <PropsFunction1 ></PropsFunction1> */}
       {/* <StudentList student={student}/> */}
-      <ConditionalRendering/>
+      {/* <ConditionalRendering/> */}
+      <Parent name={Monisha}/>
     </div>
   );
 }
