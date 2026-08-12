@@ -8,6 +8,7 @@ import PropsFunction1 from "./components/HelloWorld";
 import HelloWorld from "./components/HelloWorld";
 import ConditionalRendering from "./components/HelloWorld";
 import Css1 from "./components/CssConnect";
+import OnClickCode1 from "./components/OnClick1";
 import "./App.css";
 function App() {
   const student=['Arun','Ram','Sam']
@@ -19,7 +20,8 @@ function App() {
       {/* <StudentList student={student}/> */}
       {/* <ConditionalRendering/> */}
       {/* <Parent name='Monisha'/> */}
-      <Css1/>
+      {/* <Css1/> */}
+      <OnClickCode1></OnClickCode1>
     </div>
   );
 }
