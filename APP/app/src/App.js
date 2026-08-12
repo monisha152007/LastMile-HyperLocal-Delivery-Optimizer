@@ -3,7 +3,7 @@
 //cant change the import name if it is named export but it can be done by "as" keyword
 //import {HelloWorld as Hel} from "./components/HelloWorld";---->Hel-> first letter should be caps
 
-
+import 
 import PropsFunction1 from "./components/HelloWorld";
 import HelloWorld from "./components/HelloWorld";
 
@@ -12,14 +12,15 @@ function App() {
   return (
     <div className="App">
       {/* <HelloWorld></HelloWorld> */
-      <PropsFunction1 ></PropsFunction1>}
+      // <PropsFunction1 ></PropsFunction1>}
+      <StudentList/>
     </div>
   );
 }
 export default App;
 
 
-
+{/* 
 //in backend
 //props{
-// name:"mONISHA"}
+// name:"mONISHA"} */}
