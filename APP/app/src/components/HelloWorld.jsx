@@ -39,7 +39,7 @@ import {Component} from 'react';
 //     </ul>)
 // }
 function ConditionalRendering(){
-    const IsLoggedIN=True
+    const IsLoggedIN=true
     if (IsLoggedIN){
         return(<h1>User Logged In</h1>)
 
