@@ -33,8 +33,14 @@ import {Component} from 'react';
 //     return<div>{element}</div>
 // }
 // export default PropsFunction1;
-function StudentList({student}){
-    return(<ul>
-        {student.map((student)=>(<li>{student}</li>))}
-    </ul>)
+// function StudentList({student}){
+//     return(<ul>
+//         {student.map((student)=>(<li>{student}</li>))}
+//     </ul>)
+// }
+function ConditionalRendering(){
+    const IsLoggedIN=True
+    if IsLoggedIN{
+        return(<h1></h1>)
+    }
 }
