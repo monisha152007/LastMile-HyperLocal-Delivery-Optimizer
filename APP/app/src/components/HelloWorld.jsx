@@ -34,5 +34,7 @@ import {Component} from 'react';
 // }
 // export default PropsFunction1;
 function StudentList({student}){
-    return
+    return(<ul>
+        {student.map((student)=>(<li>{student}</li>)}
+    </ul>))
 }
