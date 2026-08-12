@@ -7,7 +7,11 @@
 // ? Internal CSS
 function InternalCss()
 {
-    return <div><style>{`body{background-color:yellow;}`}</style></div>
+    return <div>
+        <style>
+            {`
+            body{background-color:yellow;}`
+            }</style></div>
 
 }
 export default InternalCss;
