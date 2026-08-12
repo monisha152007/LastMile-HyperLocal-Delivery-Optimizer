@@ -11,9 +11,10 @@ function App() {
   const student=['Arun','Ram','Sam']
   return (
     <div className="App">
+
        {/* <HelloWorld></HelloWorld> 
        <PropsFunction1 ></PropsFunction1> */}
-      <StudentList/>
+      <StudentList student={student}/>
     </div>
   );
 }
