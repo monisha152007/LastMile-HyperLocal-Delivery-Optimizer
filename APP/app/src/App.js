@@ -8,10 +8,11 @@ import PropsFunction1 from "./components/HelloWorld";
 import HelloWorld from "./components/HelloWorld";
 
 function App() {
+  const student=['Arun','Ram','Sam']
   return (
     <div className="App">
       {/* <HelloWorld></HelloWorld> */
-      <PropsFunction1 name="Monisha" age={18}></PropsFunction1>}
+      <PropsFunction1 ></PropsFunction1>}
     </div>
   );
 }
