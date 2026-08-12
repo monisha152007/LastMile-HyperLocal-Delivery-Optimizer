@@ -1,6 +1,12 @@
-function Css1(){
-    document.body.style.background="lightblue"
-    return(<h1 style={{color: 'purple'}}>Hello World</h1>)
-}
+// function Css1(){
+//     document.body.style.background="lightblue"
+//     return(<h1 style={{color: 'purple'}}>Hello World</h1>)
+// }
 
-export default Css1;
+// export default Css1;
+// ? Internal CSS
+function InternalCss()
+{
+    return <div><style></style></div>
+
+}
