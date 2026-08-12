@@ -48,3 +48,4 @@ function ConditionalRendering(){
         return(<h1>Not Logged in</h1>)
     }
 }
+export default ConditionalRendering;
