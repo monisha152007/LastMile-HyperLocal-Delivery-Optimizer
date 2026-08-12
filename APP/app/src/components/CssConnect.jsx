@@ -1,4 +1,5 @@
 function Css1(){
+    document.body.style.background="light purple"
     return(<h1 style={{color: 'purple'}}>Hello World</h1>)
 }
 
