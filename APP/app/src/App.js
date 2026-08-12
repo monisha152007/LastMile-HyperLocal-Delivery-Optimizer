@@ -2,7 +2,7 @@
 // import {HelloWorld, HelloWorld2} from './components/HelloWorld';//--------->for named export 
 //cant change the import name if it is named export but it can be done by "as" keyword
 //import {HelloWorld as Hel} from "./components/HelloWorld";---->Hel-> first letter should be caps
-import Parent from "./components/P";
+import Parent from "./components/Parent";
 import StudentList from "./components/HelloWorld";
 import PropsFunction1 from "./components/HelloWorld";
 import HelloWorld from "./components/HelloWorld";
