@@ -2,7 +2,6 @@ import React, { useEffect, useState } from "react";
 import merchantService from "../../services/merchantService";
 
 function MyOrders() {
-
     const [tasks, setTasks] = useState([]);
     const [error, setError] = useState("");
 
