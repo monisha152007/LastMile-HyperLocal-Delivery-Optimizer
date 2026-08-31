@@ -6,7 +6,7 @@ const savedToken = localStorage.getItem("token");
 const initialState = {
     user: savedUser ? JSON.parse(savedUser) : null,
     token: savedToken || null,
-    isAuthenticated: savedToken ? true : false
+    isAuthenticated: !!savedToken
 };
 
 const authSlice = createSlice({
@@ -18,13 +18,17 @@ const authSlice = createSlice({
 
         login: (state, action) => {
 
-            const { token, username, role } = action.payload;
+            const {
+                token,
+                username,
+                role
+            } = action.payload;
 
             state.token = token;
 
             state.user = {
-                username: username,
-                role: role
+                username,
+                role
             };
 
             state.isAuthenticated = true;
@@ -49,6 +53,7 @@ const authSlice = createSlice({
             localStorage.removeItem("token");
             localStorage.removeItem("user");
         }
+
     }
 });
 

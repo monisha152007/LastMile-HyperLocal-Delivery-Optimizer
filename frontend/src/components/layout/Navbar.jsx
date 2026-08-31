@@ -1,6 +1,13 @@
 import React from "react";
-import { useDispatch, useSelector } from "react-redux";
-import { Link, useNavigate } from "react-router-dom";
+import {
+    useDispatch,
+    useSelector
+} from "react-redux";
+
+import {
+    Link,
+    useNavigate
+} from "react-router-dom";
 
 import { logout } from "../../store/slices/authSlice";
 
@@ -18,7 +25,6 @@ function Navbar() {
         navigate("/login");
     };
 
-    // Don't display navbar when user is not logged in
     if (!user) {
         return null;
     }
@@ -26,7 +32,6 @@ function Navbar() {
     return (
         <nav className="navbar">
 
-            {/* Application name + Welcome message */}
             <div className="navbar-brand">
 
                 <h2>LastMile</h2>
@@ -35,12 +40,14 @@ function Navbar() {
                     Welcome, {user.username}
                 </span>
 
+                <span>
+                    Role: {user.role}
+                </span>
+
             </div>
 
-            {/* Role-based navigation */}
             <div className="navbar-links">
 
-                {/* PLATFORM ADMIN */}
                 {user.role === "PLATFORM_ADMIN" && (
                     <>
                         <Link to="/admin">
@@ -53,7 +60,6 @@ function Navbar() {
                     </>
                 )}
 
-                {/* DISPATCH MANAGER */}
                 {user.role === "DISPATCH_MANAGER" && (
                     <>
                         <Link to="/tasks">
@@ -66,7 +72,6 @@ function Navbar() {
                     </>
                 )}
 
-                {/* MERCHANT PARTNER */}
                 {user.role === "MERCHANT_PARTNER" && (
                     <>
                         <Link to="/merchant">
@@ -79,14 +84,12 @@ function Navbar() {
                     </>
                 )}
 
-                {/* FIELD COURIER */}
                 {user.role === "FIELD_COURIER" && (
                     <Link to="/courier">
                         My Tasks
                     </Link>
                 )}
 
-                {/* Logout */}
                 <button
                     type="button"
                     onClick={handleLogout}
