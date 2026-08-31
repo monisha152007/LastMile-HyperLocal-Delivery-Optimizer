@@ -1,4 +1,5 @@
 import React from "react";
+
 import {
     BrowserRouter,
     Routes,
@@ -9,7 +10,15 @@ import {
 import Login from "./components/Login";
 import Navbar from "./components/layout/Navbar";
 
+import TaskList from "./components/tasks/TaskList";
+
+import CreateTask from "./components/merchant/CreateTask";
+import MyOrders from "./components/merchant/MyOrders";
+
+import UserManagement from "./components/admin/UserManagement";
+
 function App() {
+
     return (
         <BrowserRouter>
 
@@ -17,13 +26,11 @@ function App() {
 
             <Routes>
 
-                {/* Login Page */}
                 <Route
                     path="/login"
                     element={<Login />}
                 />
 
-                {/* Default Page */}
                 <Route
                     path="/"
                     element={
@@ -34,33 +41,43 @@ function App() {
                     }
                 />
 
-                {/* Temporary pages */}
                 <Route
-                    path="/admin"
-                    element={
-                        <h2>Admin Dashboard</h2>
-                    }
+                    path="/tasks"
+                    element={<TaskList />}
                 />
 
                 <Route
-                    path="/tasks"
-                    element={
-                        <h2>Task Management</h2>
-                    }
+                    path="/tasks/pending"
+                    element={<TaskList />}
                 />
 
                 <Route
                     path="/merchant"
+                    element={<CreateTask />}
+                />
+
+                <Route
+                    path="/merchant/orders"
+                    element={<MyOrders />}
+                />
+
+                <Route
+                    path="/admin"
                     element={
-                        <h2>Merchant Dashboard</h2>
+                        <UserManagement />
+                    }
+                />
+
+                <Route
+                    path="/admin/users"
+                    element={
+                        <UserManagement />
                     }
                 />
 
                 <Route
                     path="/courier"
-                    element={
-                        <h2>Courier Dashboard</h2>
-                    }
+                    element={<TaskList />}
                 />
 
                 <Route
