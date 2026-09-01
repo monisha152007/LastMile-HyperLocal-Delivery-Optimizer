@@ -1,65 +1,30 @@
-import { createSlice } from "@reduxjs/toolkit";
+import api from "./api";
 
-const savedUser = localStorage.getItem("user");
-const savedToken = localStorage.getItem("token");
+const authService = {
 
-const initialState = {
-    user: savedUser ? JSON.parse(savedUser) : null,
-    token: savedToken || null,
-    isAuthenticated: !!savedToken
+    login: async (username, password) => {
+
+        const response = await api.post(
+            "/api/auth/login",
+            {
+                username,
+                password
+            }
+        );
+
+        return response.data;
+    },
+
+    register: async (userData) => {
+
+        const response = await api.post(
+            "/api/auth/register",
+            userData
+        );
+
+        return response.data;
+    }
+
 };
 
-const authSlice = createSlice({
-    name: "auth",
-
-    initialState,
-
-    reducers: {
-
-        login: (state, action) => {
-
-            const {
-                token,
-                username,
-                role
-            } = action.payload;
-
-            state.token = token;
-
-            state.user = {
-                username,
-                role
-            };
-
-            state.isAuthenticated = true;
-
-            localStorage.setItem(
-                "token",
-                token
-            );
-
-            localStorage.setItem(
-                "user",
-                JSON.stringify(state.user)
-            );
-        },
-
-        logout: (state) => {
-
-            state.user = null;
-            state.token = null;
-            state.isAuthenticated = false;
-
-            localStorage.removeItem("token");
-            localStorage.removeItem("user");
-        }
-
-    }
-});
-
-export const {
-    login,
-    logout
-} = authSlice.actions;
-
-export default authSlice.reducer;
+export default authService;

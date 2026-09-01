@@ -3,6 +3,7 @@ import api from "./api";
 const authService = {
 
     login: async (username, password) => {
+
         const response = await api.post(
             "/api/auth/login",
             {
@@ -15,6 +16,7 @@ const authService = {
     },
 
     register: async (userData) => {
+
         const response = await api.post(
             "/api/auth/register",
             userData
