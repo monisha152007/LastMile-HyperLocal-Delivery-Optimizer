@@ -4,8 +4,8 @@ import { useNavigate } from "react-router-dom";
 
 import authService from "../services/authService";
 import {
-  setLoginSuccess,
-  setLoginFailure
+  loginSuccess,
+  loginFailure
 } from "../store/slices/authSlice";
 
 function Login() {
