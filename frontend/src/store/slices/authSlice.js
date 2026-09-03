@@ -1,40 +1,19 @@
-import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
-import authService from "../../services/authService";
+import { createSlice } from "@reduxjs/toolkit";
 
-const storedUser = localStorage.getItem("user");
-const storedToken = localStorage.getItem("token");
+const savedUser = localStorage.getItem("user");
+const savedToken = localStorage.getItem("token");
 
 const initialState = {
-  user: storedUser ? JSON.parse(storedUser) : null,
-  token: storedToken || null,
+  user: savedUser
+    ? JSON.parse(savedUser)
+    : null,
+
+  token: savedToken || null,
+
   loading: false,
+
   error: null
 };
-
-export const login = createAsyncThunk(
-  "auth/login",
-  async ({ username, password }, { rejectWithValue }) => {
-    try {
-      const data = await authService.login(username, password);
-
-      return {
-        token: data.token,
-        user: {
-          username: data.username,
-          role: data.role
-        }
-      };
-    } catch (error) {
-      const message =
-        error.response?.data?.message ||
-        error.response?.data ||
-        error.message ||
-        "Login failed";
-
-      return rejectWithValue(message);
-    }
-  }
-);
 
 const authSlice = createSlice({
   name: "auth",
@@ -42,38 +21,44 @@ const authSlice = createSlice({
   initialState,
 
   reducers: {
-    setLoginSuccess: (state, action) => {
+    loginSuccess: (state, action) => {
       const payload = action.payload || {};
 
       let user = payload.user;
 
-      if (!user && (payload.username || payload.role)) {
+      if (!user) {
         user = {
           username: payload.username,
           role: payload.role
         };
       }
 
-      state.token = payload.token || null;
-      state.user = user || null;
+      state.user = user;
+      state.token = payload.token;
       state.loading = false;
       state.error = null;
 
-      if (state.token) {
-        localStorage.setItem("token", state.token);
+      if (payload.token) {
+        localStorage.setItem(
+          "token",
+          payload.token
+        );
       }
 
-      if (state.user) {
-        localStorage.setItem("user", JSON.stringify(state.user));
+      if (user) {
+        localStorage.setItem(
+          "user",
+          JSON.stringify(user)
+        );
       }
     },
 
-    setLoginFailure: (state, action) => {
+    loginFailure: (state, action) => {
       state.loading = false;
-      state.error = action.payload || "Login failed";
+      state.error = action.payload;
     },
 
-    setLogout: (state) => {
+    logout: (state) => {
       state.user = null;
       state.token = null;
       state.loading = false;
@@ -82,39 +67,13 @@ const authSlice = createSlice({
       localStorage.removeItem("token");
       localStorage.removeItem("user");
     }
-  },
-
-  extraReducers: (builder) => {
-    builder
-      .addCase(login.pending, (state) => {
-        state.loading = true;
-        state.error = null;
-      })
-
-      .addCase(login.fulfilled, (state, action) => {
-        state.loading = false;
-        state.error = null;
-        state.token = action.payload.token;
-        state.user = action.payload.user;
-
-        localStorage.setItem("token", action.payload.token);
-        localStorage.setItem(
-          "user",
-          JSON.stringify(action.payload.user)
-        );
-      })
-
-      .addCase(login.rejected, (state, action) => {
-        state.loading = false;
-        state.error = action.payload || "Login failed";
-      });
   }
 });
 
 export const {
-  setLoginSuccess,
-  setLoginFailure,
-  setLogout
+  loginSuccess,
+  loginFailure,
+  logout
 } = authSlice.actions;
 
 export default authSlice.reducer;
