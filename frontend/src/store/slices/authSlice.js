@@ -4,14 +4,9 @@ const savedUser = localStorage.getItem("user");
 const savedToken = localStorage.getItem("token");
 
 const initialState = {
-  user: savedUser
-    ? JSON.parse(savedUser)
-    : null,
-
+  user: savedUser ? JSON.parse(savedUser) : null,
   token: savedToken || null,
-
   loading: false,
-
   error: null
 };
 
@@ -34,28 +29,28 @@ const authSlice = createSlice({
       }
 
       state.user = user;
-      state.token = payload.token;
+      state.token = payload.token || null;
       state.loading = false;
       state.error = null;
 
-      if (payload.token) {
+      if (state.token) {
         localStorage.setItem(
           "token",
-          payload.token
+          state.token
         );
       }
 
-      if (user) {
+      if (state.user) {
         localStorage.setItem(
           "user",
-          JSON.stringify(user)
+          JSON.stringify(state.user)
         );
       }
     },
 
     loginFailure: (state, action) => {
       state.loading = false;
-      state.error = action.payload;
+      state.error = action.payload || "Login failed";
     },
 
     logout: (state) => {
@@ -75,5 +70,13 @@ export const {
   loginFailure,
   logout
 } = authSlice.actions;
+
+/*
+  These aliases are included because some of your
+  frontend files/tests use the setX names.
+*/
+export const setLoginSuccess = loginSuccess;
+export const setLoginFailure = loginFailure;
+export const setLogout = logout;
 
 export default authSlice.reducer;
