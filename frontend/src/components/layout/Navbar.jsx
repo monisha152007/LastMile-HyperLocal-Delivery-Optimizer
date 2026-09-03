@@ -3,15 +3,12 @@ import {
   Link,
   useNavigate
 } from "react-router-dom";
-
 import {
   useDispatch,
   useSelector
 } from "react-redux";
 
-import {
-  logout
-} from "../../store/slices/authSlice";
+import { logout } from "../../store/slices/authSlice";
 
 function Navbar() {
   const user = useSelector(
@@ -31,28 +28,32 @@ function Navbar() {
       className="navbar"
       aria-label="navigation"
     >
-
+      {/* Logo */}
       <div className="navbar-brand">
         <Link to="/">
           LASTMILE
         </Link>
       </div>
 
+      {/* Navigation links */}
       {user && (
         <div className="navbar-links">
 
+          {/* PLATFORM ADMIN */}
           {user.role === "PLATFORM_ADMIN" && (
             <Link to="/admin/users">
               User Management
             </Link>
           )}
 
+          {/* DISPATCH MANAGER */}
           {user.role === "DISPATCH_MANAGER" && (
             <Link to="/tasks">
               Delivery Task
             </Link>
           )}
 
+          {/* MERCHANT */}
           {user.role === "MERCHANT_PARTNER" && (
             <>
               <Link to="/merchant">
@@ -65,6 +66,7 @@ function Navbar() {
             </>
           )}
 
+          {/* FIELD COURIER */}
           {user.role === "FIELD_COURIER" && (
             <Link to="/courier">
               My Deliveries
@@ -74,6 +76,7 @@ function Navbar() {
         </div>
       )}
 
+      {/* User section */}
       {user && (
         <div className="navbar-user">
 
@@ -83,15 +86,14 @@ function Navbar() {
 
           <button
             type="button"
-            onClick={handleLogout}
             className="logout-button"
+            onClick={handleLogout}
           >
             Logout
           </button>
 
         </div>
       )}
-
     </nav>
   );
 }

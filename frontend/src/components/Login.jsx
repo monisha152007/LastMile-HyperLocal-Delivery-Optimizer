@@ -1,8 +1,8 @@
 import React, { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
+import axios from "axios";
 
-import authService from "../services/authService";
 import {
   loginSuccess,
   loginFailure
@@ -16,112 +16,153 @@ function Login() {
 
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
-  const [localError, setLocalError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
   const handleSubmit = async (event) => {
     event.preventDefault();
 
-    setLocalError("");
+    setError("");
 
+    // Frontend validation
     if (!username.trim() || !password.trim()) {
-      setLocalError("Please enter username and password.");
+      setError("Please enter username and password.");
       return;
     }
 
     setLoading(true);
 
     try {
-      const response = await authService.login(
-        username.trim(),
-        password
+      const response = await axios.post(
+        "http://localhost:8081/api/auth/login",
+        {
+          username: username.trim(),
+          password: password
+        }
       );
 
+      const data = response.data;
+
       const user = {
-        username: response.username,
-        role: response.role
+        username: data.username,
+        role: data.role
       };
 
+      // Store authentication details
+      localStorage.setItem("token", data.token);
+      localStorage.setItem(
+        "user",
+        JSON.stringify(user)
+      );
+
+      // Update Redux global state
       dispatch(
-        setLoginSuccess({
-          token: response.token,
-          user
+        loginSuccess({
+          token: data.token,
+          user: user
         })
       );
 
-      if (response.role === "PLATFORM_ADMIN") {
-        navigate("/admin/users");
-      } else if (response.role === "DISPATCH_MANAGER") {
-        navigate("/tasks");
-      } else if (response.role === "MERCHANT_PARTNER") {
-        navigate("/merchant");
-      } else if (response.role === "FIELD_COURIER") {
-        navigate("/courier");
-      } else {
-        navigate("/");
-      }
-    } catch (error) {
-      const message =
-        error.response?.data?.message ||
-        error.response?.data ||
-        error.message ||
+      // Go to dashboard
+      navigate("/");
+
+    } catch (err) {
+      const serverMessage =
+        err.response?.data?.message ||
+        err.response?.data?.error ||
+        err.response?.data ||
+        err.message ||
         "Login failed";
 
-      dispatch(setLoginFailure(message));
-      setLocalError(String(message));
+      const message = String(serverMessage);
+
+      setError(message);
+
+      dispatch(loginFailure(message));
+
     } finally {
       setLoading(false);
     }
   };
 
-  const errorMessage = localError || auth.error || "";
+  const finalError =
+    error || auth?.error || "";
 
   const isRevoked =
-    errorMessage.toLowerCase().includes("revoked");
+    String(finalError)
+      .toLowerCase()
+      .includes("revoked");
 
   const isInvalid =
-    errorMessage.toLowerCase().includes("invalid") ||
-    errorMessage.toLowerCase().includes("not found");
+    String(finalError)
+      .toLowerCase()
+      .includes("invalid") ||
+    String(finalError)
+      .toLowerCase()
+      .includes("not found");
 
   return (
     <div className="login-page">
+
       <div className="login-card">
+
         <div className="brand-mark">
           LAST<span>MILE</span>
         </div>
 
-        <h1>Logistics Command Center</h1>
+        <h1>
+          Logistics Command Center
+        </h1>
 
         <p className="login-subtitle">
           Secure delivery management terminal
         </p>
 
         <form onSubmit={handleSubmit}>
+
+          {/* Username */}
+
           <div className="form-group">
-            <label htmlFor="username">Username</label>
+
+            <label htmlFor="username">
+              Username
+            </label>
 
             <input
               id="username"
               type="text"
               placeholder="e.g. dispatch_01"
               value={username}
-              onChange={(e) => setUsername(e.target.value)}
+              onChange={(event) =>
+                setUsername(event.target.value)
+              }
               autoComplete="username"
             />
+
           </div>
 
+          {/* Password */}
+
           <div className="form-group">
-            <label htmlFor="password">Password</label>
+
+            <label htmlFor="password">
+              Password
+            </label>
 
             <input
               id="password"
               type="password"
               placeholder="••••••"
               value={password}
-              onChange={(e) => setPassword(e.target.value)}
+              onChange={(event) =>
+                setPassword(event.target.value)
+              }
               autoComplete="current-password"
             />
+
           </div>
+
+          {/* Revoked account message */}
 
           {isRevoked && (
             <p className="error-message">
@@ -129,25 +170,40 @@ function Login() {
             </p>
           )}
 
+          {/* Invalid login message */}
+
           {isInvalid && !isRevoked && (
             <p className="error-message">
               Login is invalid. Please check your credentials.
             </p>
           )}
 
-          {!isRevoked && !isInvalid && localError && (
-            <p className="error-message">{localError}</p>
-          )}
+          {/* Other errors */}
+
+          {!isRevoked &&
+            !isInvalid &&
+            finalError && (
+              <p className="error-message">
+                {finalError}
+              </p>
+            )}
+
+          {/* Login button */}
 
           <button
             type="submit"
             className="primary-button login-button"
             disabled={loading}
           >
-            {loading ? "Verifying Identity..." : "Login"}
+            {loading
+              ? "Verifying Identity..."
+              : "Login"}
           </button>
+
         </form>
+
       </div>
+
     </div>
   );
 }
