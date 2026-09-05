@@ -35,6 +35,7 @@ function Navbar() {
           </Link>
         )}
 
+        {/* Admin */}
         {user?.role ===
           "PLATFORM_ADMIN" && (
           <>
@@ -48,6 +49,7 @@ function Navbar() {
           </>
         )}
 
+        {/* Dispatch Manager */}
         {user?.role ===
           "DISPATCH_MANAGER" && (
           <Link to="/tasks">
@@ -55,6 +57,7 @@ function Navbar() {
           </Link>
         )}
 
+        {/* Merchant */}
         {user?.role ===
           "MERCHANT_PARTNER" && (
           <>
@@ -68,10 +71,11 @@ function Navbar() {
           </>
         )}
 
+        {/* Courier */}
         {user?.role ===
           "FIELD_COURIER" && (
-          <Link to="/courier">
-            Courier Dashboard
+          <Link to="/courier/tasks">
+            Delivery Tasks
           </Link>
         )}
 
@@ -88,8 +92,8 @@ function Navbar() {
         {user && (
           <button
             type="button"
-            onClick={handleLogout}
             className="logout-button"
+            onClick={handleLogout}
           >
             Logout
           </button>
