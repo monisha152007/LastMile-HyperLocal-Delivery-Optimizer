@@ -15,7 +15,9 @@ function CourierHome() {
             FIELD OPERATIONS
           </p>
 
-          <h1>Courier Home</h1>
+          <h1>
+            Courier Home
+          </h1>
 
           <p className="page-description">
             Welcome to your delivery operations center.
@@ -27,7 +29,7 @@ function CourierHome() {
 
       <div className="courier-welcome-card">
         <div>
-          <p className="stat-label">
+          <p className="module-label">
             COURIER
           </p>
 
@@ -43,7 +45,10 @@ function CourierHome() {
 
         <div className="courier-status">
           <span className="status-dot"></span>
-          <span>ACTIVE</span>
+
+          <span>
+            ACTIVE
+          </span>
         </div>
       </div>
 
@@ -61,7 +66,9 @@ function CourierHome() {
               DELIVERY OPERATIONS
             </p>
 
-            <h3>My Deliveries</h3>
+            <h3>
+              My Deliveries
+            </h3>
 
             <p>
               View your assigned deliveries and update
@@ -80,11 +87,13 @@ function CourierHome() {
               WORKFLOW
             </p>
 
-            <h3>Delivery Process</h3>
+            <h3>
+              Delivery Process
+            </h3>
 
             <p>
-              Pick up, start delivery, and complete your
-              assigned missions.
+              Pick up, start delivery, and complete
+              your assigned missions.
             </p>
           </div>
         </div>

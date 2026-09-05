@@ -89,7 +89,9 @@ function AdminDashboard() {
       </div>
 
       <div className="admin-welcome-panel">
-        <span>Authenticated Administrator</span>
+        <span>
+          Authenticated Administrator
+        </span>
 
         <strong>
           {user?.username || "Administrator"}
