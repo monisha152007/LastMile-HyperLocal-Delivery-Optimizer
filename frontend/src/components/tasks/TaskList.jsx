@@ -1,35 +1,16 @@
-import React, {
-  useEffect,
-  useState
-} from "react";
-
+import React, { useEffect, useState } from "react";
 import axios from "axios";
-
-import { useSelector } from "react-redux";
-
 import EmptyState from "../common/EmptyState";
 
 function TaskList() {
-  const user = useSelector(
-    (state) => state.auth.user
-  );
-
   const [tasks, setTasks] = useState([]);
-  const [couriers, setCouriers] = useState([]);
   const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    fetchTasks();
-
-    if (
-      user?.role ===
-      "DISPATCH_MANAGER"
-    ) {
-      fetchCouriers();
-    }
-  }, [user?.role]);
+  const [error, setError] = useState("");
 
   const fetchTasks = async () => {
+    setLoading(true);
+    setError("");
+
     try {
       const response = await axios.get(
         "http://localhost:8081/api/tasks/all"
@@ -37,230 +18,112 @@ function TaskList() {
 
       const data = response.data;
 
-      if (Array.isArray(data)) {
-        setTasks(data);
-      } else if (
-        Array.isArray(data?.content)
-      ) {
-        setTasks(data.content);
-      } else {
-        setTasks([]);
-      }
+      // Backend may return either an array or Spring Page object
+      const list = Array.isArray(data)
+        ? data
+        : data?.content || [];
 
-    } catch (error) {
-      setTasks([]);
+      setTasks(list);
+    } catch (err) {
+      setError(
+        err.response?.data?.message ||
+          err.response?.data ||
+          err.message ||
+          "Unable to load delivery tasks."
+      );
     } finally {
       setLoading(false);
     }
   };
 
-  const fetchCouriers = async () => {
-    try {
-      const response = await axios.get(
-        "http://localhost:8081/api/tasks/available-couriers"
-      );
-
-      const data = response.data;
-
-      setCouriers(
-        Array.isArray(data)
-          ? data
-          : data?.content || []
-      );
-
-    } catch (error) {
-      setCouriers([]);
-    }
-  };
-
-  const assignTask = async (
-    taskId,
-    courierId
-  ) => {
-    try {
-      await axios.put(
-        `http://localhost:8081/api/tasks/${taskId}/assign`,
-        {
-          courierId: Number(courierId)
-        }
-      );
-
-      fetchTasks();
-
-    } catch (error) {
-      console.error(error);
-    }
-  };
-
-  if (loading) {
-    return (
-      <section className="page-section">
-
-        <h1>
-          Logistics Optimization Queue
-        </h1>
-
-        <p>
-          Loading delivery tasks...
-        </p>
-
-      </section>
-    );
-  }
+  useEffect(() => {
+    fetchTasks();
+  }, []);
 
   return (
     <section className="page-section">
-
       <div className="page-header">
-
         <div>
+          <p className="eyebrow">DELIVERY OPERATIONS</p>
 
-          <p className="eyebrow">
-            DISPATCH CONTROL
+          <h1>Logistics Optimization Queue</h1>
+
+          <p className="page-description">
+            Monitor and manage delivery tasks.
           </p>
-
-          <h1>
-            Logistics Optimization Queue
-          </h1>
-
         </div>
-
       </div>
 
-      {tasks.length === 0 ? (
-
-        <EmptyState
-          message="No delivery tasks are currently available."
-        />
-
+      {loading ? (
+        <div className="loading-state">
+          <div className="spinner"></div>
+          <p>Loading Delivery Tasks...</p>
+        </div>
+      ) : error ? (
+        <div className="error-panel">
+          {String(error)}
+        </div>
+      ) : tasks.length === 0 ? (
+        <EmptyState message="No delivery tasks found." />
       ) : (
-
         <div className="table-card">
+          <div className="table-wrapper">
+            <table className="task-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Parcel</th>
+                  <th>Pickup</th>
+                  <th>Delivery</th>
+                  <th>Weight</th>
+                  <th>Status</th>
+                  <th>Priority</th>
+                </tr>
+              </thead>
 
-          <table className="task-table">
-
-            <thead>
-
-              <tr>
-                <th>ID</th>
-                <th>Pickup</th>
-                <th>Delivery</th>
-                <th>Weight</th>
-                <th>Priority</th>
-                <th>Status</th>
-                <th>Merchant</th>
-                <th>Courier</th>
-
-                {user?.role ===
-                  "DISPATCH_MANAGER" && (
-                  <th>Action</th>
-                )}
-
-              </tr>
-
-            </thead>
-
-            <tbody>
-
-              {tasks.map((task) => {
-
-                const status =
-                  String(
-                    task.status || "OPEN"
-                  ).toUpperCase();
-
-                return (
+              <tbody>
+                {tasks.map((task) => (
                   <tr key={task.id}>
+                    <td>#{task.id}</td>
 
-                    <td>
-                      #{task.id}
+                    <td className="task-id">
+                      {task.parcelName ||
+                        task.name ||
+                        `Task ${task.id}`}
                     </td>
 
                     <td>
-                      {task.pickupLocation ||
-                        "—"}
+                      {task.pickupLocation || "—"}
                     </td>
 
                     <td>
-                      {task.deliveryLocation ||
-                        "—"}
+                      {task.deliveryLocation || "—"}
                     </td>
 
                     <td>
-                      {task.packageWeightKg ??
-                        "—"}
+                      {task.packageWeightKg ?? "—"} kg
                     </td>
 
                     <td>
-                      {task.priority ||
-                        "—"}
-                    </td>
-
-                    <td>
-                      <span className="status-badge">
-                        {status}
+                      <span
+                        className={`status-badge status-${String(
+                          task.status || ""
+                        ).toLowerCase()}`}
+                      >
+                        {task.status || "UNKNOWN"}
                       </span>
                     </td>
 
                     <td>
-                      {task.merchantName ||
-                        "—"}
+                      {task.priority || "—"}
                     </td>
-
-                    <td>
-                      {task.courierName ||
-                        "Unassigned"}
-                    </td>
-
-                    {user?.role ===
-                      "DISPATCH_MANAGER" && (
-
-                      <td>
-
-                        {status === "OPEN" && (
-                          <button
-                            type="button"
-                            className="small-button"
-                            onClick={() =>
-                              assignTask(
-                                task.id,
-                                task.courierId
-                              )
-                            }
-                          >
-                            Assign
-                          </button>
-                        )}
-
-                        {status === "PENDING" && (
-                          <button
-                            type="button"
-                            className="small-button"
-                            onClick={() =>
-                              assignTask(
-                                task.id,
-                                task.courierId
-                              )
-                            }
-                          >
-                            Reassign
-                          </button>
-                        )}
-
-                      </td>
-                    )}
-
                   </tr>
-                );
-              })}
-
-            </tbody>
-
-          </table>
-
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       )}
-
     </section>
   );
 }
