@@ -8,6 +8,7 @@ import TaskList from "./components/tasks/TaskList";
 import CreateTask from "./components/merchant/CreateTask";
 import MyOrders from "./components/merchant/MyOrders";
 import UserManagement from "./components/admin/UserManagement";
+import AdminDashboard from "./components/admin/AdminDashboard";
 
 function ProtectedRoute({
   children,
@@ -41,7 +42,7 @@ function Home() {
   }
 
   if (user.role === "PLATFORM_ADMIN") {
-    return <Navigate to="/admin/users" />;
+    return <Navigate to="/admin" />;
   }
 
   if (user.role === "DISPATCH_MANAGER") {
@@ -59,6 +60,35 @@ function Home() {
   return <Navigate to="/login" />;
 }
 
+function AdminAuditLog() {
+  return (
+    <section className="page-section">
+      <div className="page-header">
+        <div>
+          <p className="eyebrow">
+            ADMINISTRATION
+          </p>
+
+          <h1>System Audit Log</h1>
+
+          <p className="page-description">
+            Review logistics activity and delivery task
+            audit records.
+          </p>
+        </div>
+      </div>
+
+      <div className="empty-state">
+        <div className="empty-icon">◷</div>
+
+        <p>
+          Audit activity will appear here.
+        </p>
+      </div>
+    </section>
+  );
+}
+
 function App() {
   return (
     <>
@@ -66,16 +96,19 @@ function App() {
 
       <Routes>
 
+        {/* Login */}
         <Route
           path="/login"
           element={<Login />}
         />
 
+        {/* Home / role-based redirect */}
         <Route
           path="/"
           element={<Home />}
         />
 
+        {/* Dispatch Manager */}
         <Route
           path="/tasks"
           element={
@@ -89,6 +122,7 @@ function App() {
           }
         />
 
+        {/* Merchant */}
         <Route
           path="/merchant"
           element={
@@ -102,6 +136,7 @@ function App() {
           }
         />
 
+        {/* Merchant Orders */}
         <Route
           path="/merchant/orders"
           element={
@@ -115,6 +150,21 @@ function App() {
           }
         />
 
+        {/* Admin Control Center */}
+        <Route
+          path="/admin"
+          element={
+            <ProtectedRoute
+              allowedRoles={[
+                "PLATFORM_ADMIN"
+              ]}
+            >
+              <AdminDashboard />
+            </ProtectedRoute>
+          }
+        />
+
+        {/* Admin User Management */}
         <Route
           path="/admin/users"
           element={
@@ -128,6 +178,21 @@ function App() {
           }
         />
 
+        {/* Admin Audit Log */}
+        <Route
+          path="/admin/audit"
+          element={
+            <ProtectedRoute
+              allowedRoles={[
+                "PLATFORM_ADMIN"
+              ]}
+            >
+              <AdminAuditLog />
+            </ProtectedRoute>
+          }
+        />
+
+        {/* Courier */}
         <Route
           path="/courier"
           element={
