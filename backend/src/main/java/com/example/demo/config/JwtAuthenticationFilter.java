@@ -23,14 +23,21 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     private JwtService jwtService;
 
     @Override
-    protected void doFilterInternal(HttpServletRequest request,
-                                    HttpServletResponse response,
-                                    FilterChain filterChain)
+    protected void doFilterInternal(
+            HttpServletRequest request,
+            HttpServletResponse response,
+            FilterChain filterChain)
             throws ServletException, IOException {
 
         String authHeader = request.getHeader("Authorization");
 
-        if (authHeader == null || !authHeader.startsWith("Bearer ")) {
+        /*
+         * No JWT supplied.
+         * Let Spring Security handle the request normally.
+         */
+        if (authHeader == null ||
+                !authHeader.startsWith("Bearer ")) {
+
             filterChain.doFilter(request, response);
             return;
         }
@@ -39,30 +46,80 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
         try {
 
-            String username = jwtService.extractUsername(token);
-            String role = jwtService.extractRole(token);
+            String username =
+                    jwtService.extractUsername(token);
 
+            String role =
+                    jwtService.extractRole(token);
+
+            /*
+             * Make sure both username and role
+             * were successfully extracted.
+             */
             if (username != null &&
-                    SecurityContextHolder.getContext().getAuthentication() == null) {
+                    !username.isBlank() &&
+                    role != null &&
+                    !role.isBlank() &&
+                    SecurityContextHolder
+                            .getContext()
+                            .getAuthentication() == null) {
+
+                /*
+                 * Normalize the role.
+                 *
+                 * Database/JWT should normally contain:
+                 *
+                 * DISPATCH_MANAGER
+                 *
+                 * Spring's hasRole("DISPATCH_MANAGER")
+                 * expects:
+                 *
+                 * ROLE_DISPATCH_MANAGER
+                 *
+                 * If the JWT already contains ROLE_,
+                 * don't add it twice.
+                 */
+                String normalizedRole = role.trim();
+
+                if (normalizedRole.startsWith("ROLE_")) {
+                    normalizedRole =
+                            normalizedRole.substring(5);
+                }
+
+                String authority =
+                        "ROLE_" + normalizedRole;
 
                 UsernamePasswordAuthenticationToken authentication =
                         new UsernamePasswordAuthenticationToken(
                                 username,
                                 null,
                                 Collections.singletonList(
-                                        new SimpleGrantedAuthority("ROLE_" + role)
+                                        new SimpleGrantedAuthority(
+                                                authority
+                                        )
                                 )
                         );
 
                 authentication.setDetails(
                         new WebAuthenticationDetailsSource()
-                                .buildDetails(request));
+                                .buildDetails(request)
+                );
 
-                SecurityContextHolder.getContext()
+                SecurityContextHolder
+                        .getContext()
                         .setAuthentication(authentication);
             }
 
-        } catch (Exception ignored) {
+        } catch (Exception e) {
+
+            /*
+             * Invalid/expired JWT.
+             *
+             * Do not create an authentication object.
+             * Spring Security will handle the request.
+             */
+            SecurityContextHolder
+                    .clearContext();
         }
 
         filterChain.doFilter(request, response);
