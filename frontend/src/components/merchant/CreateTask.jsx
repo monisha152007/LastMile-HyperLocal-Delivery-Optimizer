@@ -22,6 +22,7 @@ function CreateTask() {
     const loadStores = async () => {
       try {
         setLoading(true);
+        setError("");
 
         const data = await merchantService.getMyStores();
 
@@ -67,7 +68,6 @@ function CreateTask() {
     setError("");
     setSuccess("");
 
-    // Required validation
     if (!form.parcelName.trim()) {
       setError("Parcel name is required.");
       return;
@@ -143,8 +143,6 @@ function CreateTask() {
 
       <div className="form-card">
         <form onSubmit={handleSubmit}>
-
-          {/* T22 - parcel name MUST be required */}
           <div className="form-group">
             <label htmlFor="parcelName">
               Parcel Name
@@ -154,7 +152,7 @@ function CreateTask() {
               id="parcelName"
               name="parcelName"
               type="text"
-              placeholder="e.g. Artisanal Bread Batch A"
+              placeholder="e.g., Artisanal Bread Batch A"
               value={form.parcelName}
               onChange={handleChange}
               required
