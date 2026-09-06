@@ -9,16 +9,13 @@ import TaskList from "./components/tasks/TaskList";
 
 import CreateTask from "./components/merchant/CreateTask";
 import MyOrders from "./components/merchant/MyOrders";
-import MerchantDashboard from "./components/merchant/MerchantDashboard";
 
 import UserManagement from "./components/admin/UserManagement";
-import AdminDashboard from "./components/admin/AdminDashboard";
 import SystemAuditLog from "./components/admin/SystemAuditLog";
-
-import ManagerDashboard from "./components/manager/ManagerDashboard";
 
 import CourierHome from "./components/courier/CourierHome";
 import CourierDashboard from "./components/courier/CourierDashboard";
+
 
 function ProtectedRoute({
   children,
@@ -29,18 +26,19 @@ function ProtectedRoute({
   );
 
   if (!user) {
-    return <Navigate to="/login" />;
+    return <Navigate to="/login" replace />;
   }
 
   if (
     allowedRoles &&
     !allowedRoles.includes(user.role)
   ) {
-    return <Navigate to="/" />;
+    return <Navigate to="/" replace />;
   }
 
   return children;
 }
+
 
 function Home() {
   const user = useSelector(
@@ -48,27 +46,28 @@ function Home() {
   );
 
   if (!user) {
-    return <Navigate to="/login" />;
+    return <Navigate to="/login" replace />;
   }
 
   if (user.role === "PLATFORM_ADMIN") {
-    return <Navigate to="/admin" />;
+    return <Navigate to="/admin" replace />;
   }
 
   if (user.role === "DISPATCH_MANAGER") {
-    return <Navigate to="/manager" />;
+    return <Navigate to="/manager" replace />;
   }
 
   if (user.role === "MERCHANT_PARTNER") {
-    return <Navigate to="/merchant/home" />;
+    return <Navigate to="/merchant" replace />;
   }
 
   if (user.role === "FIELD_COURIER") {
-    return <Navigate to="/courier" />;
+    return <Navigate to="/courier" replace />;
   }
 
-  return <Navigate to="/login" />;
+  return <Navigate to="/login" replace />;
 }
+
 
 function App() {
   return (
@@ -77,34 +76,29 @@ function App() {
 
       <Routes>
 
-        {/* Login */}
+        {/* =========================
+            LOGIN
+        ========================== */}
+
         <Route
           path="/login"
           element={<Login />}
         />
 
-        {/* Role-based Home */}
+
+        {/* =========================
+            HOME
+        ========================== */}
+
         <Route
           path="/"
           element={<Home />}
         />
 
-        {/* ========================= */}
-        {/* DISPATCH MANAGER */}
-        {/* ========================= */}
 
-        <Route
-          path="/manager"
-          element={
-            <ProtectedRoute
-              allowedRoles={[
-                "DISPATCH_MANAGER"
-              ]}
-            >
-              <ManagerDashboard />
-            </ProtectedRoute>
-          }
-        />
+        {/* =========================
+            DISPATCH MANAGER
+        ========================== */}
 
         <Route
           path="/tasks"
@@ -119,22 +113,23 @@ function App() {
           }
         />
 
-        {/* ========================= */}
-        {/* MERCHANT */}
-        {/* ========================= */}
-
         <Route
-          path="/merchant/home"
+          path="/manager"
           element={
             <ProtectedRoute
               allowedRoles={[
-                "MERCHANT_PARTNER"
+                "DISPATCH_MANAGER"
               ]}
             >
-              <MerchantDashboard />
+              <TaskList />
             </ProtectedRoute>
           }
         />
+
+
+        {/* =========================
+            MERCHANT
+        ========================== */}
 
         <Route
           path="/merchant"
@@ -162,9 +157,10 @@ function App() {
           }
         />
 
-        {/* ========================= */}
-        {/* PLATFORM ADMIN */}
-        {/* ========================= */}
+
+        {/* =========================
+            ADMIN
+        ========================== */}
 
         <Route
           path="/admin"
@@ -174,7 +170,7 @@ function App() {
                 "PLATFORM_ADMIN"
               ]}
             >
-              <AdminDashboard />
+              <UserManagement />
             </ProtectedRoute>
           }
         />
@@ -205,9 +201,24 @@ function App() {
           }
         />
 
-        {/* ========================= */}
-        {/* COURIER */}
-        {/* ========================= */}
+        {/* Also support /admin/audit-log */}
+        <Route
+          path="/admin/audit-log"
+          element={
+            <ProtectedRoute
+              allowedRoles={[
+                "PLATFORM_ADMIN"
+              ]}
+            >
+              <SystemAuditLog />
+            </ProtectedRoute>
+          }
+        />
+
+
+        {/* =========================
+            COURIER
+        ========================== */}
 
         <Route
           path="/courier"
@@ -223,7 +234,7 @@ function App() {
         />
 
         <Route
-          path="/courier/tasks"
+          path="/courier/dashboard"
           element={
             <ProtectedRoute
               allowedRoles={[

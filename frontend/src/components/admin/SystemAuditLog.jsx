@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import axios from "axios";
+import adminService from "../../services/adminService";
 import EmptyState from "../common/EmptyState";
 
 function SystemAuditLog() {
@@ -7,25 +7,37 @@ function SystemAuditLog() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  useEffect(() => {
-    axios
-      .get("http://localhost:8081/api/admin/tasks")
-      .then((response) => {
-        const data = response.data;
+  const loadAuditTasks = async () => {
+    try {
+      setLoading(true);
+      setError("");
 
-        if (Array.isArray(data)) {
-          setTasks(data);
-        } else {
-          setTasks(data.content || []);
-        }
-      })
-      .catch((err) => {
-        console.error(err);
-        setError("Unable to load system audit log.");
-      })
-      .finally(() => {
-        setLoading(false);
-      });
+      const data = await adminService.getAuditTasks();
+
+      const list = Array.isArray(data)
+        ? data
+        : data?.content || [];
+
+      setTasks(list);
+    } catch (err) {
+      console.error(
+        "Failed to load system audit log:",
+        err
+      );
+
+      setError(
+        err.response?.data?.message ||
+          err.response?.data ||
+          err.message ||
+          "Unable to load system audit log."
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    loadAuditTasks();
   }, []);
 
   if (loading) {
@@ -39,60 +51,71 @@ function SystemAuditLog() {
     );
   }
 
-  if (error) {
-    return (
-      <section className="page-section">
-        <div className="error-panel">{error}</div>
-      </section>
-    );
-  }
-
   return (
     <section className="page-section">
       <div className="page-header">
         <div>
-          <p className="eyebrow">ADMINISTRATION</p>
+          <p className="eyebrow">
+            ADMINISTRATION
+          </p>
+
           <h1>System Audit Log</h1>
+
           <p className="page-description">
-            Comprehensive historical oversight of all logistics missions.
+            Comprehensive historical oversight of all
+            logistics missions.
           </p>
         </div>
       </div>
 
-      {tasks.length === 0 ? (
-        <EmptyState message="No logistics audit records found." />
+      {error ? (
+        <div className="error-panel">
+          {String(error)}
+        </div>
+      ) : tasks.length === 0 ? (
+        <EmptyState message="No audit records found." />
       ) : (
-        <div className="audit-table-container">
+        <div className="table-card">
           <div className="table-wrapper">
-            <table className="audit-table">
+            <table className="task-table">
               <thead>
                 <tr>
-                  <th>ID</th>
-                  <th>PARCEL</th>
-                  <th>MERCHANT</th>
-                  <th>COURIER</th>
-                  <th>PICKUP</th>
-                  <th>DESTINATION</th>
-                  <th>WEIGHT</th>
-                  <th>STATUS</th>
+                  <th>Task ID</th>
+                  <th>Parcel Name</th>
+                  <th>Merchant Info</th>
+                  <th>Courier Info</th>
+                  <th>Pickup</th>
+                  <th>Destination</th>
+                  <th>Weight</th>
+                  <th>Status</th>
                 </tr>
               </thead>
 
               <tbody>
                 {tasks.map((task) => (
                   <tr key={task.id}>
-                    <td>{task.id}</td>
-
                     <td>
-                      {task.parcelName || task.name || "—"}
+                      #{task.id}
+                    </td>
+
+                    <td className="task-id">
+                      {task.parcelName ||
+                        task.name ||
+                        "—"}
                     </td>
 
                     <td>
-                      {task.merchantName || "—"}
+                      {task.merchantName ||
+                        task.merchant?.username ||
+                        task.merchant?.name ||
+                        "—"}
                     </td>
 
                     <td>
-                      {task.courierName || "—"}
+                      {task.courierName ||
+                        task.courier?.username ||
+                        task.courier?.name ||
+                        "—"}
                     </td>
 
                     <td>
@@ -100,19 +123,27 @@ function SystemAuditLog() {
                     </td>
 
                     <td>
-                      {task.deliveryLocation || "—"}
+                      {task.deliveryLocation ||
+                        task.destination ||
+                        "—"}
                     </td>
 
                     <td>
-                      {task.packageWeightKg
-                        ? `${task.packageWeightKg} kg`
-                        : "—"}
+                      {task.packageWeightKg ??
+                        task.weight ??
+                        "—"}
+                      {(
+                        task.packageWeightKg != null ||
+                        task.weight != null
+                      )
+                        ? " kg"
+                        : ""}
                     </td>
 
                     <td>
                       <span
-                        className={`audit-status audit-status-${(
-                          task.status || "unknown"
+                        className={`status-badge status-${String(
+                          task.status || ""
                         ).toLowerCase()}`}
                       >
                         {task.status || "UNKNOWN"}
