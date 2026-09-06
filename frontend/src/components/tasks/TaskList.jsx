@@ -1,31 +1,100 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { useSelector } from "react-redux";
+
 import EmptyState from "../common/EmptyState";
 
 function TaskList() {
+  const user = useSelector((state) => state.auth.user);
+
   const [tasks, setTasks] = useState([]);
   const [couriers, setCouriers] = useState([]);
   const [selectedCourier, setSelectedCourier] = useState({});
+
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  const auth = useSelector((state) => state.auth);
+  /*
+   * Get JWT from localStorage.
+   *
+   * This also works if your existing login code stores
+   * the authentication object instead of storing only "token".
+   */
+  const getToken = () => {
+    const possibleKeys = [
+      "token",
+      "jwt",
+      "accessToken",
+      "auth",
+      "user"
+    ];
 
-  const user = auth?.user;
+    for (const key of possibleKeys) {
+      const value = localStorage.getItem(key);
 
-  const role =
-    user?.role ||
-    auth?.role ||
-    localStorage.getItem("role");
+      if (!value) {
+        continue;
+      }
 
+      // Direct JWT string
+      if (value.startsWith("eyJ")) {
+        return value;
+      }
+
+      // JSON object containing token
+      try {
+        const parsed = JSON.parse(value);
+
+        if (parsed?.token) {
+          return parsed.token;
+        }
+
+        if (parsed?.accessToken) {
+          return parsed.accessToken;
+        }
+
+        if (parsed?.jwt) {
+          return parsed.jwt;
+        }
+      } catch (e) {
+        // Ignore invalid JSON and continue checking
+      }
+    }
+
+    return null;
+  };
+
+
+  /*
+   * Axios configuration with JWT.
+   */
+  const authConfig = () => {
+    const token = getToken();
+
+    if (!token) {
+      return {};
+    }
+
+    return {
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json"
+      }
+    };
+  };
+
+
+  /*
+   * Load all delivery tasks.
+   */
   const fetchTasks = async () => {
-    setLoading(true);
-    setError("");
-
     try {
+      setLoading(true);
+      setError("");
+
       const response = await axios.get(
-        "http://localhost:8081/api/tasks/all"
+        "http://localhost:8081/api/tasks/all",
+        authConfig()
       );
 
       const data = response.data;
@@ -35,11 +104,14 @@ function TaskList() {
         : data?.content || [];
 
       setTasks(list);
-    } catch (err) {
+
+    } catch (error) {
+      console.error("Failed to load tasks:", error);
+
       setError(
-        err.response?.data?.message ||
-          err.response?.data ||
-          err.message ||
+        error.response?.data?.message ||
+          error.response?.data ||
+          error.message ||
           "Unable to load delivery tasks."
       );
     } finally {
@@ -47,10 +119,15 @@ function TaskList() {
     }
   };
 
+
+  /*
+   * Load available couriers for dispatch managers.
+   */
   const fetchCouriers = async () => {
     try {
       const response = await axios.get(
-        "http://localhost:8081/api/tasks/available-couriers"
+        "http://localhost:8081/api/tasks/available-couriers",
+        authConfig()
       );
 
       const data = response.data;
@@ -60,29 +137,38 @@ function TaskList() {
         : data?.content || [];
 
       setCouriers(list);
-    } catch (err) {
+
+    } catch (error) {
       console.error(
-        "Failed to load couriers:",
-        err
+        "Failed to load available couriers:",
+        error
       );
 
       setCouriers([]);
     }
   };
 
+
+  /*
+   * Load tasks and couriers.
+   */
   useEffect(() => {
     fetchTasks();
 
-    if (role === "DISPATCH_MANAGER") {
+    if (user?.role === "DISPATCH_MANAGER") {
       fetchCouriers();
     }
-  }, [role]);
+  }, [user?.role]);
 
+
+  /*
+   * Assign / reassign a courier.
+   */
   const handleAssign = async (taskId) => {
     const courierId = selectedCourier[taskId];
 
     if (!courierId) {
-      alert("Please select a courier.");
+      window.alert("Please select a courier.");
       return;
     }
 
@@ -90,41 +176,83 @@ function TaskList() {
       await axios.put(
         `http://localhost:8081/api/tasks/${taskId}/assign`,
         {
-          courierId: Number(courierId),
-        }
+          courierId: Number(courierId)
+        },
+        authConfig()
       );
 
       await fetchTasks();
+      await fetchCouriers();
 
       setSelectedCourier((prev) => ({
         ...prev,
-        [taskId]: "",
+        [taskId]: ""
       }));
-    } catch (err) {
+
+    } catch (error) {
       console.error(
         "Assignment failed:",
-        err
+        error
       );
 
-      alert(
-        err.response?.data?.message ||
+      window.alert(
+        error.response?.data?.message ||
+          error.response?.data ||
           "Unable to assign courier."
       );
     }
   };
 
-  const handleCourierChange = (
-    taskId,
-    courierId
-  ) => {
-    setSelectedCourier((prev) => ({
-      ...prev,
-      [taskId]: courierId,
-    }));
-  };
+
+  /*
+   * Display loading state.
+   */
+  if (loading) {
+    return (
+      <section className="page-section">
+        <div className="loading-state">
+          <div className="spinner"></div>
+          <p>Loading Delivery Tasks...</p>
+        </div>
+      </section>
+    );
+  }
+
+
+  /*
+   * Display error.
+   */
+  if (error) {
+    return (
+      <section className="page-section">
+        <div className="page-header">
+          <div>
+            <p className="eyebrow">
+              DELIVERY OPERATIONS
+            </p>
+
+            <h1>
+              Logistics Optimization Queue
+            </h1>
+
+            <p className="page-description">
+              Monitor and manage delivery tasks.
+            </p>
+          </div>
+        </div>
+
+        <div className="error-panel">
+          {String(error)}
+        </div>
+      </section>
+    );
+  }
+
 
   return (
     <section className="page-section">
+
+      {/* PAGE HEADER */}
       <div className="page-header">
         <div>
           <p className="eyebrow">
@@ -141,26 +269,20 @@ function TaskList() {
         </div>
       </div>
 
-      {loading ? (
-        <div className="loading-state">
-          <div className="spinner"></div>
 
-          <p>
-            Loading Delivery Tasks...
-          </p>
-        </div>
-      ) : error ? (
-        <div className="error-panel">
-          {String(error)}
-        </div>
-      ) : tasks.length === 0 ? (
+      {/* EMPTY STATE */}
+      {tasks.length === 0 ? (
         <EmptyState
           message="No delivery tasks found."
         />
       ) : (
+
         <div className="table-card">
+
           <div className="table-wrapper">
+
             <table className="task-table">
+
               <thead>
                 <tr>
                   <th>ID</th>
@@ -169,41 +291,60 @@ function TaskList() {
                   <th>Delivery</th>
                   <th>Weight</th>
                   <th>Status</th>
-                  <th>Priority</th>
-                  <th>Action</th>
+
+                  {user?.role ===
+                    "DISPATCH_MANAGER" && (
+                    <th>Action</th>
+                  )}
                 </tr>
               </thead>
 
+
               <tbody>
+
                 {tasks.map((task) => (
+
                   <tr key={task.id}>
+
+                    {/* ID */}
                     <td>
                       #{task.id}
                     </td>
 
+
+                    {/* PARCEL */}
                     <td className="task-id">
                       {task.parcelName ||
                         task.name ||
                         `Task ${task.id}`}
                     </td>
 
+
+                    {/* PICKUP */}
                     <td>
                       {task.pickupLocation ||
                         "—"}
                     </td>
 
+
+                    {/* DELIVERY */}
                     <td>
                       {task.deliveryLocation ||
                         "—"}
                     </td>
 
+
+                    {/* WEIGHT */}
                     <td>
                       {task.packageWeightKg ??
                         "—"}{" "}
                       kg
                     </td>
 
+
+                    {/* STATUS */}
                     <td>
+
                       <span
                         className={`status-badge status-${String(
                           task.status || ""
@@ -212,39 +353,47 @@ function TaskList() {
                         {task.status ||
                           "UNKNOWN"}
                       </span>
+
                     </td>
 
-                    <td>
-                      {task.priority || "—"}
-                    </td>
 
-                    <td>
-                      {role ===
-                        "DISPATCH_MANAGER" &&
-                        task.status ===
-                          "OPEN" && (
+                    {/* MANAGER ACTION */}
+                    {user?.role ===
+                      "DISPATCH_MANAGER" && (
+
+                      <td>
+
+                        {(task.status ===
+                          "OPEN" ||
+                          task.status ===
+                            "PENDING") && (
+
                           <div className="assign-section">
+
                             <select
-                              aria-label={`Courier for task ${task.id}`}
                               value={
                                 selectedCourier[
                                   task.id
                                 ] || ""
                               }
-                              onChange={(event) =>
-                                handleCourierChange(
-                                  task.id,
-                                  event.target
-                                    .value
+                              onChange={(e) =>
+                                setSelectedCourier(
+                                  (prev) => ({
+                                    ...prev,
+                                    [task.id]:
+                                      e.target.value
+                                  })
                                 )
                               }
                             >
+
                               <option value="">
                                 Select Courier
                               </option>
 
                               {couriers.map(
                                 (courier) => (
+
                                   <option
                                     key={
                                       courier.id
@@ -257,9 +406,12 @@ function TaskList() {
                                       courier.name ||
                                       `Courier ${courier.id}`}
                                   </option>
+
                                 )
                               )}
+
                             </select>
+
 
                             <button
                               type="button"
@@ -270,74 +422,34 @@ function TaskList() {
                                 )
                               }
                             >
-                              Assign
+                              {task.status ===
+                              "PENDING"
+                                ? "Reassign"
+                                : "Assign"}
                             </button>
+
                           </div>
+
                         )}
 
-                      {role ===
-                        "DISPATCH_MANAGER" &&
-                        task.status ===
-                          "PENDING" && (
-                          <div className="assign-section">
-                            <select
-                              aria-label={`Courier for task ${task.id}`}
-                              value={
-                                selectedCourier[
-                                  task.id
-                                ] || ""
-                              }
-                              onChange={(event) =>
-                                handleCourierChange(
-                                  task.id,
-                                  event.target
-                                    .value
-                                )
-                              }
-                            >
-                              <option value="">
-                                Select Courier
-                              </option>
+                      </td>
 
-                              {couriers.map(
-                                (courier) => (
-                                  <option
-                                    key={
-                                      courier.id
-                                    }
-                                    value={
-                                      courier.id
-                                    }
-                                  >
-                                    {courier.username ||
-                                      courier.name ||
-                                      `Courier ${courier.id}`}
-                                  </option>
-                                )
-                              )}
-                            </select>
+                    )}
 
-                            <button
-                              type="button"
-                              className="small-button"
-                              onClick={() =>
-                                handleAssign(
-                                  task.id
-                                )
-                              }
-                            >
-                              Reassign
-                            </button>
-                          </div>
-                        )}
-                    </td>
                   </tr>
+
                 ))}
+
               </tbody>
+
             </table>
+
           </div>
+
         </div>
+
       )}
+
     </section>
   );
 }
