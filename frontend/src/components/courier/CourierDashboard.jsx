@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import axios from "axios";
+import api from "../../services/api";
 import EmptyState from "../common/EmptyState";
 import CapacityBar from "../common/CapacityBar";
 
@@ -13,8 +13,8 @@ function CourierDashboard() {
     setError("");
 
     try {
-      const response = await axios.get(
-        "http://localhost:8081/api/couriers/my-tasks"
+      const response = await api.get(
+        "/api/couriers/my-tasks"
       );
 
       const data = response.data;
@@ -42,8 +42,8 @@ function CourierDashboard() {
 
   const updateStatus = async (taskId, status) => {
     try {
-      await axios.put(
-        `http://localhost:8081/api/tasks/${taskId}/status?status=${status}`
+      await api.put(
+        `/api/tasks/${taskId}/status?status=${status}`
       );
 
       await loadMyTasks();
@@ -65,12 +65,17 @@ function CourierDashboard() {
     <section className="page-section">
       <div className="page-header">
         <div>
-          <p className="eyebrow">FIELD OPERATIONS</p>
+          <p className="eyebrow">
+            FIELD OPERATIONS
+          </p>
 
-          <h1>Courier Dashboard</h1>
+          <h1>
+            Courier Dashboard
+          </h1>
 
           <p className="page-description">
-            Manage your assigned deliveries and update delivery status.
+            Manage your assigned deliveries and update
+            delivery status.
           </p>
         </div>
       </div>
@@ -78,7 +83,10 @@ function CourierDashboard() {
       {loading ? (
         <div className="loading-state">
           <div className="spinner"></div>
-          <p>Loading Assigned Deliveries...</p>
+
+          <p>
+            Loading Assigned Deliveries...
+          </p>
         </div>
       ) : error ? (
         <div className="error-panel">
@@ -87,36 +95,63 @@ function CourierDashboard() {
       ) : (
         <>
           <div className="stats-grid">
+
             <div className="stat-card">
-              <span className="stat-label">ASSIGNED TASKS</span>
-              <strong>{totalTasks}</strong>
+              <span className="stat-label">
+                ASSIGNED TASKS
+              </span>
+
+              <strong>
+                {totalTasks}
+              </strong>
             </div>
 
             <div className="stat-card">
-              <span className="stat-label">COMPLETED</span>
-              <strong>{completedTasks}</strong>
+              <span className="stat-label">
+                COMPLETED
+              </span>
+
+              <strong>
+                {completedTasks}
+              </strong>
             </div>
 
             <div className="stat-card">
-              <span className="stat-label">REMAINING</span>
-              <strong>{totalTasks - completedTasks}</strong>
+              <span className="stat-label">
+                REMAINING
+              </span>
+
+              <strong>
+                {totalTasks - completedTasks}
+              </strong>
             </div>
 
             <div className="stat-card">
-              <span className="stat-label">CAPACITY</span>
+              <span className="stat-label">
+                CAPACITY
+              </span>
+
               <CapacityBar
-                value={totalTasks - completedTasks}
+                value={
+                  totalTasks - completedTasks
+                }
                 max={10}
               />
             </div>
+
           </div>
 
           {tasks.length === 0 ? (
-            <EmptyState message="No deliveries are currently assigned to you." />
+            <EmptyState
+              message="No deliveries are currently assigned to you."
+            />
           ) : (
             <div className="table-card">
+
               <div className="table-wrapper">
+
                 <table className="task-table">
+
                   <thead>
                     <tr>
                       <th>ID</th>
@@ -129,9 +164,13 @@ function CourierDashboard() {
                   </thead>
 
                   <tbody>
+
                     {tasks.map((task) => (
                       <tr key={task.id}>
-                        <td>#{task.id}</td>
+
+                        <td>
+                          #{task.id}
+                        </td>
 
                         <td>
                           {task.pickupLocation || "—"}
@@ -156,6 +195,7 @@ function CourierDashboard() {
                         </td>
 
                         <td>
+
                           {task.status === "ASSIGNED" && (
                             <button
                               type="button"
@@ -206,12 +246,18 @@ function CourierDashboard() {
                               Delivered
                             </span>
                           )}
+
                         </td>
+
                       </tr>
                     ))}
+
                   </tbody>
+
                 </table>
+
               </div>
+
             </div>
           )}
         </>
