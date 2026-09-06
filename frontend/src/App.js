@@ -3,6 +3,7 @@ import { Navigate, Route, Routes } from "react-router-dom";
 import { useSelector } from "react-redux";
 
 import Login from "./Login";
+
 import Navbar from "./components/layout/Navbar";
 
 import TaskList from "./components/tasks/TaskList";
@@ -16,6 +17,10 @@ import SystemAuditLog from "./components/admin/SystemAuditLog";
 import CourierHome from "./components/courier/CourierHome";
 import CourierDashboard from "./components/courier/CourierDashboard";
 
+
+/* =========================================================
+   PROTECTED ROUTE
+========================================================= */
 
 function ProtectedRoute({
   children,
@@ -39,6 +44,10 @@ function ProtectedRoute({
   return children;
 }
 
+
+/* =========================================================
+   HOME
+========================================================= */
 
 function Home() {
   const user = useSelector(
@@ -69,6 +78,10 @@ function Home() {
 }
 
 
+/* =========================================================
+   APP
+========================================================= */
+
 function App() {
   return (
     <>
@@ -76,9 +89,9 @@ function App() {
 
       <Routes>
 
-        {/* =========================
+        {/* =================================================
             LOGIN
-        ========================== */}
+        ================================================= */}
 
         <Route
           path="/login"
@@ -86,9 +99,9 @@ function App() {
         />
 
 
-        {/* =========================
+        {/* =================================================
             HOME
-        ========================== */}
+        ================================================= */}
 
         <Route
           path="/"
@@ -96,9 +109,9 @@ function App() {
         />
 
 
-        {/* =========================
+        {/* =================================================
             DISPATCH MANAGER
-        ========================== */}
+        ================================================= */}
 
         <Route
           path="/tasks"
@@ -113,6 +126,7 @@ function App() {
           }
         />
 
+        {/* Keep manager route available */}
         <Route
           path="/manager"
           element={
@@ -127,9 +141,9 @@ function App() {
         />
 
 
-        {/* =========================
+        {/* =================================================
             MERCHANT
-        ========================== */}
+        ================================================= */}
 
         <Route
           path="/merchant"
@@ -158,9 +172,9 @@ function App() {
         />
 
 
-        {/* =========================
+        {/* =================================================
             ADMIN
-        ========================== */}
+        ================================================= */}
 
         <Route
           path="/admin"
@@ -201,24 +215,10 @@ function App() {
           }
         />
 
-        {/* Also support /admin/audit-log */}
-        <Route
-          path="/admin/audit-log"
-          element={
-            <ProtectedRoute
-              allowedRoles={[
-                "PLATFORM_ADMIN"
-              ]}
-            >
-              <SystemAuditLog />
-            </ProtectedRoute>
-          }
-        />
 
-
-        {/* =========================
-            COURIER
-        ========================== */}
+        {/* =================================================
+            COURIER HOME
+        ================================================= */}
 
         <Route
           path="/courier"
@@ -233,8 +233,13 @@ function App() {
           }
         />
 
+
+        {/* =================================================
+            COURIER DELIVERY TASKS
+        ================================================= */}
+
         <Route
-          path="/courier/dashboard"
+          path="/courier/tasks"
           element={
             <ProtectedRoute
               allowedRoles={[
