@@ -5,7 +5,9 @@ import { useSelector } from "react-redux";
 import EmptyState from "../common/EmptyState";
 
 function TaskList() {
-  const user = useSelector((state) => state.auth.user);
+  const user = useSelector(
+    (state) => state.auth.user
+  );
 
   const [tasks, setTasks] = useState([]);
   const [couriers, setCouriers] = useState([]);
@@ -13,11 +15,14 @@ function TaskList() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  // Modal state
-  const [showAssignModal, setShowAssignModal] = useState(false);
-  const [selectedTask, setSelectedTask] = useState(null);
-  const [assigningCourier, setAssigningCourier] = useState(false);
+  const [showAssignModal, setShowAssignModal] =
+    useState(false);
 
+  const [selectedTask, setSelectedTask] =
+    useState(null);
+
+  const [assigningCourier, setAssigningCourier] =
+    useState(false);
 
   // --------------------------------------------------
   // Get JWT token
@@ -40,14 +45,16 @@ function TaskList() {
       }
 
       // JWT stored directly
-      if (value.startsWith("eyJ")) {
+      if (
+        value.startsWith("eyJ")
+      ) {
         return value;
       }
 
-      // JWT stored inside JSON
       try {
         const parsed = JSON.parse(value);
 
+        // Direct token
         if (parsed?.token) {
           return parsed.token;
         }
@@ -59,14 +66,27 @@ function TaskList() {
         if (parsed?.jwt) {
           return parsed.jwt;
         }
-      } catch (e) {
+
+        // Nested inside user
+        if (parsed?.user?.token) {
+          return parsed.user.token;
+        }
+
+        if (parsed?.user?.accessToken) {
+          return parsed.user.accessToken;
+        }
+
+        if (parsed?.user?.jwt) {
+          return parsed.user.jwt;
+        }
+
+      } catch (error) {
         // Ignore invalid JSON
       }
     }
 
     return null;
   };
-
 
   // --------------------------------------------------
   // Axios authentication configuration
@@ -86,7 +106,6 @@ function TaskList() {
       }
     };
   };
-
 
   // --------------------------------------------------
   // Fetch all tasks
@@ -111,7 +130,10 @@ function TaskList() {
       setTasks(list);
 
     } catch (err) {
-      console.error("Failed to load tasks:", err);
+      console.error(
+        "Failed to load tasks:",
+        err
+      );
 
       setError(
         err.response?.data?.message ||
@@ -123,7 +145,6 @@ function TaskList() {
       setLoading(false);
     }
   };
-
 
   // --------------------------------------------------
   // Fetch available couriers
@@ -154,7 +175,6 @@ function TaskList() {
     }
   };
 
-
   // --------------------------------------------------
   // Initial loading
   // --------------------------------------------------
@@ -162,11 +182,13 @@ function TaskList() {
   useEffect(() => {
     fetchTasks();
 
-    if (user?.role === "DISPATCH_MANAGER") {
+    if (
+      user?.role ===
+      "DISPATCH_MANAGER"
+    ) {
       fetchCouriers();
     }
   }, [user?.role]);
-
 
   // --------------------------------------------------
   // Open Assign Courier modal
@@ -176,7 +198,6 @@ function TaskList() {
     setSelectedTask(task);
     setShowAssignModal(true);
   };
-
 
   // --------------------------------------------------
   // Close modal
@@ -190,7 +211,6 @@ function TaskList() {
     setShowAssignModal(false);
     setSelectedTask(null);
   };
-
 
   // --------------------------------------------------
   // Assign selected courier
@@ -212,14 +232,10 @@ function TaskList() {
         authConfig()
       );
 
-      // Refresh task list so the assigned courier/status
-      // comes from the backend.
       await fetchTasks();
 
-      // Refresh available couriers too.
       await fetchCouriers();
 
-      // Close modal.
       setShowAssignModal(false);
       setSelectedTask(null);
 
@@ -234,11 +250,11 @@ function TaskList() {
           err.response?.data ||
           "Unable to assign courier."
       );
+
     } finally {
       setAssigningCourier(false);
     }
   };
-
 
   // --------------------------------------------------
   // Loading
@@ -249,17 +265,18 @@ function TaskList() {
       <section className="page-section">
 
         <div className="loading-state">
+
           <div className="spinner"></div>
 
           <p>
             Loading Delivery Tasks...
           </p>
+
         </div>
 
       </section>
     );
   }
-
 
   // --------------------------------------------------
   // Error
@@ -297,15 +314,12 @@ function TaskList() {
     );
   }
 
-
   // --------------------------------------------------
   // Main page
   // --------------------------------------------------
 
   return (
     <section className="page-section">
-
-      {/* PAGE HEADER */}
 
       <div className="page-header">
 
@@ -326,9 +340,6 @@ function TaskList() {
         </div>
 
       </div>
-
-
-      {/* TASK LIST */}
 
       {tasks.length === 0 ? (
 
@@ -369,18 +380,9 @@ function TaskList() {
 
               </thead>
 
-
               <tbody>
 
                 {tasks.map((task) => {
-
-                  /*
-                   * A task is considered assigned when:
-                   *
-                   * 1. Backend returns courierName
-                   * 2. Backend returns courier
-                   * 3. Status is ASSIGNED
-                   */
 
                   const hasCourier =
                     Boolean(
@@ -391,22 +393,17 @@ function TaskList() {
                     );
 
                   const isAssigned =
-                    task.status === "ASSIGNED" ||
+                    task.status ===
+                      "ASSIGNED" ||
                     hasCourier;
-
 
                   return (
 
                     <tr key={task.id}>
 
-                      {/* ID */}
-
                       <td>
                         #{task.id}
                       </td>
-
-
-                      {/* PARCEL */}
 
                       <td className="task-id">
 
@@ -416,33 +413,21 @@ function TaskList() {
 
                       </td>
 
-
-                      {/* PICKUP */}
-
                       <td>
                         {task.pickupLocation ||
                           "—"}
                       </td>
-
-
-                      {/* DELIVERY */}
 
                       <td>
                         {task.deliveryLocation ||
                           "—"}
                       </td>
 
-
-                      {/* WEIGHT */}
-
                       <td>
                         {task.packageWeightKg ??
                           "—"}{" "}
                         kg
                       </td>
-
-
-                      {/* STATUS */}
 
                       <td>
 
@@ -459,17 +444,13 @@ function TaskList() {
 
                       </td>
 
-
-                      {/* ACTION */}
-
                       {user?.role ===
                         "DISPATCH_MANAGER" && (
 
                         <td>
 
-                          {/* OPEN TASK */}
-
-                          {task.status === "OPEN" && (
+                          {task.status ===
+                            "OPEN" && (
 
                             <button
                               type="button"
@@ -493,10 +474,8 @@ function TaskList() {
 
                           )}
 
-
-                          {/* PENDING TASK */}
-
-                          {task.status === "PENDING" && (
+                          {task.status ===
+                            "PENDING" && (
 
                             <button
                               type="button"
@@ -511,9 +490,6 @@ function TaskList() {
                             </button>
 
                           )}
-
-
-                          {/* ASSIGNED TASK */}
 
                           {task.status ===
                             "ASSIGNED" && (
@@ -532,14 +508,9 @@ function TaskList() {
 
                           )}
 
-
-                          {/* OTHER STATUS */}
-
                           {task.status !== "OPEN" &&
-                            task.status !==
-                              "PENDING" &&
-                            task.status !==
-                              "ASSIGNED" &&
+                            task.status !== "PENDING" &&
+                            task.status !== "ASSIGNED" &&
                             hasCourier && (
 
                               <button
@@ -554,7 +525,7 @@ function TaskList() {
                                 Assigned
                               </button>
 
-                            )}
+                          )}
 
                         </td>
 
@@ -576,10 +547,7 @@ function TaskList() {
 
       )}
 
-
-      {/* =================================================
-          ASSIGN COURIER MODAL
-      ================================================= */}
+      {/* ASSIGN COURIER MODAL */}
 
       {showAssignModal &&
         selectedTask && (
@@ -595,8 +563,6 @@ function TaskList() {
               event.stopPropagation()
             }
           >
-
-            {/* MODAL HEADER */}
 
             <div className="assign-modal-header">
 
@@ -617,17 +583,12 @@ function TaskList() {
 
             </div>
 
-
-            {/* COURIER LIST */}
-
             <div className="courier-list">
 
               {couriers.length === 0 ? (
 
                 <div className="empty-courier-message">
-
                   No available couriers found.
-
                 </div>
 
               ) : (
@@ -646,7 +607,6 @@ function TaskList() {
                         `Courier ${courier.id}`}
 
                     </span>
-
 
                     <button
                       type="button"
