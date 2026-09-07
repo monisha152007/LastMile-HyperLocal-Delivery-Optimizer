@@ -61,10 +61,21 @@ function Navbar() {
         {user?.role ===
           "MERCHANT_PARTNER" && (
           <>
-            <Link to="/merchant">
-              Create Delivery
-            </Link>
+            {user?.role === "MERCHANT_PARTNER" && (
+  <>
+    <Link to="/merchant">
+      Home
+    </Link>
 
+    <Link to="/merchant/orders">
+      My Orders
+    </Link>
+
+    <Link to="/merchant/new-delivery">
+      New Delivery
+    </Link>
+  </>
+)}
             <Link to="/merchant/orders">
               My Orders
             </Link>
