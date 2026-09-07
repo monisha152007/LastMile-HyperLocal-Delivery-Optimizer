@@ -1,145 +1,100 @@
-/* ================================
-   GLOBAL
-================================ */
-
 * {
   box-sizing: border-box;
 }
 
-html,
-body,
-#root {
-  margin: 0;
-  min-height: 100%;
-  width: 100%;
-}
-
 body {
+  margin: 0;
   font-family: Arial, Helvetica, sans-serif;
   background: #f4f7fb;
-  color: #10213f;
-  font-size: 14px;
+  color: #14213d;
 }
 
 button,
 input,
-select,
-textarea {
+select {
   font-family: inherit;
 }
 
-button {
-  cursor: pointer;
-}
-
-a {
-  text-decoration: none;
-  color: inherit;
-}
-
-
-/* ================================
+/* =========================
    NAVBAR
-================================ */
+========================= */
 
 .navbar {
   height: 64px;
-  width: 100%;
-  background: #101a2d;
-  color: white;
-
+  background: #0d1729;
   display: flex;
   align-items: center;
-
   padding: 0 32px;
-  gap: 38px;
-
+  color: white;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
-}
-
-.navbar-brand {
-  font-size: 20px;
-  font-weight: 800;
-  letter-spacing: 1px;
-  margin-right: 10px;
 }
 
 .navbar-brand a {
   color: white;
+  text-decoration: none;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: 1px;
 }
 
 .navbar-links {
   display: flex;
   align-items: center;
   gap: 28px;
-  flex: 1;
+  margin-left: 45px;
 }
 
 .navbar-links a {
-  color: #e7edf8;
-  font-size: 13px;
-  font-weight: 500;
-  transition: 0.2s;
+  color: #dce5f4;
+  text-decoration: none;
+  font-size: 14px;
 }
 
 .navbar-links a:hover {
-  color: #2f6df6;
+  color: #ffffff;
 }
 
 .navbar-user {
+  margin-left: auto;
   display: flex;
   align-items: center;
   gap: 18px;
-  white-space: nowrap;
 }
 
 .navbar-user span {
-  color: #ffffff;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .logout-button {
   background: transparent;
   color: white;
-
-  border: 1px solid #65728a;
+  border: 1px solid #66758e;
   border-radius: 5px;
-
   padding: 8px 15px;
-  font-size: 12px;
-  font-weight: 600;
-
-  transition: 0.2s;
+  cursor: pointer;
 }
 
 .logout-button:hover {
-  background: white;
-  color: #101a2d;
+  background: #1b2a43;
 }
 
-
-/* ================================
-   MAIN PAGE
-================================ */
+/* =========================
+   PAGE
+========================= */
 
 .page-section {
-  width: min(1100px, calc(100% - 60px));
+  max-width: 1100px;
   margin: 0 auto;
-  padding: 45px 0 70px;
+  padding: 45px 30px 70px;
 }
 
 .page-header {
-  margin-bottom: 32px;
-}
-
-.page-header > div {
-  border-left: 5px solid #f07d20;
-  padding-left: 18px;
+  margin-bottom: 28px;
 }
 
 .eyebrow {
-  margin: 0 0 8px;
-  color: #2168e8;
+  margin: 0 0 7px;
+  color: #1769e0;
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 1.5px;
@@ -147,183 +102,27 @@ a {
 
 .page-header h1 {
   margin: 0;
-  font-size: 32px;
+  font-size: 28px;
   line-height: 1.2;
   color: #10213f;
-  font-weight: 800;
 }
 
 .page-description {
-  margin: 9px 0 0;
-  color: #71809a;
-  font-size: 13px;
+  margin: 8px 0 0;
+  color: #70809b;
+  font-size: 14px;
 }
 
-
-/* ================================
-   COURIER HOME
-================================ */
-
-.mission-panel {
-  background: white;
-  border-top: 4px solid #2874f0;
-  border-radius: 8px;
-
-  padding: 32px;
-  margin-top: 25px;
-
-  box-shadow: 0 5px 18px rgba(16, 33, 63, 0.08);
-}
-
-.mission-panel h2 {
-  margin: 0 0 12px;
-  color: #1766df;
-  font-size: 21px;
-}
-
-.mission-panel p {
-  color: #63738e;
-  line-height: 1.6;
-}
-
-.mission-status {
-  margin-top: 25px;
-  font-size: 18px;
-  font-weight: 700;
-}
-
-.mission-stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
-  margin-top: 32px;
-}
-
-.mission-stat {
-  background: white;
-  padding: 25px;
-  border-radius: 7px;
-  border-bottom: 3px solid #2874f0;
-  box-shadow: 0 4px 15px rgba(16, 33, 63, 0.07);
-}
-
-.mission-stat:nth-child(1) {
-  border-bottom-color: #f07d20;
-}
-
-.mission-stat:nth-child(2) {
-  border-bottom-color: #28a8e8;
-}
-
-.mission-stat:nth-child(3) {
-  border-bottom-color: #20b89a;
-}
-
-.mission-stat strong {
-  display: block;
-  font-size: 30px;
-  color: #10213f;
-  margin-bottom: 7px;
-}
-
-.mission-stat span {
-  color: #71809a;
-  font-size: 12px;
-}
-
-
-/* ================================
-   STAT CARDS
-================================ */
-
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 15px;
-  margin-bottom: 25px;
-}
-
-.stat-card {
-  background: white;
-  border: 1px solid #e1e7f0;
-  border-left: 3px solid #286cf0;
-  border-radius: 6px;
-
-  padding: 18px;
-
-  min-height: 85px;
-
-  box-shadow: 0 3px 12px rgba(16, 33, 63, 0.05);
-}
-
-.stat-label {
-  display: block;
-  color: #71809a;
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 1px;
-  margin-bottom: 12px;
-}
-
-.stat-card strong {
-  color: #10213f;
-  font-size: 24px;
-}
-
-
-/* ================================
-   CAPACITY BAR
-================================ */
-
-.capacity-container {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  width: 100%;
-}
-
-.capacity-track {
-  flex: 1;
-  height: 7px;
-  background: #e7ecf3;
-  border-radius: 10px;
-  overflow: hidden;
-}
-
-.capacity-fill {
-  height: 100%;
-  border-radius: 10px;
-  transition: width 0.3s ease;
-  background: #20b86a;
-}
-
-.capacity-fill.medium {
-  background: #f0a21d;
-}
-
-.capacity-fill.high {
-  background: #e34d59;
-}
-
-.capacity-label {
-  font-size: 10px;
-  color: #5f6e86;
-  min-width: 30px;
-}
-
-
-/* ================================
-   TABLE CARD
-================================ */
+/* =========================
+   TABLE
+========================= */
 
 .table-card {
   background: white;
-  border: 1px solid #e0e6ef;
   border-radius: 8px;
-
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 5px 18px rgba(20, 40, 70, 0.08);
   overflow: hidden;
-
-  box-shadow: 0 5px 18px rgba(16, 33, 63, 0.07);
 }
 
 .table-wrapper {
@@ -334,212 +133,341 @@ a {
 .task-table {
   width: 100%;
   border-collapse: collapse;
-  min-width: 800px;
-}
-
-.task-table thead {
-  background: #f8fafc;
 }
 
 .task-table th {
-  padding: 14px 13px;
-
-  text-align: left;
-
-  color: #536783;
-  font-size: 9px;
-  font-weight: 800;
+  background: #f8fafc;
+  color: #60708b;
+  font-size: 10px;
+  text-transform: uppercase;
   letter-spacing: 0.7px;
-
-  border-bottom: 1px solid #e2e7ef;
+  text-align: left;
+  padding: 15px 14px;
+  border-bottom: 1px solid #e6ebf2;
 }
 
 .task-table td {
-  padding: 15px 13px;
-
-  color: #52627b;
-  font-size: 12px;
-
-  border-bottom: 1px solid #edf0f5;
-}
-
-.task-table tbody tr:hover {
-  background: #fafcff;
+  padding: 16px 14px;
+  font-size: 13px;
+  color: #52637d;
+  border-bottom: 1px solid #edf1f5;
 }
 
 .task-table tbody tr:last-child td {
   border-bottom: none;
 }
 
-.task-id {
-  font-weight: 700;
-  color: #1b3156 !important;
+.task-table tbody tr:hover {
+  background: #fafcff;
 }
 
+.parcel-name {
+  font-weight: 700;
+  color: #172746 !important;
+}
 
-/* ================================
-   STATUS BADGES
-================================ */
+/* =========================
+   STATUS
+========================= */
 
 .status-badge {
   display: inline-block;
-
-  padding: 5px 10px;
-
+  padding: 5px 11px;
   border-radius: 20px;
-
   font-size: 9px;
   font-weight: 800;
-  letter-spacing: 0.3px;
+  letter-spacing: 0.4px;
 }
-
-
-/* OPEN */
 
 .status-open {
-  background: #e5efff;
-  color: #2468dd;
+  background: #e4efff;
+  color: #1769e0;
 }
-
-
-/* PENDING */
 
 .status-pending {
-  background: #fff1c9;
-  color: #b97800;
+  background: #fff1cf;
+  color: #b87800;
 }
 
-
-/* ASSIGNED */
-
-.status-assigned {
-  background: #e1f8ea;
-  color: #16904b;
+.status-picked {
+  background: #e8e7ff;
+  color: #5746c7;
 }
-
-
-/* PICKED UP */
-
-.status-picked_up {
-  background: #e6edff;
-  color: #4169d8;
-}
-
-
-/* COMPLETED */
 
 .status-completed {
-  background: #dff8e9;
-  color: #168d4a;
+  background: #dcf8e9;
+  color: #159447;
 }
-
-
-/* CANCELLED */
 
 .status-cancelled {
-  background: #ffe2e4;
-  color: #c53642;
+  background: #ffe2e2;
+  color: #d52f2f;
 }
 
+/* =========================
+   ACTION BUTTONS
+========================= */
 
-/* ================================
-   BUTTONS
-================================ */
-
-.small-button {
+.assign-button,
+.reassign-button {
   border: none;
-  background: #2868e8;
   color: white;
-
-  padding: 8px 13px;
-
   border-radius: 5px;
-
-  font-size: 11px;
+  padding: 8px 15px;
+  font-size: 12px;
   font-weight: 700;
-
-  transition: 0.2s;
+  cursor: pointer;
 }
 
-.small-button:hover {
-  background: #1855ca;
-  transform: translateY(-1px);
+.assign-button {
+  background: #2869df;
 }
 
-.danger-button {
-  border: 1px solid #f1b5b9;
-  background: #fff5f5;
-  color: #d83c46;
-
-  padding: 8px 13px;
-
-  border-radius: 5px;
-
-  font-size: 11px;
-  font-weight: 700;
+.assign-button:hover {
+  background: #1858c9;
 }
 
-.danger-button:hover {
-  background: #ffe7e8;
+.reassign-button {
+  background: #2869df;
 }
 
-.completed-text {
-  color: #168d4a;
-  font-size: 11px;
-  font-weight: 700;
+.reassign-button:hover {
+  background: #1858c9;
 }
 
+.no-action {
+  color: #9ba7b7;
+  font-size: 14px;
+}
 
-/* ================================
-   ASSIGN SECTION
-================================ */
+/* =========================
+   MODAL OVERLAY
+========================= */
 
-.assign-section {
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(10, 20, 35, 0.58);
+
   display: flex;
   align-items: center;
-  gap: 6px;
+  justify-content: center;
+
+  z-index: 9999;
+  padding: 20px;
 }
 
-.assign-section select {
-  height: 32px;
-  border: 1px solid #ccd5e2;
-  border-radius: 4px;
+/* =========================
+   ASSIGN MODAL
+========================= */
 
+.assign-modal {
+  width: 480px;
+  max-width: 100%;
   background: white;
-  color: #52627b;
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+  animation: modalOpen 0.18s ease-out;
+}
 
-  padding: 0 7px;
+@keyframes modalOpen {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
 
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 24px 26px 20px;
+  border-bottom: 1px solid #e9edf3;
+}
+
+.modal-header h2 {
+  margin: 0;
+  font-size: 21px;
+  color: #152542;
+}
+
+.modal-header p:last-child {
+  margin: 6px 0 0;
+  color: #7b879b;
+  font-size: 13px;
+}
+
+.modal-close {
+  width: 34px;
+  height: 34px;
+  border: none;
+  background: #f2f5f8;
+  border-radius: 50%;
+  color: #52637d;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.modal-close:hover {
+  background: #e7ecf2;
+}
+
+.modal-body {
+  padding: 22px 26px;
+}
+
+.modal-description {
+  margin: 0 0 18px;
+  color: #66758c;
+  font-size: 14px;
+}
+
+/* =========================
+   COURIER LIST
+========================= */
+
+.courier-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.courier-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 13px 14px;
+
+  border: 1px solid #e1e7ef;
+  border-radius: 8px;
+
+  transition: 0.15s;
+}
+
+.courier-option:hover {
+  border-color: #2869df;
+  background: #f8fbff;
+}
+
+.courier-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.courier-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #e7f0ff;
+  color: #2869df;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.courier-info strong {
+  display: block;
+  color: #172746;
+  font-size: 14px;
+}
+
+.courier-info span {
+  display: block;
+  margin-top: 3px;
+  color: #8290a5;
   font-size: 11px;
 }
 
-.assign-section select:focus {
-  outline: none;
-  border-color: #2868e8;
+.modal-assign-button {
+  border: none;
+  background: #2869df;
+  color: white;
+  padding: 8px 17px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
 }
 
+.modal-assign-button:hover {
+  background: #1858c9;
+}
 
-/* ================================
+.modal-assign-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.empty-courier {
+  padding: 20px;
+  text-align: center;
+  background: #f7f9fc;
+  border-radius: 7px;
+  color: #75839a;
+  font-size: 13px;
+}
+
+/* =========================
+   MODAL FOOTER
+========================= */
+
+.modal-footer {
+  padding: 15px 26px;
+  border-top: 1px solid #e9edf3;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.cancel-button {
+  border: 1px solid #cbd4df;
+  background: white;
+  color: #52637d;
+  border-radius: 5px;
+  padding: 8px 18px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.cancel-button:hover {
+  background: #f5f7fa;
+}
+
+/* =========================
    LOADING
-================================ */
+========================= */
 
 .loading-state {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 45px;
   text-align: center;
-  padding: 70px 20px;
-  color: #6d7c94;
+  color: #70809b;
 }
 
 .spinner {
-  width: 32px;
-  height: 32px;
-
-  margin: 0 auto 15px;
-
-  border: 3px solid #dfe6f0;
-  border-top-color: #2868e8;
-
+  width: 28px;
+  height: 28px;
+  margin: 0 auto 12px;
+  border: 3px solid #dce5f2;
+  border-top-color: #2869df;
   border-radius: 50%;
-
   animation: spin 0.8s linear infinite;
 }
 
@@ -549,298 +477,49 @@ a {
   }
 }
 
+/* =========================
+   ERROR
+========================= */
 
-/* ================================
+.error-panel {
+  padding: 16px;
+  border: 1px solid #f2cccc;
+  background: #fff3f3;
+  color: #c43b3b;
+  border-radius: 7px;
+  font-size: 13px;
+}
+
+/* =========================
    EMPTY STATE
-================================ */
+========================= */
 
 .empty-state {
   background: white;
-  border: 1px solid #e2e7ef;
+  border: 1px solid #e2e8f0;
   border-radius: 8px;
-
-  padding: 55px 25px;
-
+  padding: 50px;
   text-align: center;
-
-  color: #71809a;
-
-  box-shadow: 0 4px 15px rgba(16, 33, 63, 0.05);
+  color: #75839a;
 }
 
 .empty-icon {
-  font-size: 35px;
-  color: #b7c1d0;
-  margin-bottom: 10px;
-}
-
-
-/* ================================
-   ERROR
-================================ */
-
-.error-panel {
-  background: #fff3f3;
-  border: 1px solid #ffd0d0;
-  color: #c23b43;
-
-  border-radius: 6px;
-
-  padding: 14px 16px;
-
-  font-size: 12px;
-}
-
-
-/* ================================
-   MERCHANT HOME
-================================ */
-
-.merchant-welcome {
-  margin-top: 35px;
-  padding: 20px 0;
-}
-
-.merchant-welcome h2,
-.merchant-outlets h2 {
-  color: #1768dc;
-  font-size: 21px;
-  margin-bottom: 10px;
-}
-
-.merchant-welcome p,
-.merchant-outlets p {
-  color: #62738e;
-  line-height: 1.7;
-}
-
-.merchant-outlets {
-  margin-top: 35px;
-}
-
-.merchant-outlet-card {
-  background: white;
-  border: 1px solid #e1e7ef;
-  border-radius: 7px;
-
-  padding: 20px;
-
-  margin-top: 15px;
-
-  width: 100%;
-
-  box-shadow: 0 3px 12px rgba(16, 33, 63, 0.05);
-}
-
-.merchant-outlet-card h3 {
-  margin: 0 0 7px;
-  color: #285b9f;
-}
-
-.merchant-outlet-card p {
-  margin: 0;
-  color: #75849b;
-}
-
-
-/* ================================
-   FORMS
-================================ */
-
-.form-container {
-  width: min(500px, 100%);
-  margin: 30px auto;
-}
-
-.form-card {
-  background: white;
-  border-radius: 8px;
-  padding: 35px;
-
-  border: 1px solid #e1e7ef;
-
-  box-shadow: 0 6px 22px rgba(16, 33, 63, 0.08);
-}
-
-.form-group {
-  margin-bottom: 22px;
-}
-
-.form-group label {
-  display: block;
-
-  margin-bottom: 8px;
-
-  color: #315b91;
-
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.form-group input,
-.form-group select,
-.form-group textarea {
-  width: 100%;
-
-  padding: 12px 13px;
-
-  border: none;
-  border-bottom: 2px solid #dce3ed;
-
-  background: transparent;
-
-  color: #243957;
-
-  font-size: 13px;
-
-  outline: none;
-
-  transition: 0.2s;
-}
-
-.form-group input:focus,
-.form-group select:focus,
-.form-group textarea:focus {
-  border-bottom-color: #286df0;
-}
-
-.form-group input::placeholder,
-.form-group textarea::placeholder {
-  color: #a8b5c7;
-}
-
-.primary-button {
-  width: 100%;
-
-  background: #ee7c18;
-  color: white;
-
-  border: none;
-  border-radius: 5px;
-
-  padding: 13px;
-
-  font-size: 13px;
-  font-weight: 700;
-
-  transition: 0.2s;
-}
-
-.primary-button:hover {
-  background: #d96b0d;
-}
-
-
-/* ================================
-   LOGIN
-================================ */
-
-.login-page {
-  min-height: calc(100vh - 64px);
-
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
-  padding: 30px;
-}
-
-.login-card {
-  width: 390px;
-
-  background: white;
-
-  padding: 35px;
-
-  border-radius: 9px;
-
-  box-shadow: 0 8px 30px rgba(16, 33, 63, 0.12);
-
-  border: 1px solid #e1e7ef;
-}
-
-.login-card h1 {
-  margin: 0 0 8px;
-  color: #10213f;
-}
-
-.login-card p {
-  color: #71809a;
-}
-
-
-/* ================================
-   COURIER MISSION CONTROL
-================================ */
-
-.courier-page-header {
-  border-left: 5px solid #20aa8b;
-  padding-left: 18px;
-  margin-bottom: 30px;
-}
-
-.courier-page-header h1 {
-  margin: 0;
   font-size: 30px;
+  margin-bottom: 10px;
 }
 
-.courier-page-header p {
-  color: #71809a;
-}
-
-
-/* ================================
+/* =========================
    RESPONSIVE
-================================ */
+========================= */
 
-@media (max-width: 900px) {
-
+@media (max-width: 700px) {
   .navbar {
-    padding: 0 18px;
-    gap: 20px;
+    padding: 0 15px;
   }
 
   .navbar-links {
-    gap: 15px;
-  }
-
-  .page-section {
-    width: calc(100% - 35px);
-  }
-
-  .stats-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .mission-stats {
-    grid-template-columns: 1fr;
-  }
-}
-
-
-@media (max-width: 600px) {
-
-  .navbar {
-    height: auto;
-    min-height: 60px;
-    padding: 12px 15px;
-
-    flex-wrap: wrap;
-  }
-
-  .navbar-brand {
-    font-size: 17px;
-  }
-
-  .navbar-links {
-    order: 3;
-    width: 100%;
-    padding-top: 8px;
-    justify-content: center;
-  }
-
-  .navbar-user {
-    margin-left: auto;
+    margin-left: 20px;
+    gap: 12px;
   }
 
   .navbar-user span {
@@ -848,19 +527,18 @@ a {
   }
 
   .page-section {
-    width: calc(100% - 25px);
-    padding-top: 30px;
+    padding: 30px 15px;
   }
 
   .page-header h1 {
-    font-size: 25px;
+    font-size: 23px;
   }
 
-  .stats-grid {
-    grid-template-columns: 1fr;
+  .assign-modal {
+    width: 100%;
   }
 
-  .form-card {
-    padding: 25px 20px;
+  .task-table {
+    min-width: 750px;
   }
 }
