@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
-import axios from "axios";
 import { useSelector } from "react-redux";
 import EmptyState from "../common/EmptyState";
+import api from "../../services/api";
 
 function TaskList() {
   const user = useSelector((state) => state.auth.user);
@@ -25,8 +25,7 @@ function TaskList() {
     setError("");
 
     try {
-      const response = await axios.get(`${API}/api/tasks/all`);
-
+const response = await api.get("/api/tasks/all");
       const data = response.data;
 
       setTasks(
@@ -53,9 +52,9 @@ function TaskList() {
   // -----------------------------
   const fetchCouriers = async () => {
     try {
-      const response = await axios.get(
-        `${API}/api/tasks/available-couriers`
-      );
+      const response = await api.get(
+  "/api/tasks/available-couriers"
+);
 
       const data = response.data;
 
