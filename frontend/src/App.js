@@ -1,6 +1,5 @@
 import React from "react";
 import {
-  BrowserRouter,
   Routes,
   Route,
   Navigate
@@ -19,32 +18,38 @@ import MyOrders from "./components/merchant/MyOrders";
 import CourierHome from "./components/courier/CourierHome";
 import CourierDashboard from "./components/courier/CourierDashboard";
 
+
 function App() {
   return (
-    <BrowserRouter>
-
+    <>
       <Navbar />
 
       <Routes>
 
+        {/* LOGIN */}
         <Route
           path="/login"
           element={<Login />}
         />
 
+        {/* HOME */}
         <Route
           path="/"
-          element={<HomeRedirect />}
+          element={<HomePage />}
         />
 
-        {/* DISPATCH MANAGER */}
+        {/* =========================
+            DISPATCH MANAGER
+        ========================= */}
 
         <Route
           path="/tasks"
           element={<TaskList />}
         />
 
-        {/* ADMIN */}
+        {/* =========================
+            ADMIN
+        ========================= */}
 
         <Route
           path="/admin/users"
@@ -53,18 +58,12 @@ function App() {
 
         <Route
           path="/admin/audit"
-          element={
-            <div className="page-section">
-              <h1>System Audit Log</h1>
-
-              <p>
-                System activity and task audit records.
-              </p>
-            </div>
-          }
+          element={<AuditPage />}
         />
 
-        {/* MERCHANT */}
+        {/* =========================
+            MERCHANT PARTNER
+        ========================= */}
 
         <Route
           path="/merchant"
@@ -81,7 +80,9 @@ function App() {
           element={<CreateTask />}
         />
 
-        {/* COURIER */}
+        {/* =========================
+            COURIER
+        ========================= */}
 
         <Route
           path="/courier"
@@ -93,8 +94,7 @@ function App() {
           element={<CourierDashboard />}
         />
 
-        {/* FALLBACK */}
-
+        {/* UNKNOWN PAGE */}
         <Route
           path="*"
           element={
@@ -106,21 +106,26 @@ function App() {
         />
 
       </Routes>
-
-    </BrowserRouter>
+    </>
   );
 }
 
 
-/* =========================
-   HOME REDIRECT
-========================= */
+/* =====================================
+   HOME ROUTING BASED ON USER ROLE
+===================================== */
 
-function HomeRedirect() {
+function HomePage() {
+  let user = null;
 
-  const user = JSON.parse(
-    localStorage.getItem("user") || "null"
-  );
+  try {
+    user = JSON.parse(
+      localStorage.getItem("user") || "null"
+    );
+  } catch (error) {
+    localStorage.removeItem("user");
+    localStorage.removeItem("token");
+  }
 
   if (!user) {
     return (
@@ -131,20 +136,16 @@ function HomeRedirect() {
     );
   }
 
-  if (
-    user.role === "FIELD_COURIER"
-  ) {
+  if (user.role === "PLATFORM_ADMIN") {
     return (
       <Navigate
-        to="/courier"
+        to="/admin/users"
         replace
       />
     );
   }
 
-  if (
-    user.role === "DISPATCH_MANAGER"
-  ) {
+  if (user.role === "DISPATCH_MANAGER") {
     return (
       <Navigate
         to="/tasks"
@@ -153,9 +154,7 @@ function HomeRedirect() {
     );
   }
 
-  if (
-    user.role === "MERCHANT_PARTNER"
-  ) {
+  if (user.role === "MERCHANT_PARTNER") {
     return (
       <Navigate
         to="/merchant"
@@ -164,12 +163,10 @@ function HomeRedirect() {
     );
   }
 
-  if (
-    user.role === "PLATFORM_ADMIN"
-  ) {
+  if (user.role === "FIELD_COURIER") {
     return (
       <Navigate
-        to="/admin/users"
+        to="/courier"
         replace
       />
     );
@@ -184,17 +181,101 @@ function HomeRedirect() {
 }
 
 
-/* =========================
+/* =====================================
    MERCHANT HOME
-========================= */
+===================================== */
 
 function MerchantHome() {
   return (
-    <Navigate
-      to="/merchant/orders"
-      replace
-    />
+    <section className="page-section">
+
+      <div className="page-header">
+
+        <div>
+          <p className="eyebrow">
+            MERCHANT OPERATIONS
+          </p>
+
+          <h1>
+            Merchant Business Suite
+          </h1>
+
+          <p className="page-description">
+            Strategic control and oversight for your
+            retail operations.
+          </p>
+        </div>
+
+      </div>
+
+      <div className="merchant-welcome">
+
+        <h2>
+          Welcome to LastMile
+        </h2>
+
+        <p>
+          Your hyper-local delivery hub is active.
+          Use the navigation to manage orders or
+          initiate new shipments.
+        </p>
+
+      </div>
+
+      <div className="merchant-outlets">
+
+        <h2>
+          Your Registered Outlets
+        </h2>
+
+        <p>
+          Use <strong>New Delivery</strong> to create
+          a shipment from one of your registered outlets.
+        </p>
+
+      </div>
+
+    </section>
   );
 }
+
+
+/* =====================================
+   ADMIN AUDIT
+===================================== */
+
+function AuditPage() {
+  return (
+    <section className="page-section">
+
+      <div className="page-header">
+
+        <p className="eyebrow">
+          ADMINISTRATION
+        </p>
+
+        <h1>
+          System Audit Log
+        </h1>
+
+        <p className="page-description">
+          Review system activity and delivery
+          task audit records.
+        </p>
+
+      </div>
+
+      <div className="empty-state">
+
+        <p>
+          System audit information will appear here.
+        </p>
+
+      </div>
+
+    </section>
+  );
+}
+
 
 export default App;
