@@ -542,3 +542,101 @@ select {
     min-width: 750px;
   }
 }
+/* =========================================
+   DISPATCH MANAGER HOME
+========================================= */
+
+.manager-home {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.manager-subtitle {
+  font-weight: 600;
+  color: #315f9f;
+  margin-top: 8px;
+}
+
+.manager-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-top: 48px;
+  margin-bottom: 36px;
+}
+
+.manager-stat-card {
+  background: #ffffff;
+  border-left: 4px solid #2878e8;
+  border-radius: 6px;
+  min-height: 110px;
+  padding: 24px 26px;
+  box-sizing: border-box;
+  box-shadow: 0 2px 8px rgba(20, 45, 80, 0.06);
+}
+
+.manager-stat-label {
+  display: block;
+  color: #6d83a1;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 18px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.manager-stat-card strong {
+  display: block;
+  color: #13294b;
+  font-size: 28px;
+  line-height: 1;
+}
+
+.strategic-panel {
+  background: linear-gradient(
+    135deg,
+    #102b68,
+    #071b4d
+  );
+  border-radius: 12px;
+  padding: 32px 36px;
+  min-height: 90px;
+  box-sizing: border-box;
+  box-shadow: 0 5px 18px rgba(10, 35, 80, 0.12);
+}
+
+.strategic-panel h2 {
+  color: #1685ff;
+  font-size: 19px;
+  margin: 0 0 20px;
+  font-weight: 700;
+}
+
+.strategic-panel p {
+  color: #ffffff;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+  .manager-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .manager-stats {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .strategic-panel {
+    padding: 25px;
+  }
+}
