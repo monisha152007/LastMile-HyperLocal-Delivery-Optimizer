@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
-import axios from "axios";
 import { useSelector } from "react-redux";
 
+import api from "../../services/api";
 import EmptyState from "../common/EmptyState";
 
 function TaskList() {
@@ -24,91 +24,11 @@ function TaskList() {
   const [assigningCourier, setAssigningCourier] =
     useState(false);
 
-  // --------------------------------------------------
-  // Get JWT token
-  // --------------------------------------------------
-
-  const getToken = () => {
-    const possibleKeys = [
-      "token",
-      "jwt",
-      "accessToken",
-      "auth",
-      "user"
-    ];
-
-    for (const key of possibleKeys) {
-      const value = localStorage.getItem(key);
-
-      if (!value) {
-        continue;
-      }
-
-      // JWT stored directly
-      if (
-        value.startsWith("eyJ")
-      ) {
-        return value;
-      }
-
-      try {
-        const parsed = JSON.parse(value);
-
-        // Direct token
-        if (parsed?.token) {
-          return parsed.token;
-        }
-
-        if (parsed?.accessToken) {
-          return parsed.accessToken;
-        }
-
-        if (parsed?.jwt) {
-          return parsed.jwt;
-        }
-
-        // Nested inside user
-        if (parsed?.user?.token) {
-          return parsed.user.token;
-        }
-
-        if (parsed?.user?.accessToken) {
-          return parsed.user.accessToken;
-        }
-
-        if (parsed?.user?.jwt) {
-          return parsed.user.jwt;
-        }
-
-      } catch (error) {
-        // Ignore invalid JSON
-      }
-    }
-
-    return null;
-  };
+  const [reassigningTask, setReassigningTask] =
+    useState(false);
 
   // --------------------------------------------------
-  // Axios authentication configuration
-  // --------------------------------------------------
-
-  const authConfig = () => {
-    const token = getToken();
-
-    if (!token) {
-      return {};
-    }
-
-    return {
-      headers: {
-        Authorization: `Bearer ${token}`,
-        "Content-Type": "application/json"
-      }
-    };
-  };
-
-  // --------------------------------------------------
-  // Fetch all tasks
+  // FETCH ALL TASKS
   // --------------------------------------------------
 
   const fetchTasks = async () => {
@@ -116,9 +36,8 @@ function TaskList() {
       setLoading(true);
       setError("");
 
-      const response = await axios.get(
-        "http://localhost:8081/api/tasks/all",
-        authConfig()
+      const response = await api.get(
+        "/api/tasks/all"
       );
 
       const data = response.data;
@@ -128,7 +47,6 @@ function TaskList() {
         : data?.content || [];
 
       setTasks(list);
-
     } catch (err) {
       console.error(
         "Failed to load tasks:",
@@ -147,14 +65,13 @@ function TaskList() {
   };
 
   // --------------------------------------------------
-  // Fetch available couriers
+  // FETCH AVAILABLE COURIERS
   // --------------------------------------------------
 
   const fetchCouriers = async () => {
     try {
-      const response = await axios.get(
-        "http://localhost:8081/api/tasks/available-couriers",
-        authConfig()
+      const response = await api.get(
+        "/api/tasks/available-couriers"
       );
 
       const data = response.data;
@@ -164,7 +81,6 @@ function TaskList() {
         : data?.content || [];
 
       setCouriers(list);
-
     } catch (err) {
       console.error(
         "Failed to load available couriers:",
@@ -176,7 +92,7 @@ function TaskList() {
   };
 
   // --------------------------------------------------
-  // Initial loading
+  // INITIAL LOAD
   // --------------------------------------------------
 
   useEffect(() => {
@@ -191,20 +107,25 @@ function TaskList() {
   }, [user?.role]);
 
   // --------------------------------------------------
-  // Open Assign Courier modal
+  // OPEN ASSIGN / REASSIGN MODAL
   // --------------------------------------------------
 
-  const openAssignModal = (task) => {
+  const openAssignModal = async (task) => {
     setSelectedTask(task);
     setShowAssignModal(true);
+
+    await fetchCouriers();
   };
 
   // --------------------------------------------------
-  // Close modal
+  // CLOSE MODAL
   // --------------------------------------------------
 
   const closeAssignModal = () => {
-    if (assigningCourier) {
+    if (
+      assigningCourier ||
+      reassigningTask
+    ) {
       return;
     }
 
@@ -213,29 +134,59 @@ function TaskList() {
   };
 
   // --------------------------------------------------
-  // Assign selected courier
+  // ASSIGN / REASSIGN COURIER
   // --------------------------------------------------
 
   const assignCourier = async (courier) => {
-    if (!selectedTask || !courier) {
+    if (
+      !selectedTask ||
+      !courier
+    ) {
       return;
     }
 
     try {
       setAssigningCourier(true);
 
-      await axios.put(
-        `http://localhost:8081/api/tasks/${selectedTask.id}/assign`,
+      /*
+       * If the task is COMPLETED,
+       * first move it back to PENDING.
+       *
+       * Your backend TaskStatus supports:
+       * OPEN
+       * PENDING
+       * PICKED_UP
+       * COMPLETED
+       * CANCELLED
+       */
+      if (
+        selectedTask.status ===
+        "COMPLETED"
+      ) {
+        setReassigningTask(true);
+
+        await api.put(
+          `/api/tasks/${selectedTask.id}/status?status=PENDING`
+        );
+      }
+
+      // Assign the new courier
+      await api.put(
+        `/api/tasks/${selectedTask.id}/assign`,
         {
-          courierId: Number(courier.id)
-        },
-        authConfig()
+          courierId: Number(
+            courier.id
+          )
+        }
       );
 
+      // Refresh tasks
       await fetchTasks();
 
+      // Refresh courier list
       await fetchCouriers();
 
+      // Close modal
       setShowAssignModal(false);
       setSelectedTask(null);
 
@@ -248,16 +199,17 @@ function TaskList() {
       window.alert(
         err.response?.data?.message ||
           err.response?.data ||
+          err.message ||
           "Unable to assign courier."
       );
-
     } finally {
       setAssigningCourier(false);
+      setReassigningTask(false);
     }
   };
 
   // --------------------------------------------------
-  // Loading
+  // LOADING
   // --------------------------------------------------
 
   if (loading) {
@@ -279,7 +231,7 @@ function TaskList() {
   }
 
   // --------------------------------------------------
-  // Error
+  // ERROR
   // --------------------------------------------------
 
   if (error) {
@@ -315,7 +267,7 @@ function TaskList() {
   }
 
   // --------------------------------------------------
-  // Main page
+  // MAIN PAGE
   // --------------------------------------------------
 
   return (
@@ -392,43 +344,42 @@ function TaskList() {
                         task.courierId
                     );
 
-                  const isAssigned =
-                    task.status ===
-                      "ASSIGNED" ||
-                    hasCourier;
-
                   return (
 
                     <tr key={task.id}>
 
+                      {/* ID */}
                       <td>
                         #{task.id}
                       </td>
 
+                      {/* PARCEL */}
                       <td className="task-id">
-
                         {task.parcelName ||
                           task.name ||
                           `Task ${task.id}`}
-
                       </td>
 
+                      {/* PICKUP */}
                       <td>
                         {task.pickupLocation ||
                           "—"}
                       </td>
 
+                      {/* DELIVERY */}
                       <td>
                         {task.deliveryLocation ||
                           "—"}
                       </td>
 
+                      {/* WEIGHT */}
                       <td>
                         {task.packageWeightKg ??
                           "—"}{" "}
                         kg
                       </td>
 
+                      {/* STATUS */}
                       <td>
 
                         <span
@@ -436,26 +387,26 @@ function TaskList() {
                             task.status || ""
                           ).toLowerCase()}`}
                         >
-
                           {task.status ||
                             "UNKNOWN"}
-
                         </span>
 
                       </td>
 
+                      {/* ACTION */}
                       {user?.role ===
                         "DISPATCH_MANAGER" && (
 
                         <td>
 
+                          {/* OPEN */}
                           {task.status ===
                             "OPEN" && (
 
                             <button
                               type="button"
                               className={
-                                isAssigned
+                                hasCourier
                                   ? "assigned-button"
                                   : "small-button"
                               }
@@ -465,15 +416,14 @@ function TaskList() {
                                 )
                               }
                             >
-
-                              {isAssigned
+                              {hasCourier
                                 ? "Assigned"
                                 : "Assign"}
-
                             </button>
 
                           )}
 
+                          {/* PENDING */}
                           {task.status ===
                             "PENDING" && (
 
@@ -491,8 +441,9 @@ function TaskList() {
 
                           )}
 
+                          {/* PICKED UP */}
                           {task.status ===
-                            "ASSIGNED" && (
+                            "PICKED_UP" && (
 
                             <button
                               type="button"
@@ -503,27 +454,44 @@ function TaskList() {
                                 )
                               }
                             >
-                              Assigned
+                              Reassign
                             </button>
 
                           )}
 
-                          {task.status !== "OPEN" &&
-                            task.status !== "PENDING" &&
-                            task.status !== "ASSIGNED" &&
-                            hasCourier && (
+                          {/* COMPLETED */}
+                          {task.status ===
+                            "COMPLETED" && (
 
-                              <button
-                                type="button"
-                                className="assigned-button"
-                                onClick={() =>
-                                  openAssignModal(
-                                    task
-                                  )
-                                }
-                              >
-                                Assigned
-                              </button>
+                            <button
+                              type="button"
+                              className="small-button"
+                              onClick={() =>
+                                openAssignModal(
+                                  task
+                                )
+                              }
+                            >
+                              Reassign
+                            </button>
+
+                          )}
+
+                          {/* CANCELLED */}
+                          {task.status ===
+                            "CANCELLED" && (
+
+                            <button
+                              type="button"
+                              className="small-button"
+                              onClick={() =>
+                                openAssignModal(
+                                  task
+                                )
+                              }
+                            >
+                              Reassign
+                            </button>
 
                           )}
 
@@ -547,7 +515,9 @@ function TaskList() {
 
       )}
 
-      {/* ASSIGN COURIER MODAL */}
+      {/* ==================================================
+          ASSIGN / REASSIGN COURIER MODAL
+          ================================================== */}
 
       {showAssignModal &&
         selectedTask && (
@@ -564,18 +534,40 @@ function TaskList() {
             }
           >
 
+            {/* MODAL HEADER */}
             <div className="assign-modal-header">
 
-              <h2>
-                Assign Courier for Task{" "}
-                {selectedTask.id}
-              </h2>
+              <div>
+
+                <h2>
+                  {selectedTask.status ===
+                    "COMPLETED"
+                    ? "Reassign Courier for Task "
+                    : "Assign Courier for Task "}
+                  {selectedTask.id}
+                </h2>
+
+                {selectedTask.status ===
+                  "COMPLETED" && (
+
+                  <p className="modal-description">
+                    This completed task will be
+                    reopened as pending when you
+                    assign a new courier.
+                  </p>
+
+                )}
+
+              </div>
 
               <button
                 type="button"
                 className="modal-close"
                 onClick={closeAssignModal}
-                disabled={assigningCourier}
+                disabled={
+                  assigningCourier ||
+                  reassigningTask
+                }
                 aria-label="Close"
               >
                 ×
@@ -583,6 +575,7 @@ function TaskList() {
 
             </div>
 
+            {/* COURIER LIST */}
             <div className="courier-list">
 
               {couriers.length === 0 ? (
@@ -617,7 +610,8 @@ function TaskList() {
                         )
                       }
                       disabled={
-                        assigningCourier
+                        assigningCourier ||
+                        reassigningTask
                       }
                     >
 
