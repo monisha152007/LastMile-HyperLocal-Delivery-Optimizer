@@ -1,0 +1,191 @@
+/* =========================================
+   LASTMILE LOGIN PAGE
+   Only affects Login component
+========================================= */
+
+.login-page {
+  min-height: calc(100vh - 70px);
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f4f7fb;
+  padding: 40px 20px;
+  box-sizing: border-box;
+}
+
+/* Login white box */
+
+.login-card {
+  width: 100%;
+  max-width: 470px;
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 42px 44px;
+  box-sizing: border-box;
+  box-shadow: 0 12px 35px rgba(17, 42, 80, 0.12);
+  border: 1px solid #e4eaf2;
+}
+
+/* Logo */
+
+.login-logo {
+  color: #12284b;
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 35px;
+}
+
+/* Heading */
+
+.login-heading {
+  margin-bottom: 28px;
+}
+
+.login-eyebrow {
+  margin: 0 0 10px;
+  color: #1769e8;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.login-heading h1 {
+  margin: 0;
+  color: #10264a;
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.login-description {
+  margin: 12px 0 0;
+  color: #71819a;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Error */
+
+.login-error {
+  background: #fff1f1;
+  border: 1px solid #f2caca;
+  color: #c03939;
+  border-radius: 7px;
+  padding: 12px 14px;
+  margin-bottom: 22px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Form */
+
+.login-form {
+  width: 100%;
+}
+
+/* Fields */
+
+.login-field {
+  margin-bottom: 22px;
+}
+
+.login-field label {
+  display: block;
+  color: #29486f;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.login-field input {
+  width: 100%;
+  height: 48px;
+  box-sizing: border-box;
+
+  border: 1px solid #d5deea;
+  border-radius: 7px;
+
+  background: #ffffff;
+
+  padding: 0 14px;
+
+  color: #172b4d;
+  font-size: 14px;
+
+  outline: none;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.login-field input::placeholder {
+  color: #a4b0c0;
+}
+
+.login-field input:focus {
+  border-color: #2878e8;
+  box-shadow: 0 0 0 3px rgba(40, 120, 232, 0.12);
+}
+
+/* Login button */
+
+.login-button {
+  width: 100%;
+  height: 50px;
+
+  margin-top: 8px;
+
+  border: none;
+  border-radius: 7px;
+
+  background: #2878e8;
+  color: #ffffff;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    transform 0.1s ease,
+    box-shadow 0.2s ease;
+}
+
+.login-button:hover {
+  background: #1769d5;
+  box-shadow: 0 5px 14px rgba(40, 120, 232, 0.25);
+}
+
+.login-button:active {
+  transform: translateY(1px);
+}
+
+.login-button:disabled {
+  background: #91b8ee;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 600px) {
+
+  .login-page {
+    padding: 25px 15px;
+  }
+
+  .login-card {
+    padding: 32px 25px;
+  }
+
+  .login-heading h1 {
+    font-size: 28px;
+  }
+}

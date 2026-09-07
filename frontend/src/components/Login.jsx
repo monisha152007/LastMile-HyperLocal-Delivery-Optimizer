@@ -3,7 +3,9 @@ import { useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
 
 import authService from "../services/authService";
-import { loginSuccess } from "../store/slices/authSlice";
+import { loginSuccess, loginFailure } from "../store/slices/authSlice";
+
+import "./Login.css";
 
 function Login() {
   const navigate = useNavigate();
@@ -21,74 +23,35 @@ function Login() {
     setError("");
 
     if (!username.trim() || !password.trim()) {
-      setError("Login is invalid. Please check your credentials.");
+      setError("Please enter your username and password.");
       return;
     }
 
     setLoading(true);
 
     try {
-      const data = await authService.login(
-        username.trim(),
-        password
-      );
-
-      console.log("LOGIN RESPONSE:", data);
-
-      /*
-        Backend should return:
-
-        {
-          "token": "eyJhbGci...",
-          "username": "ram",
-          "role": "DISPATCH_MANAGER"
-        }
-      */
-
-      if (!data || !data.token) {
-        throw new Error("Invalid login response.");
-      }
-
-      let token = data.token;
-
-      /*
-        Protect against token accidentally being returned
-        as an object.
-      */
-      if (typeof token === "object") {
-        token =
-          token.token ||
-          token.value ||
-          token.accessToken ||
-          token.jwt;
-      }
-
-      if (!token || typeof token !== "string") {
-        throw new Error("Invalid token received from server.");
-      }
+      const data = await authService.login({
+        username: username.trim(),
+        password,
+      });
 
       const user = {
         username: data.username || username.trim(),
-        role: data.role || "",
+        role: data.role,
       };
 
-      localStorage.setItem("token", token);
+      localStorage.setItem("token", data.token);
       localStorage.setItem("user", JSON.stringify(user));
 
       dispatch(
         loginSuccess({
-          token: token,
-          username: user.username,
-          role: user.role,
+          token: data.token,
+          user,
         })
       );
 
-      /*
-        Send each role to its correct home page.
-      */
-
       if (user.role === "PLATFORM_ADMIN") {
-        navigate("/admin");
+        navigate("/admin/users");
       } else if (user.role === "DISPATCH_MANAGER") {
         navigate("/");
       } else if (user.role === "MERCHANT_PARTNER") {
@@ -98,20 +61,19 @@ function Login() {
       } else {
         navigate("/");
       }
-
     } catch (err) {
-      console.error("LOGIN ERROR:", err);
+      if (err.response?.status === 403) {
+        const message =
+          "Your access has been revoked by the administrator.";
 
-      const status = err.response?.status;
-
-      if (status === 403) {
-        setError(
-          "Your access has been revoked by the administrator."
-        );
+        setError(message);
+        dispatch(loginFailure(message));
       } else {
-        setError(
-          "Login is invalid. Please check your credentials."
-        );
+        const message =
+          "Login is invalid. Please check your credentials.";
+
+        setError(message);
+        dispatch(loginFailure(message));
       }
     } finally {
       setLoading(false);
@@ -119,71 +81,93 @@ function Login() {
   };
 
   return (
-    <div className="login-page">
+    <main className="login-page">
 
       <div className="login-card">
 
-        <p className="eyebrow">
-          LASTMILE LOGISTICS
-        </p>
+        <div className="login-logo">
+          LASTMILE
+        </div>
 
-        <h1>Secure Login</h1>
+        <div className="login-heading">
+          <p className="login-eyebrow">
+            LASTMILE LOGISTICS
+          </p>
 
-        <p className="login-description">
-          Sign in to access the delivery management platform.
-        </p>
+          <h1>
+            Secure Login
+          </h1>
 
-        <form onSubmit={handleSubmit}>
+          <p className="login-description">
+            Sign in to access the delivery management platform.
+          </p>
+        </div>
 
-          <div className="form-group">
+        {error && (
+          <div
+            className="login-error"
+            role="alert"
+          >
+            {error}
+          </div>
+        )}
+
+        <form
+          className="login-form"
+          onSubmit={handleSubmit}
+        >
+
+          <div className="login-field">
             <label htmlFor="username">
               Username
             </label>
 
             <input
               id="username"
+              name="username"
               type="text"
               placeholder="e.g. dispatch_01"
               value={username}
-              onChange={(e) => setUsername(e.target.value)}
-              required
+              onChange={(e) =>
+                setUsername(e.target.value)
+              }
+              autoComplete="username"
             />
           </div>
 
-          <div className="form-group">
+          <div className="login-field">
             <label htmlFor="password">
               Password
             </label>
 
             <input
               id="password"
+              name="password"
               type="password"
               placeholder="••••••••"
               value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
+              onChange={(e) =>
+                setPassword(e.target.value)
+              }
+              autoComplete="current-password"
             />
           </div>
-
-          {error && (
-            <div className="error-panel">
-              {error}
-            </div>
-          )}
 
           <button
             type="submit"
             className="login-button"
             disabled={loading}
           >
-            {loading ? "Verifying Identity..." : "Login"}
+            {loading
+              ? "Verifying Identity..."
+              : "Login"}
           </button>
 
         </form>
 
       </div>
 
-    </div>
+    </main>
   );
 }
 
