@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import api from "../../services/api";
-
+import "./CourierDashboard.css";
 function CourierDashboard() {
   const [tasks, setTasks] = useState([]);
   const [loading, setLoading] = useState(true);
