@@ -1,267 +1,185 @@
 import React from "react";
 import {
-  Navigate,
+  BrowserRouter,
+  Routes,
   Route,
-  Routes
+  Navigate,
 } from "react-router-dom";
 
-import { useSelector } from "react-redux";
-
-import Login from "./Login";
-
 import Navbar from "./components/layout/Navbar";
-
-import ManagerDashboard from "./components/manager/ManagerDashboard";
+import Login from "./components/Login";
 
 import TaskList from "./components/tasks/TaskList";
 
-import MerchantDashboard from "./components/merchant/MerchantDashboard";
-
-import CreateTask from "./components/merchant/CreateTask";
-
-import MyOrders from "./components/merchant/MyOrders";
-
 import UserManagement from "./components/admin/UserManagement";
 
-import SystemAuditLog from "./components/admin/SystemAuditLog";
+import CreateTask from "./components/merchant/CreateTask";
+import MyOrders from "./components/merchant/MyOrders";
 
+import CourierHome from "./components/courier/CourierHome";
 import CourierDashboard from "./components/courier/CourierDashboard";
-
-
-function ProtectedRoute({
-  children,
-  allowedRoles
-}) {
-  const user = useSelector(
-    (state) => state.auth.user
-  );
-
-  if (!user) {
-    return <Navigate to="/login" />;
-  }
-
-  if (
-    allowedRoles &&
-    !allowedRoles.includes(user.role)
-  ) {
-    return <Navigate to="/" />;
-  }
-
-  return children;
-}
-
-
-function Home() {
-  const user = useSelector(
-    (state) => state.auth.user
-  );
-
-  if (!user) {
-    return <Navigate to="/login" />;
-  }
-
-  if (user.role === "PLATFORM_ADMIN") {
-    return <Navigate to="/admin/users" />;
-  }
-
-  if (user.role === "DISPATCH_MANAGER") {
-    return <Navigate to="/manager" />;
-  }
-
-  if (user.role === "MERCHANT_PARTNER") {
-    return <Navigate to="/merchant" />;
-  }
-
-  if (user.role === "FIELD_COURIER") {
-    return <Navigate to="/courier/tasks" />;
-  }
-
-  return <Navigate to="/login" />;
-}
-
 
 function App() {
   return (
-    <>
+    <BrowserRouter>
       <Navbar />
 
       <Routes>
 
         {/* LOGIN */}
-
         <Route
           path="/login"
           element={<Login />}
         />
 
-
-        {/* ROLE HOME */}
-
+        {/* HOME */}
         <Route
           path="/"
-          element={<Home />}
+          element={<HomeRedirect />}
         />
 
-
-        {/* =========================
-            DISPATCH MANAGER HOME
-           ========================= */}
-
-        <Route
-          path="/manager"
-          element={
-            <ProtectedRoute
-              allowedRoles={[
-                "DISPATCH_MANAGER"
-              ]}
-            >
-              <ManagerDashboard />
-            </ProtectedRoute>
-          }
-        />
-
-
-        {/* DISPATCH TASKS */}
-
+        {/* DISPATCH MANAGER */}
         <Route
           path="/tasks"
-          element={
-            <ProtectedRoute
-              allowedRoles={[
-                "DISPATCH_MANAGER"
-              ]}
-            >
-              <TaskList />
-            </ProtectedRoute>
-          }
+          element={<TaskList />}
         />
 
-
-        {/* =========================
-            MERCHANT HOME
-           ========================= */}
-
-        <Route
-          path="/merchant"
-          element={
-            <ProtectedRoute
-              allowedRoles={[
-                "MERCHANT_PARTNER"
-              ]}
-            >
-              <MerchantDashboard />
-            </ProtectedRoute>
-          }
-        />
-
-
-        {/* MERCHANT ORDERS */}
-
-        <Route
-          path="/merchant/orders"
-          element={
-            <ProtectedRoute
-              allowedRoles={[
-                "MERCHANT_PARTNER"
-              ]}
-            >
-              <MyOrders />
-            </ProtectedRoute>
-          }
-        />
-
-
-        {/* NEW DELIVERY */}
-
-        <Route
-          path="/merchant/new-delivery"
-          element={
-            <ProtectedRoute
-              allowedRoles={[
-                "MERCHANT_PARTNER"
-              ]}
-            >
-              <CreateTask />
-            </ProtectedRoute>
-          }
-        />
-
-
-        {/* Keep old /merchant/create route working */}
-
-        <Route
-          path="/merchant/create"
-          element={
-            <ProtectedRoute
-              allowedRoles={[
-                "MERCHANT_PARTNER"
-              ]}
-            >
-              <CreateTask />
-            </ProtectedRoute>
-          }
-        />
-
-
-        {/* =========================
-            ADMIN
-           ========================= */}
-
+        {/* ADMIN */}
         <Route
           path="/admin/users"
-          element={
-            <ProtectedRoute
-              allowedRoles={[
-                "PLATFORM_ADMIN"
-              ]}
-            >
-              <UserManagement />
-            </ProtectedRoute>
-          }
+          element={<UserManagement />}
         />
-
 
         <Route
           path="/admin/audit"
           element={
-            <ProtectedRoute
-              allowedRoles={[
-                "PLATFORM_ADMIN"
-              ]}
-            >
-              <SystemAuditLog />
-            </ProtectedRoute>
+            <div className="page-section">
+              <h1>System Audit Log</h1>
+              <p>
+                System activity and task audit records.
+              </p>
+            </div>
           }
         />
 
+        {/* MERCHANT */}
+        <Route
+          path="/merchant"
+          element={<MerchantHomeRedirect />}
+        />
 
-        {/* =========================
-            COURIER
-           ========================= */}
+        <Route
+          path="/merchant/orders"
+          element={<MyOrders />}
+        />
 
+        <Route
+          path="/merchant/new-delivery"
+          element={<CreateTask />}
+        />
+
+        {/* COURIER HOME */}
+        <Route
+          path="/courier"
+          element={<CourierHome />}
+        />
+
+        {/* COURIER MY ASSIGNMENTS */}
         <Route
           path="/courier/tasks"
-          element={
-            <ProtectedRoute
-              allowedRoles={[
-                "FIELD_COURIER"
-              ]}
-            >
-              <CourierDashboard />
-            </ProtectedRoute>
-          }
+          element={<CourierDashboard />}
         />
 
-
-        {/* FALLBACK */}
-
+        {/* UNKNOWN URL */}
         <Route
           path="*"
-          element={<Navigate to="/" />}
+          element={
+            <Navigate
+              to="/"
+              replace
+            />
+          }
         />
 
       </Routes>
-    </>
+    </BrowserRouter>
+  );
+}
+
+
+/* =========================
+   HOME REDIRECT
+========================= */
+
+function HomeRedirect() {
+  const user = JSON.parse(
+    localStorage.getItem("user") || "null"
+  );
+
+  if (!user) {
+    return (
+      <Navigate
+        to="/login"
+        replace
+      />
+    );
+  }
+
+  if (user.role === "FIELD_COURIER") {
+    return (
+      <Navigate
+        to="/courier"
+        replace
+      />
+    );
+  }
+
+  if (user.role === "DISPATCH_MANAGER") {
+    return (
+      <Navigate
+        to="/manager"
+        replace
+      />
+    );
+  }
+
+  if (user.role === "MERCHANT_PARTNER") {
+    return (
+      <Navigate
+        to="/merchant"
+        replace
+      />
+    );
+  }
+
+  if (user.role === "PLATFORM_ADMIN") {
+    return (
+      <Navigate
+        to="/admin/users"
+        replace
+      />
+    );
+  }
+
+  return (
+    <Navigate
+      to="/login"
+      replace
+    />
+  );
+}
+
+
+/* =========================
+   MERCHANT HOME
+========================= */
+
+function MerchantHomeRedirect() {
+  return (
+    <Navigate
+      to="/merchant/orders"
+      replace
+    />
   );
 }
 
