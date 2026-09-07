@@ -24,9 +24,6 @@ function TaskList() {
   const [assigningCourier, setAssigningCourier] =
     useState(false);
 
-  const [reassigningTask, setReassigningTask] =
-    useState(false);
-
   // --------------------------------------------------
   // FETCH ALL TASKS
   // --------------------------------------------------
@@ -99,8 +96,7 @@ function TaskList() {
     fetchTasks();
 
     if (
-      user?.role ===
-      "DISPATCH_MANAGER"
+      user?.role === "DISPATCH_MANAGER"
     ) {
       fetchCouriers();
     }
@@ -122,10 +118,7 @@ function TaskList() {
   // --------------------------------------------------
 
   const closeAssignModal = () => {
-    if (
-      assigningCourier ||
-      reassigningTask
-    ) {
+    if (assigningCourier) {
       return;
     }
 
@@ -134,62 +127,30 @@ function TaskList() {
   };
 
   // --------------------------------------------------
-  // ASSIGN / REASSIGN COURIER
+  // ASSIGN COURIER
   // --------------------------------------------------
 
   const assignCourier = async (courier) => {
-    if (
-      !selectedTask ||
-      !courier
-    ) {
+    if (!selectedTask || !courier) {
       return;
     }
 
     try {
       setAssigningCourier(true);
 
-      /*
-       * If the task is COMPLETED,
-       * first move it back to PENDING.
-       *
-       * Your backend TaskStatus supports:
-       * OPEN
-       * PENDING
-       * PICKED_UP
-       * COMPLETED
-       * CANCELLED
-       */
-      if (
-        selectedTask.status ===
-        "COMPLETED"
-      ) {
-        setReassigningTask(true);
-
-        await api.put(
-          `/api/tasks/${selectedTask.id}/status?status=PENDING`
-        );
-      }
-
-      // Assign the new courier
       await api.put(
         `/api/tasks/${selectedTask.id}/assign`,
         {
-          courierId: Number(
-            courier.id
-          )
+          courierId: Number(courier.id)
         }
       );
 
-      // Refresh tasks
       await fetchTasks();
 
-      // Refresh courier list
       await fetchCouriers();
 
-      // Close modal
       setShowAssignModal(false);
       setSelectedTask(null);
-
     } catch (err) {
       console.error(
         "Courier assignment failed:",
@@ -204,7 +165,6 @@ function TaskList() {
       );
     } finally {
       setAssigningCourier(false);
-      setReassigningTask(false);
     }
   };
 
@@ -334,176 +294,140 @@ function TaskList() {
 
               <tbody>
 
-                {tasks.map((task) => {
+                {tasks.map((task) => (
 
-                  const hasCourier =
-                    Boolean(
-                      task.courierName ||
-                        task.courier?.username ||
-                        task.courier?.name ||
-                        task.courierId
-                    );
+                  <tr key={task.id}>
 
-                  return (
+                    {/* ID */}
+                    <td>
+                      #{task.id}
+                    </td>
 
-                    <tr key={task.id}>
+                    {/* PARCEL */}
+                    <td className="task-id">
+                      {task.parcelName ||
+                        task.name ||
+                        `Task ${task.id}`}
+                    </td>
 
-                      {/* ID */}
+                    {/* PICKUP */}
+                    <td>
+                      {task.pickupLocation ||
+                        "—"}
+                    </td>
+
+                    {/* DELIVERY */}
+                    <td>
+                      {task.deliveryLocation ||
+                        "—"}
+                    </td>
+
+                    {/* WEIGHT */}
+                    <td>
+                      {task.packageWeightKg ??
+                        "—"}{" "}
+                      kg
+                    </td>
+
+                    {/* STATUS */}
+                    <td>
+
+                      <span
+                        className={`status-badge status-${String(
+                          task.status || ""
+                        ).toLowerCase()}`}
+                      >
+                        {task.status ||
+                          "UNKNOWN"}
+                      </span>
+
+                    </td>
+
+                    {/* ACTION */}
+                    {user?.role ===
+                      "DISPATCH_MANAGER" && (
+
                       <td>
-                        #{task.id}
+
+                        {/* OPEN → ASSIGN */}
+                        {task.status ===
+                          "OPEN" && (
+
+                          <button
+                            type="button"
+                            className="small-button"
+                            onClick={() =>
+                              openAssignModal(
+                                task
+                              )
+                            }
+                          >
+                            Assign
+                          </button>
+
+                        )}
+
+                        {/* PENDING → REASSIGN */}
+                        {task.status ===
+                          "PENDING" && (
+
+                          <button
+                            type="button"
+                            className="small-button"
+                            onClick={() =>
+                              openAssignModal(
+                                task
+                              )
+                            }
+                          >
+                            Reassign
+                          </button>
+
+                        )}
+
+                        {/* PICKED_UP
+                            → NO ACTION */}
+
+                        {task.status ===
+                          "PICKED_UP" && (
+
+                          <span className="action-muted">
+                            —
+                          </span>
+
+                        )}
+
+                        {/* COMPLETED
+                            → NO ACTION */}
+
+                        {task.status ===
+                          "COMPLETED" && (
+
+                          <span className="action-muted">
+                            —
+                          </span>
+
+                        )}
+
+                        {/* CANCELLED
+                            → NO ACTION */}
+
+                        {task.status ===
+                          "CANCELLED" && (
+
+                          <span className="action-muted">
+                            —
+                          </span>
+
+                        )}
+
                       </td>
 
-                      {/* PARCEL */}
-                      <td className="task-id">
-                        {task.parcelName ||
-                          task.name ||
-                          `Task ${task.id}`}
-                      </td>
+                    )}
 
-                      {/* PICKUP */}
-                      <td>
-                        {task.pickupLocation ||
-                          "—"}
-                      </td>
+                  </tr>
 
-                      {/* DELIVERY */}
-                      <td>
-                        {task.deliveryLocation ||
-                          "—"}
-                      </td>
-
-                      {/* WEIGHT */}
-                      <td>
-                        {task.packageWeightKg ??
-                          "—"}{" "}
-                        kg
-                      </td>
-
-                      {/* STATUS */}
-                      <td>
-
-                        <span
-                          className={`status-badge status-${String(
-                            task.status || ""
-                          ).toLowerCase()}`}
-                        >
-                          {task.status ||
-                            "UNKNOWN"}
-                        </span>
-
-                      </td>
-
-                      {/* ACTION */}
-                      {user?.role ===
-                        "DISPATCH_MANAGER" && (
-
-                        <td>
-
-                          {/* OPEN */}
-                          {task.status ===
-                            "OPEN" && (
-
-                            <button
-                              type="button"
-                              className={
-                                hasCourier
-                                  ? "assigned-button"
-                                  : "small-button"
-                              }
-                              onClick={() =>
-                                openAssignModal(
-                                  task
-                                )
-                              }
-                            >
-                              {hasCourier
-                                ? "Assigned"
-                                : "Assign"}
-                            </button>
-
-                          )}
-
-                          {/* PENDING */}
-                          {task.status ===
-                            "PENDING" && (
-
-                            <button
-                              type="button"
-                              className="small-button"
-                              onClick={() =>
-                                openAssignModal(
-                                  task
-                                )
-                              }
-                            >
-                              Reassign
-                            </button>
-
-                          )}
-
-                          {/* PICKED UP */}
-                          {task.status ===
-                            "PICKED_UP" && (
-
-                            <button
-                              type="button"
-                              className="assigned-button"
-                              onClick={() =>
-                                openAssignModal(
-                                  task
-                                )
-                              }
-                            >
-                              Reassign
-                            </button>
-
-                          )}
-
-                          {/* COMPLETED */}
-                          {task.status ===
-                            "COMPLETED" && (
-
-                            <button
-                              type="button"
-                              className="small-button"
-                              onClick={() =>
-                                openAssignModal(
-                                  task
-                                )
-                              }
-                            >
-                              Reassign
-                            </button>
-
-                          )}
-
-                          {/* CANCELLED */}
-                          {task.status ===
-                            "CANCELLED" && (
-
-                            <button
-                              type="button"
-                              className="small-button"
-                              onClick={() =>
-                                openAssignModal(
-                                  task
-                                )
-                              }
-                            >
-                              Reassign
-                            </button>
-
-                          )}
-
-                        </td>
-
-                      )}
-
-                    </tr>
-
-                  );
-
-                })}
+                ))}
 
               </tbody>
 
@@ -535,28 +459,25 @@ function TaskList() {
           >
 
             {/* MODAL HEADER */}
+
             <div className="assign-modal-header">
 
               <div>
 
                 <h2>
                   {selectedTask.status ===
-                    "COMPLETED"
+                    "PENDING"
                     ? "Reassign Courier for Task "
                     : "Assign Courier for Task "}
                   {selectedTask.id}
                 </h2>
 
-                {selectedTask.status ===
-                  "COMPLETED" && (
-
-                  <p className="modal-description">
-                    This completed task will be
-                    reopened as pending when you
-                    assign a new courier.
-                  </p>
-
-                )}
+                <p className="modal-description">
+                  {selectedTask.status ===
+                    "PENDING"
+                    ? "Select a new courier for this pending task."
+                    : "Select a courier for this delivery task."}
+                </p>
 
               </div>
 
@@ -564,10 +485,7 @@ function TaskList() {
                 type="button"
                 className="modal-close"
                 onClick={closeAssignModal}
-                disabled={
-                  assigningCourier ||
-                  reassigningTask
-                }
+                disabled={assigningCourier}
                 aria-label="Close"
               >
                 ×
@@ -576,6 +494,7 @@ function TaskList() {
             </div>
 
             {/* COURIER LIST */}
+
             <div className="courier-list">
 
               {couriers.length === 0 ? (
@@ -610,8 +529,7 @@ function TaskList() {
                         )
                       }
                       disabled={
-                        assigningCourier ||
-                        reassigningTask
+                        assigningCourier
                       }
                     >
 
