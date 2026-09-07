@@ -1,35 +1,46 @@
 import React, { useEffect, useState } from "react";
-import api from "../../services/api";
+import axios from "axios";
 
 function CourierHome() {
   const [tasks, setTasks] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  const loadTasks = async () => {
+    try {
+      const response = await axios.get(
+        "http://localhost:8081/api/couriers/my-tasks"
+      );
+
+      const data = response.data;
+
+      const list = Array.isArray(data)
+        ? data
+        : data?.content || [];
+
+      setTasks(list);
+    } catch (error) {
+      console.error("Unable to load courier tasks:", error);
+      setTasks([]);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   useEffect(() => {
-    const loadTasks = async () => {
-      try {
-        const response = await api.get(
-          "/api/couriers/my-tasks"
-        );
-
-        const data = response.data;
-
-        setTasks(
-          Array.isArray(data)
-            ? data
-            : data?.content || []
-        );
-      } catch (error) {
-        console.error(error);
-      }
-    };
-
     loadTasks();
   }, []);
 
   const awaitingPickup = tasks.filter(
     (task) =>
+      task.status === "PENDING" ||
       task.status === "OPEN" ||
-      task.status === "PENDING"
+      task.status === "ASSIGNED"
+  ).length;
+
+  const inTransit = tasks.filter(
+    (task) =>
+      task.status === "IN_TRANSIT" ||
+      task.status === "PICKED_UP"
   ).length;
 
   const completed = tasks.filter(
@@ -39,79 +50,88 @@ function CourierHome() {
   return (
     <section className="page-section">
 
-      <div className="page-header courier-home-header">
+      <div className="courier-page-header">
 
-        <div>
+        <p className="eyebrow">
+          FIELD OPERATIONS
+        </p>
 
-          <p className="eyebrow">
-            FIELD OPERATIONS
-          </p>
+        <h1>
+          Field Ops Command
+        </h1>
 
-          <h1>
-            Field Ops Command
-          </h1>
-
-          <p className="page-description">
-            Strategic overview for courier assigned
-            logistics missions.
-          </p>
-
-        </div>
+        <p>
+          Strategic overview for courier assigned logistics missions.
+        </p>
 
       </div>
 
-      <div className="mission-status">
+
+      <div className="mission-panel">
 
         <h2>
           Mission Status: Active
         </h2>
 
         <p>
-          Your hyper-local logistics terminal is
-          online. Review your summary below or
-          access your mission queue using the
-          navigation above.
+          Your hyper-local logistics terminal is online.
+          Review your summary below or access your mission
+          queue using the navigation above.
         </p>
 
-      </div>
 
-      <div className="courier-stats">
+        {loading ? (
 
-        <div className="courier-stat-card pickup-card">
+          <div className="loading-state">
+            <div className="spinner"></div>
+            <p>Loading mission summary...</p>
+          </div>
 
-          <strong>
-            {awaitingPickup}
-          </strong>
+        ) : (
 
-          <span>
-            Awaiting Pickup
-          </span>
+          <div className="mission-stats">
 
-        </div>
+            <div className="mission-stat">
 
-        <div className="courier-stat-card transit-card">
+              <strong>
+                {awaitingPickup}
+              </strong>
 
-          <strong>
-            0
-          </strong>
+              <span>
+                Awaiting Pickup
+              </span>
 
-          <span>
-            Currently in Transit
-          </span>
+            </div>
 
-        </div>
 
-        <div className="courier-stat-card completed-card">
+            <div className="mission-stat">
 
-          <strong>
-            {completed}
-          </strong>
+              <strong>
+                {inTransit}
+              </strong>
 
-          <span>
-            Missions Completed
-          </span>
+              <span>
+                Currently in Transit
+              </span>
 
-        </div>
+            </div>
+
+
+            <div className="mission-stat">
+
+              <strong>
+                {completed}
+              </strong>
+
+              <span>
+                Missions Completed
+              </span>
+
+            </div>
+
+          </div>
+
+        )}
 
       </div>
 
