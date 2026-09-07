@@ -7,10 +7,9 @@ function CreateTask() {
 
   const [form, setForm] = useState({
     parcelName: "",
-    pickupLocation: "",
+    storeId: "",
     deliveryLocation: "",
     packageWeightKg: "",
-    storeId: "",
   });
 
   const [loading, setLoading] = useState(true);
@@ -24,97 +23,21 @@ function CreateTask() {
         setLoading(true);
         setError("");
 
-        const data =
-          await merchantService.getMyStores();
+        const data = await merchantService.getMyStores();
 
-        /*
-         * Support different response formats:
-         *
-         * []
-         * { content: [] }
-         * { stores: [] }
-         * { data: [] }
-         */
-        let list = [];
+        const list = Array.isArray(data)
+          ? data
+          : data?.content || [];
 
-        if (Array.isArray(data)) {
-          list = data;
-        } else if (
-          Array.isArray(data?.content)
-        ) {
-          list = data.content;
-        } else if (
-          Array.isArray(data?.stores)
-        ) {
-          list = data.stores;
-        } else if (
-          Array.isArray(data?.data)
-        ) {
-          list = data.data;
-        }
+        setStores(list);
 
-        /*
-         * Normalize the store objects.
-         *
-         * Some backends may return:
-         * id
-         * storeId
-         * store_id
-         *
-         * We keep the original object as well.
-         */
-        const normalizedStores = list
-          .map((store) => {
-            const id =
-              store?.id ??
-              store?.storeId ??
-              store?.store_id;
-
-            const name =
-              store?.name ??
-              store?.storeName ??
-              store?.store_name ??
-              `Store ${id ?? ""}`;
-
-            return {
-              ...store,
-              id,
-              displayName: name,
-            };
-          })
-          .filter(
-            (store) =>
-              store.id !== undefined &&
-              store.id !== null &&
-              store.id !== ""
-          );
-
-        setStores(normalizedStores);
-
-        /*
-         * Automatically select the first valid store.
-         */
-        if (normalizedStores.length > 0) {
+        if (list.length > 0) {
           setForm((prev) => ({
             ...prev,
-            storeId: String(
-              normalizedStores[0].id
-            ),
-          }));
-        } else {
-          setForm((prev) => ({
-            ...prev,
-            storeId: "",
+            storeId: list[0].id,
           }));
         }
       } catch (err) {
-        console.error(
-          "Failed to load merchant stores:",
-          err
-        );
-
-        setStores([]);
-
         setError(
           err.response?.data?.message ||
             err.response?.data ||
@@ -136,6 +59,9 @@ function CreateTask() {
       ...prev,
       [name]: value,
     }));
+
+    setError("");
+    setSuccess("");
   };
 
   const handleSubmit = async (event) => {
@@ -144,9 +70,6 @@ function CreateTask() {
     setError("");
     setSuccess("");
 
-    /*
-     * Keep evaluator validation.
-     */
     if (!form.parcelName.trim()) {
       setError("Parcel name is required.");
       return;
@@ -157,24 +80,28 @@ function CreateTask() {
       return;
     }
 
-    /*
-     * A delivery cannot be created without a store.
-     */
     if (!form.storeId) {
-      setError(
-        "Please select a store before creating the delivery."
-      );
+      setError("Please select an origin outlet.");
       return;
     }
 
     try {
       setSubmitting(true);
 
-      const payload = {
+      const selectedStore = stores.find(
+        (store) => String(store.id) === String(form.storeId)
+      );
+
+      const pickupLocation =
+        selectedStore?.address ||
+        selectedStore?.location ||
+        selectedStore?.name ||
+        "";
+
+      await taskService.createTask({
         parcelName: form.parcelName.trim(),
 
-        pickupLocation:
-          form.pickupLocation.trim(),
+        pickupLocation: pickupLocation,
 
         deliveryLocation:
           form.deliveryLocation.trim(),
@@ -185,39 +112,23 @@ function CreateTask() {
             : Number(form.packageWeightKg),
 
         storeId: Number(form.storeId),
-      };
-
-      console.log(
-        "Creating delivery with payload:",
-        payload
-      );
-
-      await taskService.createTask(payload);
+      });
 
       setSuccess(
         "Delivery task created successfully."
       );
 
-      /*
-       * Reset the form but keep the first
-       * available store selected.
-       */
       setForm({
         parcelName: "",
-        pickupLocation: "",
-        deliveryLocation: "",
-        packageWeightKg: "",
         storeId:
           stores.length > 0
-            ? String(stores[0].id)
+            ? stores[0].id
             : "",
+        deliveryLocation: "",
+        packageWeightKg: "",
       });
-    } catch (err) {
-      console.error(
-        "Failed to create delivery:",
-        err
-      );
 
+    } catch (err) {
       setError(
         err.response?.data?.message ||
           err.response?.data ||
@@ -231,7 +142,8 @@ function CreateTask() {
 
   if (loading) {
     return (
-      <section className="page-section">
+      <section className="merchant-page">
+
         <div className="loading-state">
           <div className="spinner"></div>
 
@@ -239,69 +151,100 @@ function CreateTask() {
             Preparing Logistics Terminal...
           </p>
         </div>
+
       </section>
     );
   }
 
   return (
-    <section className="page-section">
-      <div className="page-header">
-        <div>
-          <p className="eyebrow">
-            MERCHANT OPERATIONS
-          </p>
+    <section className="merchant-page">
 
+      <div className="merchant-page-header">
+        <div className="merchant-title-line"></div>
+
+        <div>
           <h1>
-            Create Delivery Task
+            New Delivery Deployment
           </h1>
 
-          <p className="page-description">
-            Create a new delivery request for your
-            store.
+          <p>
+            Configure and launch a new hyper-local shipment mission.
           </p>
         </div>
       </div>
 
-      <div className="form-card">
+      <div className="new-delivery-card">
+
         <form onSubmit={handleSubmit}>
 
-          {/* Parcel Name */}
-          <div className="form-group">
+          {/* PARCEL */}
+
+          <div className="new-delivery-field">
+
             <label htmlFor="parcelName">
-              Parcel Name
+              Delivery Parcel Name
             </label>
 
             <input
               id="parcelName"
               name="parcelName"
               type="text"
-              placeholder="e.g., Artisanal Bread Batch A"
+              placeholder="e.g. Artisanal Bread Batch A"
               value={form.parcelName}
               onChange={handleChange}
               required
             />
+
           </div>
 
-          {/* Pickup Location */}
-          <div className="form-group">
-            <label htmlFor="pickupLocation">
-              Pickup Location
+
+          {/* OUTLET */}
+
+          <div className="new-delivery-field">
+
+            <label htmlFor="storeId">
+              Origin Outlet
             </label>
 
-            <input
-              id="pickupLocation"
-              name="pickupLocation"
-              type="text"
-              placeholder="Full pickup coordinates"
-              value={form.pickupLocation}
+            <select
+              id="storeId"
+              name="storeId"
+              value={form.storeId}
               onChange={handleChange}
-            />
+              required
+            >
+
+              <option value="">
+                Select Origin Outlet
+              </option>
+
+              {stores.map((store) => (
+
+                <option
+                  key={store.id}
+                  value={store.id}
+                >
+                  {store.name ||
+                    store.storeName ||
+                    `Store ${store.id}`}
+                  {store.address
+                    ? ` (${store.address})`
+                    : ""}
+                </option>
+
+              ))}
+
+            </select>
+
           </div>
 
-          {/* Delivery Location */}
-          <div className="form-group">
+
+          {/* DESTINATION */}
+
+          <div className="new-delivery-field">
+
             <label htmlFor="deliveryLocation">
-              Delivery Location
+              Destination Address
             </label>
 
             <input
@@ -313,10 +256,14 @@ function CreateTask() {
               onChange={handleChange}
               required
             />
+
           </div>
 
-          {/* Package Weight */}
-          <div className="form-group">
+
+          {/* WEIGHT */}
+
+          <div className="new-delivery-field">
+
             <label htmlFor="packageWeightKg">
               Package Weight (kg)
             </label>
@@ -331,66 +278,34 @@ function CreateTask() {
               value={form.packageWeightKg}
               onChange={handleChange}
             />
+
           </div>
 
-          {/* Store */}
-          <div className="form-group">
-            <label htmlFor="storeId">
-              Store
-            </label>
 
-            <select
-              id="storeId"
-              name="storeId"
-              value={form.storeId}
-              onChange={handleChange}
-              required
-            >
-              <option value="">
-                Select Store
-              </option>
+          {/* ERROR */}
 
-              {stores.map((store) => (
-                <option
-                  key={store.id}
-                  value={store.id}
-                >
-                  {store.displayName}
-                </option>
-              ))}
-            </select>
-
-            {stores.length === 0 &&
-              !error && (
-                <p className="field-help">
-                  No stores are available for
-                  this merchant account.
-                </p>
-              )}
-          </div>
-
-          {/* Error */}
           {error && (
             <div className="error-panel">
               {String(error)}
             </div>
           )}
 
-          {/* Success */}
+
+          {/* SUCCESS */}
+
           {success && (
             <div className="success-panel">
               {success}
             </div>
           )}
 
-          {/* Submit */}
+
+          {/* BUTTON */}
+
           <button
             type="submit"
-            className="primary-button"
-            disabled={
-              submitting ||
-              stores.length === 0
-            }
+            className="new-delivery-button"
+            disabled={submitting}
           >
             {submitting
               ? "Creating Delivery..."
@@ -398,7 +313,9 @@ function CreateTask() {
           </button>
 
         </form>
+
       </div>
+
     </section>
   );
 }

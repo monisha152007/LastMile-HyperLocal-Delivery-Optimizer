@@ -15,6 +15,8 @@ import ManagerDashboard from "./components/manager/ManagerDashboard";
 
 import TaskList from "./components/tasks/TaskList";
 
+import MerchantDashboard from "./components/merchant/MerchantDashboard";
+
 import CreateTask from "./components/merchant/CreateTask";
 
 import MyOrders from "./components/merchant/MyOrders";
@@ -81,7 +83,6 @@ function Home() {
 function App() {
   return (
     <>
-
       <Navbar />
 
       <Routes>
@@ -94,7 +95,7 @@ function App() {
         />
 
 
-        {/* HOME */}
+        {/* ROLE HOME */}
 
         <Route
           path="/"
@@ -102,9 +103,9 @@ function App() {
         />
 
 
-        {/* ================================
-            DELIVERY MANAGER HOME
-            ================================ */}
+        {/* =========================
+            DISPATCH MANAGER HOME
+           ========================= */}
 
         <Route
           path="/manager"
@@ -120,9 +121,7 @@ function App() {
         />
 
 
-        {/* ================================
-            DELIVERY TASKS
-            ================================ */}
+        {/* DISPATCH TASKS */}
 
         <Route
           path="/tasks"
@@ -138,9 +137,9 @@ function App() {
         />
 
 
-        {/* ================================
-            MERCHANT CREATE DELIVERY
-            ================================ */}
+        {/* =========================
+            MERCHANT HOME
+           ========================= */}
 
         <Route
           path="/merchant"
@@ -150,15 +149,13 @@ function App() {
                 "MERCHANT_PARTNER"
               ]}
             >
-              <CreateTask />
+              <MerchantDashboard />
             </ProtectedRoute>
           }
         />
 
 
-        {/* ================================
-            MERCHANT ORDERS
-            ================================ */}
+        {/* MERCHANT ORDERS */}
 
         <Route
           path="/merchant/orders"
@@ -174,9 +171,41 @@ function App() {
         />
 
 
-        {/* ================================
-            ADMIN USER MANAGEMENT
-            ================================ */}
+        {/* NEW DELIVERY */}
+
+        <Route
+          path="/merchant/new-delivery"
+          element={
+            <ProtectedRoute
+              allowedRoles={[
+                "MERCHANT_PARTNER"
+              ]}
+            >
+              <CreateTask />
+            </ProtectedRoute>
+          }
+        />
+
+
+        {/* Keep old /merchant/create route working */}
+
+        <Route
+          path="/merchant/create"
+          element={
+            <ProtectedRoute
+              allowedRoles={[
+                "MERCHANT_PARTNER"
+              ]}
+            >
+              <CreateTask />
+            </ProtectedRoute>
+          }
+        />
+
+
+        {/* =========================
+            ADMIN
+           ========================= */}
 
         <Route
           path="/admin/users"
@@ -192,10 +221,6 @@ function App() {
         />
 
 
-        {/* ================================
-            ADMIN AUDIT LOG
-            ================================ */}
-
         <Route
           path="/admin/audit"
           element={
@@ -210,9 +235,9 @@ function App() {
         />
 
 
-        {/* ================================
-            COURIER TASKS
-            ================================ */}
+        {/* =========================
+            COURIER
+           ========================= */}
 
         <Route
           path="/courier/tasks"
@@ -236,7 +261,6 @@ function App() {
         />
 
       </Routes>
-
     </>
   );
 }

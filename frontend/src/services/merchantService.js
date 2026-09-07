@@ -1,6 +1,7 @@
 import api from "./api";
 
 const merchantService = {
+
   getMyStores: async () => {
     const response = await api.get(
       "/api/merchants/my-stores"
@@ -24,6 +25,7 @@ const merchantService = {
 
     return response.data;
   },
+
 };
 
 export default merchantService;

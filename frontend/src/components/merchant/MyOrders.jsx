@@ -1,29 +1,24 @@
 import React, { useEffect, useState } from "react";
-
 import merchantService from "../../services/merchantService";
 import EmptyState from "../common/EmptyState";
 
 function MyOrders() {
-  const [orders, setOrders] = useState([]);
+  const [tasks, setTasks] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  useEffect(() => {
-    loadOrders();
-  }, []);
-
   const loadOrders = async () => {
-    setLoading(true);
-    setError("");
-
     try {
+      setLoading(true);
+      setError("");
+
       const data = await merchantService.getMyTasks();
 
       const list = Array.isArray(data)
         ? data
         : data?.content || [];
 
-      setOrders(list);
+      setTasks(list);
     } catch (err) {
       setError(
         err.response?.data?.message ||
@@ -36,13 +31,23 @@ function MyOrders() {
     }
   };
 
-  return (
-    <section className="page-section">
-      <div className="page-header">
-        <div>
-          <p className="eyebrow">MERCHANT PORTAL</p>
+  useEffect(() => {
+    loadOrders();
+  }, []);
 
+  return (
+    <section className="merchant-page">
+
+      <div className="merchant-page-header">
+        <div className="merchant-title-line"></div>
+
+        <div>
           <h1>Merchant Order Management</h1>
+
+          <p>
+            Comprehensive tracking of all hyper-local logistics
+            operations (including completed missions).
+          </p>
         </div>
       </div>
 
@@ -55,64 +60,100 @@ function MyOrders() {
         <div className="error-panel">
           {String(error)}
         </div>
-      ) : orders.length === 0 ? (
-        <EmptyState message="No orders have been created yet." />
+      ) : tasks.length === 0 ? (
+        <EmptyState message="No orders found." />
       ) : (
-        <div className="table-card">
-          <div className="table-wrapper">
-            <table className="task-table">
+        <div className="merchant-orders-card">
+
+          <div className="merchant-table-wrapper">
+
+            <table className="merchant-orders-table">
+
               <thead>
                 <tr>
-                  <th>ID</th>
-                  <th>Pickup</th>
-                  <th>Delivery</th>
-                  <th>Weight</th>
-                  <th>Priority</th>
-                  <th>Status</th>
-                  <th>Courier</th>
+                  <th>TASK ID</th>
+                  <th>PARCEL NAME</th>
+                  <th>MERCHANT/GUEST</th>
+                  <th>PICKUP ADDRESS</th>
+                  <th>DESTINATION ADDRESS</th>
+                  <th>WEIGHT</th>
+                  <th>STATUS</th>
+                  <th>COURIER INFO</th>
                 </tr>
               </thead>
 
               <tbody>
-                {orders.map((order) => (
-                  <tr key={order.id}>
-                    <td>#{order.id}</td>
+
+                {tasks.map((task) => (
+
+                  <tr key={task.id}>
 
                     <td>
-                      {order.pickupLocation || "—"}
+                      {task.id}
+                    </td>
+
+                    <td className="parcel-name">
+                      {task.parcelName ||
+                        task.name ||
+                        task.taskName ||
+                        "—"}
                     </td>
 
                     <td>
-                      {order.deliveryLocation || "—"}
+                      {task.merchantName ||
+                        task.merchant ||
+                        "—"}
                     </td>
 
                     <td>
-                      {order.packageWeightKg ?? "—"} kg
+                      {task.pickupLocation ||
+                        task.pickupAddress ||
+                        "—"}
                     </td>
 
                     <td>
-                      {order.priority ?? "—"}
+                      {task.deliveryLocation ||
+                        task.destinationAddress ||
+                        "—"}
                     </td>
 
                     <td>
-                      <span className="status-badge">
-                        {String(
-                          order.status || "OPEN"
-                        ).toUpperCase()}
+                      {task.packageWeightKg ??
+                        task.weight ??
+                        "—"}{" "}
+                      kg
+                    </td>
+
+                    <td>
+                      <span
+                        className={`merchant-status status-${String(
+                          task.status || ""
+                        ).toLowerCase()}`}
+                      >
+                        {task.status || "UNKNOWN"}
                       </span>
                     </td>
 
                     <td>
-                      {order.courierName ||
-                        "Unassigned"}
+                      {task.courierName ||
+                        task.courierUsername ||
+                        task.courier?.username ||
+                        "—"}
                     </td>
+
                   </tr>
+
                 ))}
+
               </tbody>
+
             </table>
+
           </div>
+
         </div>
       )}
+
     </section>
   );
 }
