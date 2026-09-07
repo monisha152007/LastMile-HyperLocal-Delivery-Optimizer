@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
-import EmptyState from "../common/EmptyState";
+
 import api from "../../services/api";
+import EmptyState from "../common/EmptyState";
 
 function TaskList() {
   const user = useSelector((state) => state.auth.user);
@@ -15,24 +16,23 @@ function TaskList() {
   const [selectedTask, setSelectedTask] = useState(null);
   const [assigning, setAssigning] = useState(false);
 
-  const API = "http://localhost:8081";
-
-  // -----------------------------
-  // LOAD TASKS
-  // -----------------------------
+  // =========================
+  // FETCH ALL TASKS
+  // =========================
   const fetchTasks = async () => {
     setLoading(true);
     setError("");
 
     try {
-const response = await api.get("/api/tasks/all");
+      const response = await api.get("/api/tasks/all");
+
       const data = response.data;
 
-      setTasks(
-        Array.isArray(data)
-          ? data
-          : data?.content || []
-      );
+      const list = Array.isArray(data)
+        ? data
+        : data?.content || [];
+
+      setTasks(list);
     } catch (err) {
       console.error("Failed to load tasks:", err);
 
@@ -47,28 +47,35 @@ const response = await api.get("/api/tasks/all");
     }
   };
 
-  // -----------------------------
-  // LOAD COURIERS
-  // -----------------------------
+  // =========================
+  // FETCH AVAILABLE COURIERS
+  // =========================
   const fetchCouriers = async () => {
     try {
       const response = await api.get(
-  "/api/tasks/available-couriers"
-);
+        "/api/tasks/available-couriers"
+      );
 
       const data = response.data;
 
-      setCouriers(
-        Array.isArray(data)
-          ? data
-          : data?.content || []
-      );
+      const list = Array.isArray(data)
+        ? data
+        : data?.content || [];
+
+      setCouriers(list);
     } catch (err) {
-      console.error("Failed to load couriers:", err);
+      console.error(
+        "Failed to load available couriers:",
+        err
+      );
+
       setCouriers([]);
     }
   };
 
+  // =========================
+  // INITIAL LOAD
+  // =========================
   useEffect(() => {
     fetchTasks();
 
@@ -77,25 +84,25 @@ const response = await api.get("/api/tasks/all");
     }
   }, [user?.role]);
 
-  // -----------------------------
+  // =========================
   // OPEN ASSIGN MODAL
-  // -----------------------------
+  // =========================
   const openAssignModal = (task) => {
     setSelectedTask(task);
   };
 
-  // -----------------------------
-  // CLOSE MODAL
-  // -----------------------------
+  // =========================
+  // CLOSE ASSIGN MODAL
+  // =========================
   const closeAssignModal = () => {
     if (!assigning) {
       setSelectedTask(null);
     }
   };
 
-  // -----------------------------
-  // ASSIGN COURIER
-  // -----------------------------
+  // =========================
+  // ASSIGN / REASSIGN COURIER
+  // =========================
   const handleAssign = async (courierId) => {
     if (!selectedTask || !courierId) {
       return;
@@ -104,8 +111,8 @@ const response = await api.get("/api/tasks/all");
     setAssigning(true);
 
     try {
-      await axios.put(
-        `${API}/api/tasks/${selectedTask.id}/assign`,
+      await api.put(
+        `/api/tasks/${selectedTask.id}/assign`,
         {
           courierId: Number(courierId),
         }
@@ -114,6 +121,7 @@ const response = await api.get("/api/tasks/all");
       setSelectedTask(null);
 
       await fetchTasks();
+      await fetchCouriers();
     } catch (err) {
       console.error("Assignment failed:", err);
 
@@ -127,9 +135,9 @@ const response = await api.get("/api/tasks/all");
     }
   };
 
-  // -----------------------------
+  // =========================
   // STATUS CLASS
-  // -----------------------------
+  // =========================
   const getStatusClass = (status) => {
     switch (status) {
       case "OPEN":
@@ -152,15 +160,21 @@ const response = await api.get("/api/tasks/all");
     }
   };
 
-  // -----------------------------
+  // =========================
   // LOADING
-  // -----------------------------
+  // =========================
   if (loading) {
     return (
       <section className="page-section">
         <div className="page-header">
-          <p className="eyebrow">DELIVERY OPERATIONS</p>
-          <h1>Logistics Optimization Queue</h1>
+          <p className="eyebrow">
+            DELIVERY OPERATIONS
+          </p>
+
+          <h1>
+            Logistics Optimization Queue
+          </h1>
+
           <p className="page-description">
             Monitor and manage delivery tasks.
           </p>
@@ -168,21 +182,30 @@ const response = await api.get("/api/tasks/all");
 
         <div className="loading-state">
           <div className="spinner"></div>
-          <p>Loading delivery tasks...</p>
+
+          <p>
+            Loading delivery tasks...
+          </p>
         </div>
       </section>
     );
   }
 
-  // -----------------------------
+  // =========================
   // ERROR
-  // -----------------------------
+  // =========================
   if (error) {
     return (
       <section className="page-section">
         <div className="page-header">
-          <p className="eyebrow">DELIVERY OPERATIONS</p>
-          <h1>Logistics Optimization Queue</h1>
+          <p className="eyebrow">
+            DELIVERY OPERATIONS
+          </p>
+
+          <h1>
+            Logistics Optimization Queue
+          </h1>
+
           <p className="page-description">
             Monitor and manage delivery tasks.
           </p>
@@ -195,10 +218,12 @@ const response = await api.get("/api/tasks/all");
     );
   }
 
+  // =========================
+  // MAIN PAGE
+  // =========================
   return (
     <section className="page-section">
 
-      {/* PAGE HEADER */}
       <div className="page-header">
         <div>
           <p className="eyebrow">
@@ -215,9 +240,14 @@ const response = await api.get("/api/tasks/all");
         </div>
       </div>
 
-      {/* TASK TABLE */}
+      {/* =========================
+          TASK TABLE
+      ========================= */}
+
       {tasks.length === 0 ? (
-        <EmptyState message="No delivery tasks found." />
+        <EmptyState
+          message="No delivery tasks found."
+        />
       ) : (
         <div className="table-card">
 
@@ -254,15 +284,18 @@ const response = await api.get("/api/tasks/all");
                     </td>
 
                     <td>
-                      {task.pickupLocation || "—"}
+                      {task.pickupLocation ||
+                        "—"}
                     </td>
 
                     <td>
-                      {task.deliveryLocation || "—"}
+                      {task.deliveryLocation ||
+                        "—"}
                     </td>
 
                     <td>
-                      {task.packageWeightKg ?? "—"} kg
+                      {task.packageWeightKg ??
+                        "—"} kg
                     </td>
 
                     <td>
@@ -271,18 +304,19 @@ const response = await api.get("/api/tasks/all");
                           task.status
                         )}`}
                       >
-                        {task.status || "UNKNOWN"}
+                        {task.status ||
+                          "UNKNOWN"}
                       </span>
                     </td>
 
                     <td>
 
-                      {/* DISPATCH MANAGER ACTIONS */}
-
+                      {/* ONLY DISPATCH MANAGER */}
                       {user?.role ===
                         "DISPATCH_MANAGER" && (
 
                         <>
+
                           {/* OPEN → ASSIGN */}
                           {task.status === "OPEN" && (
                             <button
@@ -309,26 +343,27 @@ const response = await api.get("/api/tasks/all");
                             </button>
                           )}
 
-                          {/* PICKED UP → NO ACTION */}
+                          {/* PICKED UP */}
                           {task.status === "PICKED_UP" && (
                             <span className="no-action">
                               —
                             </span>
                           )}
 
-                          {/* COMPLETED → NO ACTION */}
+                          {/* COMPLETED */}
                           {task.status === "COMPLETED" && (
                             <span className="no-action">
                               —
                             </span>
                           )}
 
-                          {/* CANCELLED → NO ACTION */}
+                          {/* CANCELLED */}
                           {task.status === "CANCELLED" && (
                             <span className="no-action">
                               —
                             </span>
                           )}
+
                         </>
                       )}
 
@@ -347,9 +382,9 @@ const response = await api.get("/api/tasks/all");
         </div>
       )}
 
-      {/* ============================= */}
-      {/* ASSIGN COURIER MODAL */}
-      {/* ============================= */}
+      {/* =========================
+          ASSIGN / REASSIGN MODAL
+      ========================= */}
 
       {selectedTask && (
 
@@ -370,12 +405,14 @@ const response = await api.get("/api/tasks/all");
             <div className="modal-header">
 
               <div>
+
                 <p className="eyebrow">
                   COURIER ASSIGNMENT
                 </p>
 
                 <h2>
-                  {selectedTask.status === "PENDING"
+                  {selectedTask.status ===
+                  "PENDING"
                     ? "Reassign Courier"
                     : "Assign Courier"}
                 </h2>
@@ -383,6 +420,7 @@ const response = await api.get("/api/tasks/all");
                 <p>
                   Task #{selectedTask.id}
                 </p>
+
               </div>
 
               <button
@@ -396,12 +434,13 @@ const response = await api.get("/api/tasks/all");
 
             </div>
 
-            {/* MODAL CONTENT */}
+            {/* MODAL BODY */}
 
             <div className="modal-body">
 
               <p className="modal-description">
-                Select a courier for this delivery task.
+                Select a courier for this
+                delivery task.
               </p>
 
               {couriers.length === 0 ? (
@@ -425,10 +464,13 @@ const response = await api.get("/api/tasks/all");
 
                         <div className="courier-avatar">
                           {(courier.username ||
-                            "C")[0].toUpperCase()}
+                            "C")
+                            .charAt(0)
+                            .toUpperCase()}
                         </div>
 
                         <div>
+
                           <strong>
                             {courier.username}
                           </strong>
@@ -436,6 +478,7 @@ const response = await api.get("/api/tasks/all");
                           <span>
                             Field Courier
                           </span>
+
                         </div>
 
                       </div>
@@ -445,7 +488,9 @@ const response = await api.get("/api/tasks/all");
                         className="modal-assign-button"
                         disabled={assigning}
                         onClick={() =>
-                          handleAssign(courier.id)
+                          handleAssign(
+                            courier.id
+                          )
                         }
                       >
                         {assigning
