@@ -1,13 +1,10 @@
 import React, { useEffect, useState } from "react";
+import axios from "axios";
 import { useSelector } from "react-redux";
-
-import api from "../../services/api";
 import EmptyState from "../common/EmptyState";
 
 function TaskList() {
-  const user = useSelector(
-    (state) => state.auth.user
-  );
+  const user = useSelector((state) => state.auth.user);
 
   const [tasks, setTasks] = useState([]);
   const [couriers, setCouriers] = useState([]);
@@ -15,40 +12,30 @@ function TaskList() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  const [showAssignModal, setShowAssignModal] =
-    useState(false);
+  const [selectedTask, setSelectedTask] = useState(null);
+  const [assigning, setAssigning] = useState(false);
 
-  const [selectedTask, setSelectedTask] =
-    useState(null);
+  const API = "http://localhost:8081";
 
-  const [assigningCourier, setAssigningCourier] =
-    useState(false);
-
-  // --------------------------------------------------
-  // FETCH ALL TASKS
-  // --------------------------------------------------
-
+  // -----------------------------
+  // LOAD TASKS
+  // -----------------------------
   const fetchTasks = async () => {
-    try {
-      setLoading(true);
-      setError("");
+    setLoading(true);
+    setError("");
 
-      const response = await api.get(
-        "/api/tasks/all"
-      );
+    try {
+      const response = await axios.get(`${API}/api/tasks/all`);
 
       const data = response.data;
 
-      const list = Array.isArray(data)
-        ? data
-        : data?.content || [];
-
-      setTasks(list);
-    } catch (err) {
-      console.error(
-        "Failed to load tasks:",
-        err
+      setTasks(
+        Array.isArray(data)
+          ? data
+          : data?.content || []
       );
+    } catch (err) {
+      console.error("Failed to load tasks:", err);
 
       setError(
         err.response?.data?.message ||
@@ -61,182 +48,160 @@ function TaskList() {
     }
   };
 
-  // --------------------------------------------------
-  // FETCH AVAILABLE COURIERS
-  // --------------------------------------------------
-
+  // -----------------------------
+  // LOAD COURIERS
+  // -----------------------------
   const fetchCouriers = async () => {
     try {
-      const response = await api.get(
-        "/api/tasks/available-couriers"
+      const response = await axios.get(
+        `${API}/api/tasks/available-couriers`
       );
 
       const data = response.data;
 
-      const list = Array.isArray(data)
-        ? data
-        : data?.content || [];
-
-      setCouriers(list);
-    } catch (err) {
-      console.error(
-        "Failed to load available couriers:",
-        err
+      setCouriers(
+        Array.isArray(data)
+          ? data
+          : data?.content || []
       );
-
+    } catch (err) {
+      console.error("Failed to load couriers:", err);
       setCouriers([]);
     }
   };
 
-  // --------------------------------------------------
-  // INITIAL LOAD
-  // --------------------------------------------------
-
   useEffect(() => {
     fetchTasks();
 
-    if (
-      user?.role === "DISPATCH_MANAGER"
-    ) {
+    if (user?.role === "DISPATCH_MANAGER") {
       fetchCouriers();
     }
   }, [user?.role]);
 
-  // --------------------------------------------------
-  // OPEN ASSIGN / REASSIGN MODAL
-  // --------------------------------------------------
-
-  const openAssignModal = async (task) => {
+  // -----------------------------
+  // OPEN ASSIGN MODAL
+  // -----------------------------
+  const openAssignModal = (task) => {
     setSelectedTask(task);
-    setShowAssignModal(true);
-
-    await fetchCouriers();
   };
 
-  // --------------------------------------------------
+  // -----------------------------
   // CLOSE MODAL
-  // --------------------------------------------------
-
+  // -----------------------------
   const closeAssignModal = () => {
-    if (assigningCourier) {
-      return;
+    if (!assigning) {
+      setSelectedTask(null);
     }
-
-    setShowAssignModal(false);
-    setSelectedTask(null);
   };
 
-  // --------------------------------------------------
+  // -----------------------------
   // ASSIGN COURIER
-  // --------------------------------------------------
-
-  const assignCourier = async (courier) => {
-    if (!selectedTask || !courier) {
+  // -----------------------------
+  const handleAssign = async (courierId) => {
+    if (!selectedTask || !courierId) {
       return;
     }
+
+    setAssigning(true);
 
     try {
-      setAssigningCourier(true);
-
-      await api.put(
-        `/api/tasks/${selectedTask.id}/assign`,
+      await axios.put(
+        `${API}/api/tasks/${selectedTask.id}/assign`,
         {
-          courierId: Number(courier.id)
+          courierId: Number(courierId),
         }
       );
 
-      await fetchTasks();
-
-      await fetchCouriers();
-
-      setShowAssignModal(false);
       setSelectedTask(null);
-    } catch (err) {
-      console.error(
-        "Courier assignment failed:",
-        err
-      );
 
-      window.alert(
+      await fetchTasks();
+    } catch (err) {
+      console.error("Assignment failed:", err);
+
+      alert(
         err.response?.data?.message ||
           err.response?.data ||
-          err.message ||
           "Unable to assign courier."
       );
     } finally {
-      setAssigningCourier(false);
+      setAssigning(false);
     }
   };
 
-  // --------------------------------------------------
-  // LOADING
-  // --------------------------------------------------
+  // -----------------------------
+  // STATUS CLASS
+  // -----------------------------
+  const getStatusClass = (status) => {
+    switch (status) {
+      case "OPEN":
+        return "status-open";
 
+      case "PENDING":
+        return "status-pending";
+
+      case "PICKED_UP":
+        return "status-picked";
+
+      case "COMPLETED":
+        return "status-completed";
+
+      case "CANCELLED":
+        return "status-cancelled";
+
+      default:
+        return "";
+    }
+  };
+
+  // -----------------------------
+  // LOADING
+  // -----------------------------
   if (loading) {
     return (
       <section className="page-section">
-
-        <div className="loading-state">
-
-          <div className="spinner"></div>
-
-          <p>
-            Loading Delivery Tasks...
+        <div className="page-header">
+          <p className="eyebrow">DELIVERY OPERATIONS</p>
+          <h1>Logistics Optimization Queue</h1>
+          <p className="page-description">
+            Monitor and manage delivery tasks.
           </p>
-
         </div>
 
+        <div className="loading-state">
+          <div className="spinner"></div>
+          <p>Loading delivery tasks...</p>
+        </div>
       </section>
     );
   }
 
-  // --------------------------------------------------
+  // -----------------------------
   // ERROR
-  // --------------------------------------------------
-
+  // -----------------------------
   if (error) {
     return (
       <section className="page-section">
-
         <div className="page-header">
-
-          <div>
-
-            <p className="eyebrow">
-              DELIVERY OPERATIONS
-            </p>
-
-            <h1>
-              Logistics Optimization Queue
-            </h1>
-
-            <p className="page-description">
-              Monitor and manage delivery tasks.
-            </p>
-
-          </div>
-
+          <p className="eyebrow">DELIVERY OPERATIONS</p>
+          <h1>Logistics Optimization Queue</h1>
+          <p className="page-description">
+            Monitor and manage delivery tasks.
+          </p>
         </div>
 
         <div className="error-panel">
           {String(error)}
         </div>
-
       </section>
     );
   }
 
-  // --------------------------------------------------
-  // MAIN PAGE
-  // --------------------------------------------------
-
   return (
     <section className="page-section">
 
+      {/* PAGE HEADER */}
       <div className="page-header">
-
         <div>
-
           <p className="eyebrow">
             DELIVERY OPERATIONS
           </p>
@@ -248,19 +213,13 @@ function TaskList() {
           <p className="page-description">
             Monitor and manage delivery tasks.
           </p>
-
         </div>
-
       </div>
 
+      {/* TASK TABLE */}
       {tasks.length === 0 ? (
-
-        <EmptyState
-          message="No delivery tasks found."
-        />
-
+        <EmptyState message="No delivery tasks found." />
       ) : (
-
         <div className="table-card">
 
           <div className="table-wrapper">
@@ -268,28 +227,15 @@ function TaskList() {
             <table className="task-table">
 
               <thead>
-
                 <tr>
-
                   <th>ID</th>
-
                   <th>Parcel</th>
-
                   <th>Pickup</th>
-
                   <th>Delivery</th>
-
                   <th>Weight</th>
-
                   <th>Status</th>
-
-                  {user?.role ===
-                    "DISPATCH_MANAGER" && (
-                    <th>Action</th>
-                  )}
-
+                  <th>Action</th>
                 </tr>
-
               </thead>
 
               <tbody>
@@ -298,132 +244,96 @@ function TaskList() {
 
                   <tr key={task.id}>
 
-                    {/* ID */}
                     <td>
                       #{task.id}
                     </td>
 
-                    {/* PARCEL */}
-                    <td className="task-id">
+                    <td className="parcel-name">
                       {task.parcelName ||
                         task.name ||
-                        `Task ${task.id}`}
-                    </td>
-
-                    {/* PICKUP */}
-                    <td>
-                      {task.pickupLocation ||
                         "—"}
                     </td>
 
-                    {/* DELIVERY */}
                     <td>
-                      {task.deliveryLocation ||
-                        "—"}
+                      {task.pickupLocation || "—"}
                     </td>
 
-                    {/* WEIGHT */}
                     <td>
-                      {task.packageWeightKg ??
-                        "—"}{" "}
-                      kg
+                      {task.deliveryLocation || "—"}
                     </td>
 
-                    {/* STATUS */}
                     <td>
+                      {task.packageWeightKg ?? "—"} kg
+                    </td>
 
+                    <td>
                       <span
-                        className={`status-badge status-${String(
-                          task.status || ""
-                        ).toLowerCase()}`}
+                        className={`status-badge ${getStatusClass(
+                          task.status
+                        )}`}
                       >
-                        {task.status ||
-                          "UNKNOWN"}
+                        {task.status || "UNKNOWN"}
                       </span>
-
                     </td>
 
-                    {/* ACTION */}
-                    {user?.role ===
-                      "DISPATCH_MANAGER" && (
+                    <td>
 
-                      <td>
+                      {/* DISPATCH MANAGER ACTIONS */}
 
-                        {/* OPEN → ASSIGN */}
-                        {task.status ===
-                          "OPEN" && (
+                      {user?.role ===
+                        "DISPATCH_MANAGER" && (
 
-                          <button
-                            type="button"
-                            className="small-button"
-                            onClick={() =>
-                              openAssignModal(
-                                task
-                              )
-                            }
-                          >
-                            Assign
-                          </button>
+                        <>
+                          {/* OPEN → ASSIGN */}
+                          {task.status === "OPEN" && (
+                            <button
+                              type="button"
+                              className="assign-button"
+                              onClick={() =>
+                                openAssignModal(task)
+                              }
+                            >
+                              Assign
+                            </button>
+                          )}
 
-                        )}
+                          {/* PENDING → REASSIGN */}
+                          {task.status === "PENDING" && (
+                            <button
+                              type="button"
+                              className="reassign-button"
+                              onClick={() =>
+                                openAssignModal(task)
+                              }
+                            >
+                              Reassign
+                            </button>
+                          )}
 
-                        {/* PENDING → REASSIGN */}
-                        {task.status ===
-                          "PENDING" && (
+                          {/* PICKED UP → NO ACTION */}
+                          {task.status === "PICKED_UP" && (
+                            <span className="no-action">
+                              —
+                            </span>
+                          )}
 
-                          <button
-                            type="button"
-                            className="small-button"
-                            onClick={() =>
-                              openAssignModal(
-                                task
-                              )
-                            }
-                          >
-                            Reassign
-                          </button>
+                          {/* COMPLETED → NO ACTION */}
+                          {task.status === "COMPLETED" && (
+                            <span className="no-action">
+                              —
+                            </span>
+                          )}
 
-                        )}
+                          {/* CANCELLED → NO ACTION */}
+                          {task.status === "CANCELLED" && (
+                            <span className="no-action">
+                              —
+                            </span>
+                          )}
+                        </>
+                      )}
 
-                        {/* PICKED_UP
-                            → NO ACTION */}
-
-                        {task.status ===
-                          "PICKED_UP" && (
-
-                          <span className="action-muted">
-                            —
-                          </span>
-
-                        )}
-
-                        {/* COMPLETED
-                            → NO ACTION */}
-
-                        {task.status ===
-                          "COMPLETED" && (
-
-                          <span className="action-muted">
-                            —
-                          </span>
-
-                        )}
-
-                        {/* CANCELLED
-                            → NO ACTION */}
-
-                        {task.status ===
-                          "CANCELLED" && (
-
-                          <span className="action-muted">
-                            —
-                          </span>
-
-                        )}
-
-                      </td>
-
-                    )}
+                    </td>
 
                   </tr>
 
@@ -436,15 +346,13 @@ function TaskList() {
           </div>
 
         </div>
-
       )}
 
-      {/* ==================================================
-          ASSIGN / REASSIGN COURIER MODAL
-          ================================================== */}
+      {/* ============================= */}
+      {/* ASSIGN COURIER MODAL */}
+      {/* ============================= */}
 
-      {showAssignModal &&
-        selectedTask && (
+      {selectedTask && (
 
         <div
           className="modal-overlay"
@@ -453,97 +361,121 @@ function TaskList() {
 
           <div
             className="assign-modal"
-            onClick={(event) =>
-              event.stopPropagation()
+            onClick={(e) =>
+              e.stopPropagation()
             }
           >
 
             {/* MODAL HEADER */}
 
-            <div className="assign-modal-header">
+            <div className="modal-header">
 
               <div>
-
-                <h2>
-                  {selectedTask.status ===
-                    "PENDING"
-                    ? "Reassign Courier for Task "
-                    : "Assign Courier for Task "}
-                  {selectedTask.id}
-                </h2>
-
-                <p className="modal-description">
-                  {selectedTask.status ===
-                    "PENDING"
-                    ? "Select a new courier for this pending task."
-                    : "Select a courier for this delivery task."}
+                <p className="eyebrow">
+                  COURIER ASSIGNMENT
                 </p>
 
+                <h2>
+                  {selectedTask.status === "PENDING"
+                    ? "Reassign Courier"
+                    : "Assign Courier"}
+                </h2>
+
+                <p>
+                  Task #{selectedTask.id}
+                </p>
               </div>
 
               <button
                 type="button"
                 className="modal-close"
                 onClick={closeAssignModal}
-                disabled={assigningCourier}
-                aria-label="Close"
+                disabled={assigning}
               >
                 ×
               </button>
 
             </div>
 
-            {/* COURIER LIST */}
+            {/* MODAL CONTENT */}
 
-            <div className="courier-list">
+            <div className="modal-body">
+
+              <p className="modal-description">
+                Select a courier for this delivery task.
+              </p>
 
               {couriers.length === 0 ? (
 
-                <div className="empty-courier-message">
+                <div className="empty-courier">
                   No available couriers found.
                 </div>
 
               ) : (
 
-                couriers.map((courier) => (
+                <div className="courier-list">
 
-                  <div
-                    className="courier-row"
-                    key={courier.id}
-                  >
+                  {couriers.map((courier) => (
 
-                    <span className="courier-name">
-
-                      {courier.username ||
-                        courier.name ||
-                        `Courier ${courier.id}`}
-
-                    </span>
-
-                    <button
-                      type="button"
-                      className="modal-assign-button"
-                      onClick={() =>
-                        assignCourier(
-                          courier
-                        )
-                      }
-                      disabled={
-                        assigningCourier
-                      }
+                    <div
+                      className="courier-option"
+                      key={courier.id}
                     >
 
-                      {assigningCourier
-                        ? "Assigning..."
-                        : "Assign"}
+                      <div className="courier-info">
 
-                    </button>
+                        <div className="courier-avatar">
+                          {(courier.username ||
+                            "C")[0].toUpperCase()}
+                        </div>
 
-                  </div>
+                        <div>
+                          <strong>
+                            {courier.username}
+                          </strong>
 
-                ))
+                          <span>
+                            Field Courier
+                          </span>
+                        </div>
+
+                      </div>
+
+                      <button
+                        type="button"
+                        className="modal-assign-button"
+                        disabled={assigning}
+                        onClick={() =>
+                          handleAssign(courier.id)
+                        }
+                      >
+                        {assigning
+                          ? "Assigning..."
+                          : "Assign"}
+                      </button>
+
+                    </div>
+
+                  ))}
+
+                </div>
 
               )}
+
+            </div>
+
+            {/* MODAL FOOTER */}
+
+            <div className="modal-footer">
+
+              <button
+                type="button"
+                className="cancel-button"
+                onClick={closeAssignModal}
+                disabled={assigning}
+              >
+                Cancel
+              </button>
 
             </div>
 

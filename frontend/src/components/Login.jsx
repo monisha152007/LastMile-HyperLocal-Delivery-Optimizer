@@ -1,8 +1,9 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
+
 import authService from "../services/authService";
-import { loginSuccess, loginFailure } from "../store/slices/authSlice";
+import { loginSuccess } from "../store/slices/authSlice";
 
 function Login() {
   const navigate = useNavigate();
@@ -14,70 +15,123 @@ function Login() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  const handleSubmit = async (event) => {
-    event.preventDefault();
+  const handleSubmit = async (e) => {
+    e.preventDefault();
 
     setError("");
+
+    if (!username.trim() || !password.trim()) {
+      setError("Login is invalid. Please check your credentials.");
+      return;
+    }
+
     setLoading(true);
 
     try {
-      const response = await authService.login({
-        username,
-        password,
-      });
+      const data = await authService.login(
+        username.trim(),
+        password
+      );
 
-      const data = response?.data || response;
+      console.log("LOGIN RESPONSE:", data);
+
+      /*
+        Backend should return:
+
+        {
+          "token": "eyJhbGci...",
+          "username": "ram",
+          "role": "DISPATCH_MANAGER"
+        }
+      */
+
+      if (!data || !data.token) {
+        throw new Error("Invalid login response.");
+      }
+
+      let token = data.token;
+
+      /*
+        Protect against token accidentally being returned
+        as an object.
+      */
+      if (typeof token === "object") {
+        token =
+          token.token ||
+          token.value ||
+          token.accessToken ||
+          token.jwt;
+      }
+
+      if (!token || typeof token !== "string") {
+        throw new Error("Invalid token received from server.");
+      }
+
+      const user = {
+        username: data.username || username.trim(),
+        role: data.role || "",
+      };
+
+      localStorage.setItem("token", token);
+      localStorage.setItem("user", JSON.stringify(user));
 
       dispatch(
         loginSuccess({
-          token: data.token,
-          username: data.username || username,
-          role: data.role,
+          token: token,
+          username: user.username,
+          role: user.role,
         })
       );
 
-      navigate("/");
-    } catch (err) {
-      const status = err.response?.status;
+      /*
+        Send each role to its correct home page.
+      */
 
-      // T30 - exact revoked account message
-      if (status === 403) {
-        const message =
-          "Your access has been revoked by the administrator.";
-
-        setError(message);
-        dispatch(loginFailure(message));
-        return;
+      if (user.role === "PLATFORM_ADMIN") {
+        navigate("/admin");
+      } else if (user.role === "DISPATCH_MANAGER") {
+        navigate("/");
+      } else if (user.role === "MERCHANT_PARTNER") {
+        navigate("/merchant");
+      } else if (user.role === "FIELD_COURIER") {
+        navigate("/courier");
+      } else {
+        navigate("/");
       }
 
-      const message =
-        err.response?.data?.message ||
-        err.response?.data ||
-        "Login is invalid. Please check your credentials.";
+    } catch (err) {
+      console.error("LOGIN ERROR:", err);
 
-      setError(String(message));
-      dispatch(loginFailure(String(message)));
+      const status = err.response?.status;
+
+      if (status === 403) {
+        setError(
+          "Your access has been revoked by the administrator."
+        );
+      } else {
+        setError(
+          "Login is invalid. Please check your credentials."
+        );
+      }
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <main className="login-page">
+    <div className="login-page">
+
       <div className="login-card">
 
-        <div className="login-header">
-          <p className="eyebrow">
-            LASTMILE LOGISTICS
-          </p>
+        <p className="eyebrow">
+          LASTMILE LOGISTICS
+        </p>
 
-          <h1>Secure Login</h1>
+        <h1>Secure Login</h1>
 
-          <p>
-            Sign in to access the delivery management
-            platform.
-          </p>
-        </div>
+        <p className="login-description">
+          Sign in to access the delivery management platform.
+        </p>
 
         <form onSubmit={handleSubmit}>
 
@@ -88,13 +142,10 @@ function Login() {
 
             <input
               id="username"
-              name="username"
               type="text"
               placeholder="e.g. dispatch_01"
               value={username}
-              onChange={(event) =>
-                setUsername(event.target.value)
-              }
+              onChange={(e) => setUsername(e.target.value)}
               required
             />
           </div>
@@ -106,38 +157,33 @@ function Login() {
 
             <input
               id="password"
-              name="password"
               type="password"
               placeholder="••••••••"
               value={password}
-              onChange={(event) =>
-                setPassword(event.target.value)
-              }
+              onChange={(e) => setPassword(e.target.value)}
               required
             />
           </div>
 
           {error && (
-            <div
-              className="error-panel"
-              role="alert"
-            >
+            <div className="error-panel">
               {error}
             </div>
           )}
 
           <button
             type="submit"
-            className="primary-button"
+            className="login-button"
             disabled={loading}
           >
-            {loading
-              ? "Verifying Identity..."
-              : "Login"}
+            {loading ? "Verifying Identity..." : "Login"}
           </button>
+
         </form>
+
       </div>
-    </main>
+
+    </div>
   );
 }
 
