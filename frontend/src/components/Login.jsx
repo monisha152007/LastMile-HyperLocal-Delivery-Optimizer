@@ -32,8 +32,14 @@ function Login() {
     try {
       const data = await authService.login({
         username: username.trim(),
-        password,
+        password: password,
       });
+
+      console.log("LOGIN RESPONSE:", data);
+
+      if (!data || !data.token) {
+        throw new Error("No token received from server.");
+      }
 
       const user = {
         username: data.username || username.trim(),
@@ -41,12 +47,15 @@ function Login() {
       };
 
       localStorage.setItem("token", data.token);
-      localStorage.setItem("user", JSON.stringify(user));
+      localStorage.setItem(
+        "user",
+        JSON.stringify(user)
+      );
 
       dispatch(
         loginSuccess({
           token: data.token,
-          user,
+          user: user,
         })
       );
 
@@ -61,20 +70,39 @@ function Login() {
       } else {
         navigate("/");
       }
+
     } catch (err) {
+      console.error("LOGIN ERROR:", err);
+
       if (err.response?.status === 403) {
         const message =
           "Your access has been revoked by the administrator.";
 
         setError(message);
         dispatch(loginFailure(message));
-      } else {
+
+      } else if (err.response?.status === 401) {
         const message =
           "Login is invalid. Please check your credentials.";
 
         setError(message);
         dispatch(loginFailure(message));
+
+      } else {
+        const serverMessage =
+          typeof err.response?.data === "string"
+            ? err.response.data
+            : err.response?.data?.message;
+
+        const message =
+          serverMessage ||
+          err.message ||
+          "Unable to connect to the login server.";
+
+        setError(message);
+        dispatch(loginFailure(message));
       }
+
     } finally {
       setLoading(false);
     }
@@ -90,6 +118,7 @@ function Login() {
         </div>
 
         <div className="login-heading">
+
           <p className="login-eyebrow">
             LASTMILE LOGISTICS
           </p>
@@ -101,6 +130,7 @@ function Login() {
           <p className="login-description">
             Sign in to access the delivery management platform.
           </p>
+
         </div>
 
         {error && (
@@ -118,6 +148,7 @@ function Login() {
         >
 
           <div className="login-field">
+
             <label htmlFor="username">
               Username
             </label>
@@ -133,9 +164,11 @@ function Login() {
               }
               autoComplete="username"
             />
+
           </div>
 
           <div className="login-field">
+
             <label htmlFor="password">
               Password
             </label>
@@ -151,6 +184,7 @@ function Login() {
               }
               autoComplete="current-password"
             />
+
           </div>
 
           <button
