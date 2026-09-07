@@ -17,28 +17,29 @@ function Navbar() {
   };
 
   return (
-    <nav
-      className="navbar"
-      role="navigation"
-    >
+    <nav className="navbar" role="navigation">
+
+      {/* LOGO */}
+
       <div className="navbar-brand">
         <Link to="/">
           LASTMILE
         </Link>
       </div>
 
+
+      {/* NAVIGATION LINKS */}
+
       <div className="navbar-links">
 
-        {user && (
-          <Link to="/">
-            Home
-          </Link>
-        )}
+        {/* ADMIN */}
 
-        {/* Admin */}
-        {user?.role ===
-          "PLATFORM_ADMIN" && (
+        {user?.role === "PLATFORM_ADMIN" && (
           <>
+            <Link to="/">
+              Home
+            </Link>
+
             <Link to="/admin/users">
               User Management
             </Link>
@@ -49,48 +50,59 @@ function Navbar() {
           </>
         )}
 
-        {/* Dispatch Manager */}
-        {user?.role ===
-          "DISPATCH_MANAGER" && (
-          <Link to="/tasks">
-            Delivery Task
-          </Link>
-        )}
 
-        {/* Merchant */}
-        {user?.role ===
-          "MERCHANT_PARTNER" && (
+        {/* DISPATCH MANAGER */}
+
+        {user?.role === "DISPATCH_MANAGER" && (
           <>
-            {user?.role === "MERCHANT_PARTNER" && (
-  <>
-    <Link to="/merchant">
-      Home
-    </Link>
+            <Link to="/">
+              Home
+            </Link>
 
-    <Link to="/merchant/orders">
-      My Orders
-    </Link>
-
-    <Link to="/merchant/new-delivery">
-      New Delivery
-    </Link>
-  </>
-)}
-            <Link to="/merchant/orders">
-              My Orders
+            <Link to="/tasks">
+              Delivery Task
             </Link>
           </>
         )}
 
-        {/* Courier */}
-        {user?.role ===
-          "FIELD_COURIER" && (
-          <Link to="/courier/tasks">
-            Delivery Tasks
-          </Link>
+
+        {/* MERCHANT PARTNER */}
+
+        {user?.role === "MERCHANT_PARTNER" && (
+          <>
+            <Link to="/merchant">
+              Home
+            </Link>
+
+            <Link to="/merchant/orders">
+              My Orders
+            </Link>
+
+            <Link to="/merchant/new-delivery">
+              New Delivery
+            </Link>
+          </>
+        )}
+
+
+        {/* FIELD COURIER */}
+
+        {user?.role === "FIELD_COURIER" && (
+          <>
+            <Link to="/">
+              Home
+            </Link>
+
+            <Link to="/courier/tasks">
+              Delivery Tasks
+            </Link>
+          </>
         )}
 
       </div>
+
+
+      {/* USER */}
 
       <div className="navbar-user">
 
@@ -111,6 +123,7 @@ function Navbar() {
         )}
 
       </div>
+
     </nav>
   );
 }
