@@ -4,7 +4,6 @@ import taskService from "../../services/taskService";
 
 function CreateTask() {
   const [stores, setStores] = useState([]);
-  const [loading, setLoading] = useState(true);
 
   const [form, setForm] = useState({
     parcelName: "",
@@ -14,79 +13,61 @@ function CreateTask() {
     storeId: "",
   });
 
+  const [loading, setLoading] = useState(true);
+  const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
 
   useEffect(() => {
+    const loadStores = async () => {
+      try {
+        setLoading(true);
+        setError("");
+
+        const data = await merchantService.getMyStores();
+
+        const list = Array.isArray(data)
+          ? data
+          : data?.content || [];
+
+        setStores(list);
+
+        if (list.length > 0) {
+          setForm((prev) => ({
+            ...prev,
+            storeId: list[0].id,
+          }));
+        }
+      } catch (err) {
+        setError(
+          err.response?.data?.message ||
+            err.response?.data ||
+            err.message ||
+            "Unable to load stores."
+        );
+      } finally {
+        setLoading(false);
+      }
+    };
+
     loadStores();
   }, []);
 
-  const loadStores = async () => {
-    setLoading(true);
-    setError("");
-
-    try {
-      const data = await merchantService.getMyStores();
-
-      const list = Array.isArray(data)
-        ? data
-        : data?.content || [];
-
-      setStores(list);
-
-      if (list.length > 0) {
-        setForm((prev) => ({
-          ...prev,
-          storeId: prev.storeId || list[0].id,
-          pickupLocation:
-            prev.pickupLocation ||
-            list[0].address ||
-            "",
-        }));
-      }
-    } catch (err) {
-      setError(
-        err.response?.data?.message ||
-          err.response?.data ||
-          err.message ||
-          "Unable to load your stores."
-      );
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleChange = (e) => {
-    const { name, value } = e.target;
+  const handleChange = (event) => {
+    const { name, value } = event.target;
 
     setForm((prev) => ({
       ...prev,
       [name]: value,
     }));
-
-    if (name === "storeId") {
-      const selectedStore = stores.find(
-        (store) => String(store.id) === String(value)
-      );
-
-      if (selectedStore) {
-        setForm((prev) => ({
-          ...prev,
-          storeId: value,
-          pickupLocation:
-            selectedStore.address || "",
-        }));
-      }
-    }
   };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+  const handleSubmit = async (event) => {
+    event.preventDefault();
 
     setError("");
     setSuccess("");
 
-    // Required validation
     if (!form.parcelName.trim()) {
       setError("Parcel name is required.");
       return;
@@ -97,49 +78,41 @@ function CreateTask() {
       return;
     }
 
-    if (!form.packageWeightKg) {
-      setError("Package weight is required.");
-      return;
-    }
-
-    if (!form.storeId) {
-      setError("Please select an origin outlet.");
-      return;
-    }
-
     try {
+      setSubmitting(true);
+
       await taskService.createTask({
-        parcelName: form.parcelName.trim(),
-        deliveryLocation:
-          form.deliveryLocation.trim(),
+        parcelName: form.parcelName,
+        pickupLocation: form.pickupLocation,
+        deliveryLocation: form.deliveryLocation,
         packageWeightKg:
-          Number(form.packageWeightKg),
-        storeId: Number(form.storeId),
-        pickupLocation:
-          form.pickupLocation,
+          form.packageWeightKg === ""
+            ? null
+            : Number(form.packageWeightKg),
+        storeId:
+          form.storeId === ""
+            ? null
+            : Number(form.storeId),
       });
 
-      setSuccess("Delivery created successfully.");
+      setSuccess("Delivery task created successfully.");
 
       setForm({
         parcelName: "",
-        pickupLocation:
-          stores.find(
-            (store) =>
-              String(store.id) ===
-              String(form.storeId)
-          )?.address || "",
+        pickupLocation: "",
         deliveryLocation: "",
         packageWeightKg: "",
-        storeId: form.storeId,
+        storeId: stores.length > 0 ? stores[0].id : "",
       });
     } catch (err) {
       setError(
         err.response?.data?.message ||
           err.response?.data ||
           err.message ||
-          "Unable to create delivery."
+          "Unable to create delivery task."
       );
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -155,136 +128,136 @@ function CreateTask() {
   }
 
   return (
-    <section className="page-section create-task-page">
-
+    <section className="page-section">
       <div className="page-header">
         <div>
-          <p className="eyebrow">
-            MERCHANT OPERATIONS
-          </p>
+          <p className="eyebrow">MERCHANT OPERATIONS</p>
 
-          <h1>
-            New Delivery Deployment
-          </h1>
+          <h1>Create Delivery Task</h1>
 
           <p className="page-description">
-            Configure and launch a new hyper-local
-            shipment mission.
+            Create a new delivery request for your store.
           </p>
         </div>
       </div>
 
-      <form
-        className="delivery-form"
-        onSubmit={handleSubmit}
-      >
+      <div className="form-card">
+        <form onSubmit={handleSubmit}>
+          <div className="form-group">
+            <label htmlFor="parcelName">
+              Parcel Name
+            </label>
 
-        <div className="form-group">
+            <input
+              id="parcelName"
+              name="parcelName"
+              type="text"
+              placeholder="e.g., Artisanal Bread Batch A"
+              value={form.parcelName}
+              onChange={handleChange}
+              required
+            />
+          </div>
 
-          <label htmlFor="parcelName">
-            Delivery Parcel Name
-          </label>
+          <div className="form-group">
+            <label htmlFor="pickupLocation">
+              Pickup Location
+            </label>
 
-          <input
-  id="parcelName"
-  name="parcelName"
-  type="text"
-  placeholder="e.g., Artisanal Bread"
-  value={form.parcelName}
-  onChange={handleChange}
-  required
-/>
+            <input
+              id="pickupLocation"
+              name="pickupLocation"
+              type="text"
+              placeholder="Full pickup coordinates"
+              value={form.pickupLocation}
+              onChange={handleChange}
+            />
+          </div>
 
-        </div>
+          <div className="form-group">
+            <label htmlFor="deliveryLocation">
+              Delivery Location
+            </label>
 
-        <div className="form-group">
+            <input
+              id="deliveryLocation"
+              name="deliveryLocation"
+              type="text"
+              placeholder="Full drop-off coordinates"
+              value={form.deliveryLocation}
+              onChange={handleChange}
+              required
+            />
+          </div>
 
-          <label htmlFor="storeId">
-            Origin Outlet
-          </label>
+          <div className="form-group">
+            <label htmlFor="packageWeightKg">
+              Package Weight (kg)
+            </label>
 
-          <select
-            id="storeId"
-            name="storeId"
-            value={form.storeId}
-            onChange={handleChange}
-            required
-          >
-            <option value="">
-              Select Origin Outlet
-            </option>
+            <input
+              id="packageWeightKg"
+              name="packageWeightKg"
+              type="number"
+              min="0"
+              step="0.01"
+              placeholder="e.g. 2.5"
+              value={form.packageWeightKg}
+              onChange={handleChange}
+            />
+          </div>
 
-            {stores.map((store) => (
-              <option
-                key={store.id}
-                value={store.id}
-              >
-                {store.name}
-                {store.address
-                  ? ` (${store.address})`
-                  : ""}
+          <div className="form-group">
+            <label htmlFor="storeId">
+              Store
+            </label>
+
+            <select
+              id="storeId"
+              name="storeId"
+              value={form.storeId}
+              onChange={handleChange}
+            >
+              <option value="">
+                Select Store
               </option>
-            ))}
-          </select>
 
-        </div>
-
-        <div className="form-group">
-
-          <label htmlFor="deliveryLocation">
-            Destination Address
-          </label>
-
-          <input
-            id="deliveryLocation"
-            name="deliveryLocation"
-            type="text"
-            placeholder="Full drop-off coordinates"
-            value={form.deliveryLocation}
-            onChange={handleChange}
-            required
-          />
-
-        </div>
-
-        <div className="form-group">
-
-          <label htmlFor="packageWeightKg">
-            Package Weight (kg)
-          </label>
-
-          <input
-            id="packageWeightKg"
-            name="packageWeightKg"
-            type="number"
-            placeholder="e.g. 2.5"
-            min="0.1"
-            step="0.1"
-            value={form.packageWeightKg}
-            onChange={handleChange}
-            required
-          />
-
-        </div>
-
-        {error && (
-          <div className="error-panel">
-            {String(error)}
+              {stores.map((store) => (
+                <option
+                  key={store.id}
+                  value={store.id}
+                >
+                  {store.name ||
+                    store.storeName ||
+                    `Store ${store.id}`}
+                </option>
+              ))}
+            </select>
           </div>
-        )}
 
-        {success && (
-          <div className="success-panel">
-            {success}
-          </div>
-        )}
+          {error && (
+            <div className="error-panel">
+              {String(error)}
+            </div>
+          )}
 
-        <button type="submit" className="create-delivery-button">
-  Create New Delivery
-</button>
+          {success && (
+            <div className="success-panel">
+              {success}
+            </div>
+          )}
 
-      </form>
-
+          <button
+            type="submit"
+            className="primary-button"
+            disabled={submitting}
+          >
+            {submitting
+              ? "Creating Delivery..."
+              : "Create New Delivery"}
+          </button>
+        </form>
+      </div>
     </section>
   );
 }
