@@ -16,8 +16,8 @@ import UserManagement from "./components/admin/UserManagement";
 import CreateTask from "./components/merchant/CreateTask";
 import MyOrders from "./components/merchant/MyOrders";
 
-import CourierHome from "./components/courier/courierHome";
-import CourierDashboard from "./components/courier/courierDashboard";
+import CourierHome from "./components/courier/CourierHome";
+import CourierDashboard from "./components/courier/CourierDashboard";
 
 function App() {
   return (
