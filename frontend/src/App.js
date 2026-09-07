@@ -3,7 +3,7 @@ import {
   BrowserRouter,
   Routes,
   Route,
-  Navigate,
+  Navigate
 } from "react-router-dom";
 
 import Navbar from "./components/layout/Navbar";
@@ -16,35 +16,36 @@ import UserManagement from "./components/admin/UserManagement";
 import CreateTask from "./components/merchant/CreateTask";
 import MyOrders from "./components/merchant/MyOrders";
 
-import CourierHome from "./components/courier/CourierHome";
-import CourierDashboard from "./components/courier/CourierDashboard";
+import CourierHome from "./components/courier/courierHome";
+import CourierDashboard from "./components/courier/courierDashboard";
 
 function App() {
   return (
     <BrowserRouter>
+
       <Navbar />
 
       <Routes>
 
-        {/* LOGIN */}
         <Route
           path="/login"
           element={<Login />}
         />
 
-        {/* HOME */}
         <Route
           path="/"
           element={<HomeRedirect />}
         />
 
         {/* DISPATCH MANAGER */}
+
         <Route
           path="/tasks"
           element={<TaskList />}
         />
 
         {/* ADMIN */}
+
         <Route
           path="/admin/users"
           element={<UserManagement />}
@@ -55,6 +56,7 @@ function App() {
           element={
             <div className="page-section">
               <h1>System Audit Log</h1>
+
               <p>
                 System activity and task audit records.
               </p>
@@ -63,9 +65,10 @@ function App() {
         />
 
         {/* MERCHANT */}
+
         <Route
           path="/merchant"
-          element={<MerchantHomeRedirect />}
+          element={<MerchantHome />}
         />
 
         <Route
@@ -78,19 +81,20 @@ function App() {
           element={<CreateTask />}
         />
 
-        {/* COURIER HOME */}
+        {/* COURIER */}
+
         <Route
           path="/courier"
           element={<CourierHome />}
         />
 
-        {/* COURIER MY ASSIGNMENTS */}
         <Route
           path="/courier/tasks"
           element={<CourierDashboard />}
         />
 
-        {/* UNKNOWN URL */}
+        {/* FALLBACK */}
+
         <Route
           path="*"
           element={
@@ -102,6 +106,7 @@ function App() {
         />
 
       </Routes>
+
     </BrowserRouter>
   );
 }
@@ -112,6 +117,7 @@ function App() {
 ========================= */
 
 function HomeRedirect() {
+
   const user = JSON.parse(
     localStorage.getItem("user") || "null"
   );
@@ -125,7 +131,9 @@ function HomeRedirect() {
     );
   }
 
-  if (user.role === "FIELD_COURIER") {
+  if (
+    user.role === "FIELD_COURIER"
+  ) {
     return (
       <Navigate
         to="/courier"
@@ -134,16 +142,20 @@ function HomeRedirect() {
     );
   }
 
-  if (user.role === "DISPATCH_MANAGER") {
+  if (
+    user.role === "DISPATCH_MANAGER"
+  ) {
     return (
       <Navigate
-        to="/manager"
+        to="/tasks"
         replace
       />
     );
   }
 
-  if (user.role === "MERCHANT_PARTNER") {
+  if (
+    user.role === "MERCHANT_PARTNER"
+  ) {
     return (
       <Navigate
         to="/merchant"
@@ -152,7 +164,9 @@ function HomeRedirect() {
     );
   }
 
-  if (user.role === "PLATFORM_ADMIN") {
+  if (
+    user.role === "PLATFORM_ADMIN"
+  ) {
     return (
       <Navigate
         to="/admin/users"
@@ -174,7 +188,7 @@ function HomeRedirect() {
    MERCHANT HOME
 ========================= */
 
-function MerchantHomeRedirect() {
+function MerchantHome() {
   return (
     <Navigate
       to="/merchant/orders"

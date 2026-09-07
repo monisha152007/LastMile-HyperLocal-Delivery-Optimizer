@@ -3,12 +3,13 @@ import api from "../../services/api";
 
 function CourierHome() {
   const [tasks, setTasks] = useState([]);
-  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const loadTasks = async () => {
       try {
-        const response = await api.get("/api/couriers/my-tasks");
+        const response = await api.get(
+          "/api/couriers/my-tasks"
+        );
 
         const data = response.data;
 
@@ -18,9 +19,7 @@ function CourierHome() {
             : data?.content || []
         );
       } catch (error) {
-        console.error("Unable to load courier tasks:", error);
-      } finally {
-        setLoading(false);
+        console.error(error);
       }
     };
 
@@ -29,69 +28,92 @@ function CourierHome() {
 
   const awaitingPickup = tasks.filter(
     (task) =>
-      task.status === "PENDING" ||
-      task.status === "OPEN"
+      task.status === "OPEN" ||
+      task.status === "PENDING"
   ).length;
 
   const completed = tasks.filter(
     (task) => task.status === "COMPLETED"
   ).length;
 
-  // Your backend currently has no IN_TRANSIT status.
-  const inTransit = 0;
-
   return (
-    <section className="page-section courier-home">
+    <section className="page-section">
 
-      <div className="page-header courier-header">
+      <div className="page-header courier-home-header">
+
         <div>
-          <p className="eyebrow courier-eyebrow">
+
+          <p className="eyebrow">
             FIELD OPERATIONS
           </p>
 
-          <h1>Field Ops Command</h1>
+          <h1>
+            Field Ops Command
+          </h1>
 
           <p className="page-description">
-            Strategic overview for courier assigned logistics missions.
+            Strategic overview for courier assigned
+            logistics missions.
           </p>
+
         </div>
+
       </div>
 
       <div className="mission-status">
-        <h2>Mission Status: Active</h2>
+
+        <h2>
+          Mission Status: Active
+        </h2>
 
         <p>
-          Your hyper-local logistics terminal is online.
-          Review your summary below or access your mission
-          queue using the navigation above.
+          Your hyper-local logistics terminal is
+          online. Review your summary below or
+          access your mission queue using the
+          navigation above.
         </p>
+
       </div>
 
-      {loading ? (
-        <div className="loading-state">
-          <div className="spinner"></div>
-          <p>Loading Mission Summary...</p>
-        </div>
-      ) : (
-        <div className="courier-stats">
+      <div className="courier-stats">
 
-          <div className="courier-stat-card pickup-card">
-            <strong>{awaitingPickup}</strong>
-            <span>Awaiting Pickup</span>
-          </div>
+        <div className="courier-stat-card pickup-card">
 
-          <div className="courier-stat-card transit-card">
-            <strong>{inTransit}</strong>
-            <span>Currently in Transit</span>
-          </div>
+          <strong>
+            {awaitingPickup}
+          </strong>
 
-          <div className="courier-stat-card completed-card">
-            <strong>{completed}</strong>
-            <span>Missions Completed</span>
-          </div>
+          <span>
+            Awaiting Pickup
+          </span>
 
         </div>
-      )}
+
+        <div className="courier-stat-card transit-card">
+
+          <strong>
+            0
+          </strong>
+
+          <span>
+            Currently in Transit
+          </span>
+
+        </div>
+
+        <div className="courier-stat-card completed-card">
+
+          <strong>
+            {completed}
+          </strong>
+
+          <span>
+            Missions Completed
+          </span>
+
+        </div>
+
+      </div>
 
     </section>
   );
