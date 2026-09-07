@@ -189,7 +189,7 @@ function CreateTask() {
   id="parcelName"
   name="parcelName"
   type="text"
-  placeholder="e.g., Artisanal Bread Batch A"
+  placeholder="e.g., Artisanal Bread"
   value={form.parcelName}
   onChange={handleChange}
   required
