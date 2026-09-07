@@ -1,3 +1,7 @@
+/* ================================
+   GLOBAL
+================================ */
+
 * {
   box-sizing: border-box;
 }
@@ -6,514 +10,282 @@ html,
 body,
 #root {
   margin: 0;
-  padding: 0;
   min-height: 100%;
+  width: 100%;
 }
 
 body {
   font-family: Arial, Helvetica, sans-serif;
   background: #f4f7fb;
-  color: #17233c;
+  color: #10213f;
   font-size: 14px;
 }
 
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
 
-/* =========================
+button {
+  cursor: pointer;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+
+/* ================================
    NAVBAR
-   ========================= */
+================================ */
 
 .navbar {
   height: 64px;
   width: 100%;
-  background: #111a2b;
+  background: #101a2d;
+  color: white;
+
   display: flex;
   align-items: center;
+
   padding: 0 32px;
-  color: white;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  gap: 38px;
+
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
 }
 
 .navbar-brand {
-  margin-right: 40px;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-right: 10px;
 }
 
 .navbar-brand a {
   color: white;
-  text-decoration: none;
-  font-size: 18px;
-  font-weight: 800;
-  letter-spacing: 1px;
 }
 
 .navbar-links {
   display: flex;
   align-items: center;
-  gap: 26px;
+  gap: 28px;
+  flex: 1;
 }
 
 .navbar-links a {
-  color: #e4e9f2;
-  text-decoration: none;
+  color: #e7edf8;
   font-size: 13px;
+  font-weight: 500;
+  transition: 0.2s;
 }
 
 .navbar-links a:hover {
-  color: #ffffff;
+  color: #2f6df6;
 }
 
 .navbar-user {
-  margin-left: auto;
   display: flex;
   align-items: center;
   gap: 18px;
+  white-space: nowrap;
 }
 
 .navbar-user span {
-  color: white;
+  color: #ffffff;
   font-size: 13px;
 }
 
 .logout-button {
   background: transparent;
   color: white;
-  border: 1px solid #61708b;
+
+  border: 1px solid #65728a;
   border-radius: 5px;
-  padding: 8px 14px;
-  cursor: pointer;
+
+  padding: 8px 15px;
   font-size: 12px;
+  font-weight: 600;
+
+  transition: 0.2s;
 }
 
 .logout-button:hover {
-  background: #26334b;
+  background: white;
+  color: #101a2d;
 }
 
 
-/* =========================
-   COMMON PAGE
-   ========================= */
+/* ================================
+   MAIN PAGE
+================================ */
 
-.page-section,
-.merchant-page {
-  width: 100%;
-  max-width: 1100px;
+.page-section {
+  width: min(1100px, calc(100% - 60px));
   margin: 0 auto;
-  padding: 42px 30px 70px;
+  padding: 45px 0 70px;
 }
 
 .page-header {
-  margin-bottom: 28px;
+  margin-bottom: 32px;
+}
+
+.page-header > div {
+  border-left: 5px solid #f07d20;
+  padding-left: 18px;
 }
 
 .eyebrow {
   margin: 0 0 8px;
-  color: #2864e8;
-  font-size: 10px;
+  color: #2168e8;
+  font-size: 11px;
   font-weight: 800;
   letter-spacing: 1.5px;
 }
 
 .page-header h1 {
   margin: 0;
-  font-size: 28px;
-  color: #15213a;
+  font-size: 32px;
+  line-height: 1.2;
+  color: #10213f;
+  font-weight: 800;
 }
 
 .page-description {
-  margin-top: 10px;
+  margin: 9px 0 0;
   color: #71809a;
   font-size: 13px;
 }
 
 
-/* =========================
-   MERCHANT HEADER
-   ========================= */
+/* ================================
+   COURIER HOME
+================================ */
 
-.merchant-page-header {
-  display: flex;
-  align-items: flex-start;
-  gap: 18px;
-  margin-bottom: 55px;
+.mission-panel {
+  background: white;
+  border-top: 4px solid #2874f0;
+  border-radius: 8px;
+
+  padding: 32px;
+  margin-top: 25px;
+
+  box-shadow: 0 5px 18px rgba(16, 33, 63, 0.08);
 }
 
-.merchant-title-line {
-  width: 5px;
-  min-height: 82px;
-  background: #e77843;
-  border-radius: 3px;
-}
-
-.merchant-page-header h1 {
-  margin: 0;
-  font-size: 30px;
-  color: #18243b;
-}
-
-.merchant-page-header p {
-  margin-top: 12px;
-  color: #65738d;
-  font-size: 15px;
-}
-
-
-/* =========================
-   MERCHANT HOME
-   ========================= */
-
-.merchant-welcome {
-  margin-bottom: 70px;
-}
-
-.merchant-welcome h2 {
-  margin: 0 0 14px;
-  color: #1768d8;
+.mission-panel h2 {
+  margin: 0 0 12px;
+  color: #1766df;
   font-size: 21px;
 }
 
-.merchant-welcome p {
-  margin: 0;
-  color: #53627c;
-  line-height: 1.7;
+.mission-panel p {
+  color: #63738e;
+  line-height: 1.6;
 }
 
-.merchant-outlets h2 {
-  margin-bottom: 30px;
-  color: #315b96;
-  font-size: 20px;
-}
-
-.outlet-list {
-  display: flex;
-  flex-direction: column;
-  gap: 25px;
-}
-
-.outlet-item {
-  padding: 0 18px;
-}
-
-.outlet-item h3 {
-  margin: 0 0 8px;
-  color: #315b96;
-  font-size: 17px;
-}
-
-.outlet-item p {
-  margin: 0;
-  color: #7a879d;
-  font-size: 13px;
-}
-
-.merchant-empty {
-  color: #687791;
-}
-
-
-/* =========================
-   NEW DELIVERY
-   ========================= */
-
-.new-delivery-card {
-  width: 480px;
-  max-width: 100%;
-  margin: 0 auto;
-}
-
-.new-delivery-field {
-  margin-bottom: 28px;
-}
-
-.new-delivery-field label {
-  display: block;
-  margin-bottom: 10px;
-  color: #365b91;
-  font-size: 14px;
+.mission-status {
+  margin-top: 25px;
+  font-size: 18px;
   font-weight: 700;
 }
 
-.new-delivery-field input,
-.new-delivery-field select {
-  width: 100%;
-  height: 43px;
-  border: none;
-  border-bottom: 1px solid #ccd5e3;
-  background: transparent;
-  color: #243450;
-  font-size: 14px;
-  padding: 8px 4px;
-  outline: none;
+.mission-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin-top: 32px;
 }
 
-.new-delivery-field input:focus,
-.new-delivery-field select:focus {
-  border-bottom: 2px solid #2864e8;
-}
-
-.new-delivery-field input::placeholder {
-  color: #a3aec0;
-}
-
-.new-delivery-button {
-  width: 100%;
-  height: 48px;
-  margin-top: 10px;
-  border: none;
-  border-radius: 5px;
-  background: #e47b21;
-  color: white;
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.new-delivery-button:hover {
-  background: #d66e17;
-}
-
-.new-delivery-button:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-
-/* =========================
-   FORM
-   ========================= */
-
-.form-card {
+.mission-stat {
   background: white;
-  padding: 30px;
-  border-radius: 8px;
-  box-shadow: 0 3px 14px rgba(22, 40, 70, 0.08);
+  padding: 25px;
+  border-radius: 7px;
+  border-bottom: 3px solid #2874f0;
+  box-shadow: 0 4px 15px rgba(16, 33, 63, 0.07);
 }
 
-.form-group {
-  margin-bottom: 20px;
+.mission-stat:nth-child(1) {
+  border-bottom-color: #f07d20;
 }
 
-.form-group label {
+.mission-stat:nth-child(2) {
+  border-bottom-color: #28a8e8;
+}
+
+.mission-stat:nth-child(3) {
+  border-bottom-color: #20b89a;
+}
+
+.mission-stat strong {
   display: block;
+  font-size: 30px;
+  color: #10213f;
   margin-bottom: 7px;
-  font-size: 12px;
-  font-weight: 700;
-  color: #334c70;
 }
 
-.form-group input,
-.form-group select {
-  width: 100%;
-  height: 40px;
-  border: 1px solid #d4dce8;
-  border-radius: 5px;
-  padding: 0 12px;
-  background: white;
-  outline: none;
-}
-
-.form-group input:focus,
-.form-group select:focus {
-  border-color: #2864e8;
-}
-
-.primary-button,
-.small-button {
-  background: #2864e8;
-  color: white;
-  border: none;
-  border-radius: 4px;
-  padding: 9px 15px;
-  cursor: pointer;
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.primary-button:hover,
-.small-button:hover {
-  background: #1d52c4;
-}
-
-
-/* =========================
-   TABLE
-   ========================= */
-
-.table-card,
-.merchant-orders-card {
-  background: white;
-  border-radius: 8px;
-  overflow: hidden;
-  box-shadow: 0 3px 14px rgba(22, 40, 70, 0.08);
-}
-
-.table-wrapper,
-.merchant-table-wrapper {
-  width: 100%;
-  overflow-x: auto;
-}
-
-.task-table,
-.merchant-orders-table {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-.task-table th,
-.merchant-orders-table th {
-  background: #f8fafc;
-  color: #5d708e;
-  font-size: 10px;
-  text-align: left;
-  padding: 14px 12px;
-  letter-spacing: 0.5px;
-}
-
-.task-table td,
-.merchant-orders-table td {
-  padding: 15px 12px;
-  border-top: 1px solid #edf0f5;
-  color: #475974;
+.mission-stat span {
+  color: #71809a;
   font-size: 12px;
 }
 
-.task-table tr:hover,
-.merchant-orders-table tr:hover {
-  background: #fafcff;
-}
 
-.task-id,
-.parcel-name {
-  font-weight: 700;
-  color: #20324f !important;
-}
-
-
-/* =========================
-   STATUS
-   ========================= */
-
-.status-badge,
-.merchant-status {
-  display: inline-block;
-  padding: 5px 10px;
-  border-radius: 20px;
-  font-size: 9px;
-  font-weight: 800;
-  text-transform: uppercase;
-}
-
-.status-open {
-  background: #e2edff;
-  color: #2864e8;
-}
-
-.status-pending {
-  background: #fff0c7;
-  color: #a56a00;
-}
-
-.status-assigned {
-  background: #dff7e8;
-  color: #168346;
-}
-
-.status-picked_up {
-  background: #e2edff;
-  color: #2864e8;
-}
-
-.status-in_transit {
-  background: #e7e2ff;
-  color: #6842c7;
-}
-
-.status-completed {
-  background: #dff7e8;
-  color: #168346;
-}
-
-.status-cancelled {
-  background: #ffe2e2;
-  color: #c73535;
-}
-
-
-/* =========================
-   ASSIGNMENT
-   ========================= */
-
-.assign-section {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-}
-
-.assign-section select {
-  height: 30px;
-  border: 1px solid #bfc9d9;
-  border-radius: 3px;
-  font-size: 11px;
-}
-
-.assign-section button {
-  height: 30px;
-  background: #2864e8;
-  color: white;
-  border: none;
-  border-radius: 4px;
-  padding: 0 12px;
-  font-size: 11px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-
-/* =========================
-   STATS
-   ========================= */
+/* ================================
+   STAT CARDS
+================================ */
 
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-  margin-bottom: 22px;
+  gap: 15px;
+  margin-bottom: 25px;
 }
 
 .stat-card {
   background: white;
-  border-left: 3px solid #2864e8;
+  border: 1px solid #e1e7f0;
+  border-left: 3px solid #286cf0;
+  border-radius: 6px;
+
   padding: 18px;
-  border-radius: 5px;
-  box-shadow: 0 2px 8px rgba(22, 40, 70, 0.06);
+
+  min-height: 85px;
+
+  box-shadow: 0 3px 12px rgba(16, 33, 63, 0.05);
 }
 
 .stat-label {
   display: block;
-  color: #637592;
+  color: #71809a;
   font-size: 9px;
   font-weight: 800;
-  margin-bottom: 10px;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
 }
 
 .stat-card strong {
-  font-size: 22px;
-  color: #1c2d49;
+  color: #10213f;
+  font-size: 24px;
 }
 
 
-/* =========================
-   CAPACITY
-   ========================= */
+/* ================================
+   CAPACITY BAR
+================================ */
 
 .capacity-container {
   display: flex;
   align-items: center;
   gap: 10px;
+  width: 100%;
 }
 
 .capacity-track {
   flex: 1;
-  height: 6px;
-  background: #e7ebf2;
+  height: 7px;
+  background: #e7ecf3;
   border-radius: 10px;
   overflow: hidden;
 }
@@ -521,53 +293,253 @@ body {
 .capacity-fill {
   height: 100%;
   border-radius: 10px;
-  background: #24b96b;
+  transition: width 0.3s ease;
+  background: #20b86a;
 }
 
 .capacity-fill.medium {
-  background: #e6a527;
+  background: #f0a21d;
 }
 
 .capacity-fill.high {
-  background: #dc4b4b;
+  background: #e34d59;
 }
 
 .capacity-label {
   font-size: 10px;
-  color: #60708a;
+  color: #5f6e86;
+  min-width: 30px;
 }
 
 
-/* =========================
-   EMPTY / LOADING
-   ========================= */
+/* ================================
+   TABLE CARD
+================================ */
 
-.empty-state {
+.table-card {
   background: white;
-  padding: 45px;
-  text-align: center;
+  border: 1px solid #e0e6ef;
   border-radius: 8px;
-  color: #71809a;
+
+  overflow: hidden;
+
+  box-shadow: 0 5px 18px rgba(16, 33, 63, 0.07);
 }
 
-.empty-icon {
-  font-size: 30px;
-  margin-bottom: 10px;
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
 }
+
+.task-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 800px;
+}
+
+.task-table thead {
+  background: #f8fafc;
+}
+
+.task-table th {
+  padding: 14px 13px;
+
+  text-align: left;
+
+  color: #536783;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+
+  border-bottom: 1px solid #e2e7ef;
+}
+
+.task-table td {
+  padding: 15px 13px;
+
+  color: #52627b;
+  font-size: 12px;
+
+  border-bottom: 1px solid #edf0f5;
+}
+
+.task-table tbody tr:hover {
+  background: #fafcff;
+}
+
+.task-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.task-id {
+  font-weight: 700;
+  color: #1b3156 !important;
+}
+
+
+/* ================================
+   STATUS BADGES
+================================ */
+
+.status-badge {
+  display: inline-block;
+
+  padding: 5px 10px;
+
+  border-radius: 20px;
+
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+}
+
+
+/* OPEN */
+
+.status-open {
+  background: #e5efff;
+  color: #2468dd;
+}
+
+
+/* PENDING */
+
+.status-pending {
+  background: #fff1c9;
+  color: #b97800;
+}
+
+
+/* ASSIGNED */
+
+.status-assigned {
+  background: #e1f8ea;
+  color: #16904b;
+}
+
+
+/* PICKED UP */
+
+.status-picked_up {
+  background: #e6edff;
+  color: #4169d8;
+}
+
+
+/* COMPLETED */
+
+.status-completed {
+  background: #dff8e9;
+  color: #168d4a;
+}
+
+
+/* CANCELLED */
+
+.status-cancelled {
+  background: #ffe2e4;
+  color: #c53642;
+}
+
+
+/* ================================
+   BUTTONS
+================================ */
+
+.small-button {
+  border: none;
+  background: #2868e8;
+  color: white;
+
+  padding: 8px 13px;
+
+  border-radius: 5px;
+
+  font-size: 11px;
+  font-weight: 700;
+
+  transition: 0.2s;
+}
+
+.small-button:hover {
+  background: #1855ca;
+  transform: translateY(-1px);
+}
+
+.danger-button {
+  border: 1px solid #f1b5b9;
+  background: #fff5f5;
+  color: #d83c46;
+
+  padding: 8px 13px;
+
+  border-radius: 5px;
+
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.danger-button:hover {
+  background: #ffe7e8;
+}
+
+.completed-text {
+  color: #168d4a;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+
+/* ================================
+   ASSIGN SECTION
+================================ */
+
+.assign-section {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.assign-section select {
+  height: 32px;
+  border: 1px solid #ccd5e2;
+  border-radius: 4px;
+
+  background: white;
+  color: #52627b;
+
+  padding: 0 7px;
+
+  font-size: 11px;
+}
+
+.assign-section select:focus {
+  outline: none;
+  border-color: #2868e8;
+}
+
+
+/* ================================
+   LOADING
+================================ */
 
 .loading-state {
-  padding: 70px 20px;
   text-align: center;
-  color: #64738c;
+  padding: 70px 20px;
+  color: #6d7c94;
 }
 
 .spinner {
-  width: 28px;
-  height: 28px;
+  width: 32px;
+  height: 32px;
+
   margin: 0 auto 15px;
-  border: 3px solid #dce4ef;
-  border-top-color: #2864e8;
+
+  border: 3px solid #dfe6f0;
+  border-top-color: #2868e8;
+
   border-radius: 50%;
+
   animation: spin 0.8s linear infinite;
 }
 
@@ -578,92 +550,317 @@ body {
 }
 
 
-/* =========================
-   MESSAGES
-   ========================= */
+/* ================================
+   EMPTY STATE
+================================ */
+
+.empty-state {
+  background: white;
+  border: 1px solid #e2e7ef;
+  border-radius: 8px;
+
+  padding: 55px 25px;
+
+  text-align: center;
+
+  color: #71809a;
+
+  box-shadow: 0 4px 15px rgba(16, 33, 63, 0.05);
+}
+
+.empty-icon {
+  font-size: 35px;
+  color: #b7c1d0;
+  margin-bottom: 10px;
+}
+
+
+/* ================================
+   ERROR
+================================ */
 
 .error-panel {
-  background: #fff1f1;
-  border: 1px solid #ffd1d1;
-  color: #bd3a3a;
-  padding: 14px;
-  border-radius: 5px;
-  margin-bottom: 20px;
-  font-size: 12px;
-}
+  background: #fff3f3;
+  border: 1px solid #ffd0d0;
+  color: #c23b43;
 
-.success-panel {
-  background: #edfff4;
-  border: 1px solid #c9f1d8;
-  color: #19834a;
-  padding: 14px;
-  border-radius: 5px;
-  margin-bottom: 20px;
+  border-radius: 6px;
+
+  padding: 14px 16px;
+
   font-size: 12px;
 }
 
 
-/* =========================
-   ADMIN
-   ========================= */
+/* ================================
+   MERCHANT HOME
+================================ */
 
-.danger-button {
+.merchant-welcome {
+  margin-top: 35px;
+  padding: 20px 0;
+}
+
+.merchant-welcome h2,
+.merchant-outlets h2 {
+  color: #1768dc;
+  font-size: 21px;
+  margin-bottom: 10px;
+}
+
+.merchant-welcome p,
+.merchant-outlets p {
+  color: #62738e;
+  line-height: 1.7;
+}
+
+.merchant-outlets {
+  margin-top: 35px;
+}
+
+.merchant-outlet-card {
   background: white;
-  color: #dc4545;
-  border: 1px solid #ffcccc;
-  border-radius: 4px;
-  padding: 8px 12px;
-  cursor: pointer;
-  font-size: 11px;
+  border: 1px solid #e1e7ef;
+  border-radius: 7px;
+
+  padding: 20px;
+
+  margin-top: 15px;
+
+  width: 100%;
+
+  box-shadow: 0 3px 12px rgba(16, 33, 63, 0.05);
 }
 
-.danger-button:hover {
-  background: #fff1f1;
+.merchant-outlet-card h3 {
+  margin: 0 0 7px;
+  color: #285b9f;
 }
 
-.completed-text {
-  color: #15914e;
+.merchant-outlet-card p {
+  margin: 0;
+  color: #75849b;
+}
+
+
+/* ================================
+   FORMS
+================================ */
+
+.form-container {
+  width: min(500px, 100%);
+  margin: 30px auto;
+}
+
+.form-card {
+  background: white;
+  border-radius: 8px;
+  padding: 35px;
+
+  border: 1px solid #e1e7ef;
+
+  box-shadow: 0 6px 22px rgba(16, 33, 63, 0.08);
+}
+
+.form-group {
+  margin-bottom: 22px;
+}
+
+.form-group label {
+  display: block;
+
+  margin-bottom: 8px;
+
+  color: #315b91;
+
+  font-size: 12px;
   font-weight: 700;
-  font-size: 11px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+
+  padding: 12px 13px;
+
+  border: none;
+  border-bottom: 2px solid #dce3ed;
+
+  background: transparent;
+
+  color: #243957;
+
+  font-size: 13px;
+
+  outline: none;
+
+  transition: 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-bottom-color: #286df0;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: #a8b5c7;
+}
+
+.primary-button {
+  width: 100%;
+
+  background: #ee7c18;
+  color: white;
+
+  border: none;
+  border-radius: 5px;
+
+  padding: 13px;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  transition: 0.2s;
+}
+
+.primary-button:hover {
+  background: #d96b0d;
 }
 
 
-/* =========================
-   RESPONSIVE
-   ========================= */
+/* ================================
+   LOGIN
+================================ */
 
-@media (max-width: 800px) {
+.login-page {
+  min-height: calc(100vh - 64px);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 30px;
+}
+
+.login-card {
+  width: 390px;
+
+  background: white;
+
+  padding: 35px;
+
+  border-radius: 9px;
+
+  box-shadow: 0 8px 30px rgba(16, 33, 63, 0.12);
+
+  border: 1px solid #e1e7ef;
+}
+
+.login-card h1 {
+  margin: 0 0 8px;
+  color: #10213f;
+}
+
+.login-card p {
+  color: #71809a;
+}
+
+
+/* ================================
+   COURIER MISSION CONTROL
+================================ */
+
+.courier-page-header {
+  border-left: 5px solid #20aa8b;
+  padding-left: 18px;
+  margin-bottom: 30px;
+}
+
+.courier-page-header h1 {
+  margin: 0;
+  font-size: 30px;
+}
+
+.courier-page-header p {
+  color: #71809a;
+}
+
+
+/* ================================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 900px) {
 
   .navbar {
-    padding: 0 15px;
-  }
-
-  .navbar-brand {
-    margin-right: 20px;
+    padding: 0 18px;
+    gap: 20px;
   }
 
   .navbar-links {
-    gap: 12px;
+    gap: 15px;
   }
 
-  .navbar-links a {
-    font-size: 11px;
-  }
-
-  .navbar-user span {
-    display: none;
-  }
-
-  .page-section,
-  .merchant-page {
-    padding: 30px 18px;
+  .page-section {
+    width: calc(100% - 35px);
   }
 
   .stats-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .merchant-page-header h1 {
-    font-size: 24px;
+  .mission-stats {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+@media (max-width: 600px) {
+
+  .navbar {
+    height: auto;
+    min-height: 60px;
+    padding: 12px 15px;
+
+    flex-wrap: wrap;
+  }
+
+  .navbar-brand {
+    font-size: 17px;
+  }
+
+  .navbar-links {
+    order: 3;
+    width: 100%;
+    padding-top: 8px;
+    justify-content: center;
+  }
+
+  .navbar-user {
+    margin-left: auto;
+  }
+
+  .navbar-user span {
+    display: none;
+  }
+
+  .page-section {
+    width: calc(100% - 25px);
+    padding-top: 30px;
+  }
+
+  .page-header h1 {
+    font-size: 25px;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-card {
+    padding: 25px 20px;
   }
 }
