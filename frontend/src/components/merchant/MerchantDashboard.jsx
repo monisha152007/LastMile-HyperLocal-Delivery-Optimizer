@@ -1,105 +1,116 @@
-import React from "react";
-import { Link } from "react-router-dom";
-import { useSelector } from "react-redux";
+import React, { useEffect, useState } from "react";
+import merchantService from "../../services/merchantService";
 
 function MerchantDashboard() {
-  const user = useSelector(
-    (state) => state.auth.user
-  );
+  const [stores, setStores] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  const user = JSON.parse(localStorage.getItem("user") || "null");
+
+  useEffect(() => {
+    const loadStores = async () => {
+      try {
+        setLoading(true);
+        setError("");
+
+        const data = await merchantService.getMyStores();
+
+        const list = Array.isArray(data)
+          ? data
+          : data?.content || [];
+
+        setStores(list);
+      } catch (err) {
+        setError(
+          err.response?.data?.message ||
+            err.response?.data ||
+            err.message ||
+            "Unable to load registered outlets."
+        );
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    loadStores();
+  }, []);
+
+  if (loading) {
+    return (
+      <section className="merchant-page">
+        <div className="loading-state">
+          <div className="spinner"></div>
+          <p>Loading Merchant Business Suite...</p>
+        </div>
+      </section>
+    );
+  }
 
   return (
-    <section className="page-section merchant-dashboard">
-      <div className="page-header">
+    <section className="merchant-page">
+
+      <div className="merchant-page-header">
+        <div className="merchant-title-line"></div>
+
         <div>
-          <p className="eyebrow">
-            MERCHANT OPERATIONS
-          </p>
-
-          <h1>
-            Merchant Command Center
-          </h1>
-
-          <p className="page-description">
-            Manage your delivery requests, stores,
-            and order activity.
-          </p>
-        </div>
-      </div>
-
-      <div className="merchant-welcome-card">
-        <div>
-          <p className="module-label">
-            MERCHANT ACCOUNT
-          </p>
-
-          <h2>
-            Welcome, {user?.username || "Merchant"}
-          </h2>
+          <h1>Merchant Business Suite</h1>
 
           <p>
-            Create new delivery missions and monitor
-            your existing orders from one place.
+            Strategic control and oversight for{" "}
+            {user?.username || "merchant"}'s retail operations.
           </p>
         </div>
-
-        <div className="merchant-status">
-          <span className="status-dot"></span>
-
-          <span>
-            ACTIVE
-          </span>
-        </div>
       </div>
 
-      <div className="merchant-dashboard-grid">
-        <Link
-          to="/merchant"
-          className="merchant-module-card"
-        >
-          <div className="module-icon">
-            +
-          </div>
+      <div className="merchant-welcome">
+        <h2>Welcome to LastMile</h2>
 
-          <div>
-            <p className="module-label">
-              DELIVERY
-            </p>
-
-            <h3>
-              Create Delivery
-            </h3>
-
-            <p>
-              Create a new delivery task for your
-              store.
-            </p>
-          </div>
-        </Link>
-
-        <Link
-          to="/merchant/orders"
-          className="merchant-module-card"
-        >
-          <div className="module-icon">
-            ≡
-          </div>
-
-          <div>
-            <p className="module-label">
-              ORDERS
-            </p>
-
-            <h3>
-              My Orders
-            </h3>
-
-            <p>
-              View and monitor your existing delivery
-              orders.
-            </p>
-          </div>
-        </Link>
+        <p>
+          Your hyper-local delivery hub is active. Use the
+          navigation to manage orders or initiate new shipments.
+        </p>
       </div>
+
+      <div className="merchant-outlets">
+
+        <h2>Your Registered Outlets</h2>
+
+        {error ? (
+          <div className="error-panel">
+            {String(error)}
+          </div>
+        ) : stores.length === 0 ? (
+          <p className="merchant-empty">
+            No registered outlets found.
+          </p>
+        ) : (
+          <div className="outlet-list">
+
+            {stores.map((store) => (
+              <div
+                className="outlet-item"
+                key={store.id}
+              >
+                <h3>
+                  {store.name ||
+                    store.storeName ||
+                    `Store ${store.id}`}
+                </h3>
+
+                <p>
+                  {store.address ||
+                    store.location ||
+                    "Address not available"}
+                </p>
+              </div>
+            ))}
+
+          </div>
+        )}
+
+      </div>
+
     </section>
   );
 }
