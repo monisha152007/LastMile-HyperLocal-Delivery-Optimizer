@@ -3,9 +3,13 @@ import merchantService from "../../services/merchantService";
 import EmptyState from "../common/EmptyState";
 
 function MyOrders() {
-  const [tasks, setTasks] = useState([]);
+  const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+
+  useEffect(() => {
+    loadOrders();
+  }, []);
 
   const loadOrders = async () => {
     try {
@@ -18,51 +22,131 @@ function MyOrders() {
         ? data
         : data?.content || [];
 
-      setTasks(list);
+      setOrders(list);
     } catch (err) {
+      console.error("Failed to load orders:", err);
+
       setError(
         err.response?.data?.message ||
           err.response?.data ||
           err.message ||
-          "Unable to load orders."
+          "Unable to load your orders."
       );
     } finally {
       setLoading(false);
     }
   };
 
-  useEffect(() => {
-    loadOrders();
-  }, []);
+  // Safely display store/merchant objects
+  const getStoreName = (task) => {
+    if (!task) return "—";
 
-  return (
-    <section className="merchant-page">
+    if (typeof task.store === "string") {
+      return task.store;
+    }
 
-      <div className="merchant-page-header">
-        <div className="merchant-title-line"></div>
+    if (task.store?.name) {
+      return task.store.name;
+    }
 
-        <div>
-          <h1>Merchant Order Management</h1>
+    if (task.store?.storeName) {
+      return task.store.storeName;
+    }
 
-          <p>
-            Comprehensive tracking of all hyper-local logistics
-            operations (including completed missions).
-          </p>
-        </div>
-      </div>
+    if (task.merchantStore?.name) {
+      return task.merchantStore.name;
+    }
 
-      {loading ? (
+    if (task.merchant?.name) {
+      return task.merchant.name;
+    }
+
+    if (typeof task.merchantName === "string") {
+      return task.merchantName;
+    }
+
+    return "—";
+  };
+
+  const getCourierName = (task) => {
+    if (!task) return "—";
+
+    if (typeof task.courier === "string") {
+      return task.courier;
+    }
+
+    if (task.courier?.username) {
+      return task.courier.username;
+    }
+
+    if (task.courier?.name) {
+      return task.courier.name;
+    }
+
+    if (typeof task.courierName === "string") {
+      return task.courierName;
+    }
+
+    return "Not Assigned";
+  };
+
+  const getStatusClass = (status) => {
+    return `status-badge status-${String(
+      status || ""
+    ).toLowerCase()}`;
+  };
+
+  if (loading) {
+    return (
+      <section className="page-section">
         <div className="loading-state">
           <div className="spinner"></div>
           <p>Syncing Order Books...</p>
         </div>
-      ) : error ? (
+      </section>
+    );
+  }
+
+  return (
+    <section className="page-section">
+
+      {/* HEADER */}
+
+      <div className="page-header">
+        <div>
+          <p className="eyebrow">
+            MERCHANT OPERATIONS
+          </p>
+
+          <h1>
+            Merchant Order Management
+          </h1>
+
+          <p className="page-description">
+            Comprehensive tracking of all hyper-local
+            logistics operations including completed missions.
+          </p>
+        </div>
+      </div>
+
+
+      {/* ERROR */}
+
+      {error && (
         <div className="error-panel">
           {String(error)}
         </div>
-      ) : tasks.length === 0 ? (
-        <EmptyState message="No orders found." />
-      ) : (
+      )}
+
+
+      {/* EMPTY */}
+
+      {!error && orders.length === 0 ? (
+        <EmptyState
+          message="No delivery orders found."
+        />
+      ) : !error ? (
+
         <div className="merchant-orders-card">
 
           <div className="merchant-table-wrapper">
@@ -70,40 +154,51 @@ function MyOrders() {
             <table className="merchant-orders-table">
 
               <thead>
+
                 <tr>
-                  <th>TASK ID</th>
-                  <th>PARCEL NAME</th>
-                  <th>MERCHANT/GUEST</th>
-                  <th>PICKUP ADDRESS</th>
-                  <th>DESTINATION ADDRESS</th>
-                  <th>WEIGHT</th>
-                  <th>STATUS</th>
-                  <th>COURIER INFO</th>
+                  <th>Task ID</th>
+                  <th>Parcel Name</th>
+                  <th>Merchant/Outlet</th>
+                  <th>Pickup Address</th>
+                  <th>Destination Address</th>
+                  <th>Weight</th>
+                  <th>Status</th>
+                  <th>Courier Info</th>
                 </tr>
+
               </thead>
+
 
               <tbody>
 
-                {tasks.map((task) => (
+                {orders.map((task) => (
 
                   <tr key={task.id}>
 
+                    {/* TASK ID */}
+
                     <td>
-                      {task.id}
+                      {task.id ?? "—"}
                     </td>
+
+
+                    {/* PARCEL */}
 
                     <td className="parcel-name">
                       {task.parcelName ||
                         task.name ||
-                        task.taskName ||
                         "—"}
                     </td>
 
+
+                    {/* STORE */}
+
                     <td>
-                      {task.merchantName ||
-                        task.merchant ||
-                        "—"}
+                      {getStoreName(task)}
                     </td>
+
+
+                    {/* PICKUP */}
 
                     <td>
                       {task.pickupLocation ||
@@ -111,34 +206,51 @@ function MyOrders() {
                         "—"}
                     </td>
 
+
+                    {/* DESTINATION */}
+
                     <td>
                       {task.deliveryLocation ||
                         task.destinationAddress ||
                         "—"}
                     </td>
 
+
+                    {/* WEIGHT */}
+
                     <td>
                       {task.packageWeightKg ??
                         task.weight ??
-                        "—"}{" "}
-                      kg
-                    </td>
-
-                    <td>
-                      <span
-                        className={`merchant-status status-${String(
-                          task.status || ""
-                        ).toLowerCase()}`}
-                      >
-                        {task.status || "UNKNOWN"}
-                      </span>
-                    </td>
-
-                    <td>
-                      {task.courierName ||
-                        task.courierUsername ||
-                        task.courier?.username ||
                         "—"}
+
+                      {(
+                        task.packageWeightKg ??
+                        task.weight
+                      ) !== undefined &&
+                        " kg"}
+                    </td>
+
+
+                    {/* STATUS */}
+
+                    <td>
+
+                      <span
+                        className={getStatusClass(
+                          task.status
+                        )}
+                      >
+                        {task.status ||
+                          "UNKNOWN"}
+                      </span>
+
+                    </td>
+
+
+                    {/* COURIER */}
+
+                    <td>
+                      {getCourierName(task)}
                     </td>
 
                   </tr>
@@ -152,7 +264,8 @@ function MyOrders() {
           </div>
 
         </div>
-      )}
+
+      ) : null}
 
     </section>
   );
