@@ -13,13 +13,15 @@ function Navbar() {
 
   const handleLogout = () => {
     dispatch(logout());
+
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+
     navigate("/login");
   };
 
   return (
     <nav className="navbar" role="navigation">
-
-      {/* LOGO */}
 
       <div className="navbar-brand">
         <Link to="/">
@@ -27,19 +29,17 @@ function Navbar() {
         </Link>
       </div>
 
-
-      {/* NAVIGATION LINKS */}
-
       <div className="navbar-links">
 
-        {/* ADMIN */}
+        {user && (
+          <Link to="/">
+            Home
+          </Link>
+        )}
 
+        {/* ADMIN */}
         {user?.role === "PLATFORM_ADMIN" && (
           <>
-            <Link to="/">
-              Home
-            </Link>
-
             <Link to="/admin/users">
               User Management
             </Link>
@@ -50,30 +50,16 @@ function Navbar() {
           </>
         )}
 
-
         {/* DISPATCH MANAGER */}
-
         {user?.role === "DISPATCH_MANAGER" && (
-          <>
-            <Link to="/">
-              Home
-            </Link>
-
-            <Link to="/tasks">
-              Delivery Task
-            </Link>
-          </>
+          <Link to="/tasks">
+            Delivery Task
+          </Link>
         )}
 
-
-        {/* MERCHANT PARTNER */}
-
+        {/* MERCHANT */}
         {user?.role === "MERCHANT_PARTNER" && (
           <>
-            <Link to="/merchant">
-              Home
-            </Link>
-
             <Link to="/merchant/orders">
               My Orders
             </Link>
@@ -84,25 +70,14 @@ function Navbar() {
           </>
         )}
 
-
-        {/* FIELD COURIER */}
-
+        {/* COURIER */}
         {user?.role === "FIELD_COURIER" && (
-          <>
-            <Link to="/">
-              Home
-            </Link>
-
-            <Link to="/courier/tasks">
-              Delivery Tasks
-            </Link>
-          </>
+          <Link to="/courier/tasks">
+            My Assignments
+          </Link>
         )}
 
       </div>
-
-
-      {/* USER */}
 
       <div className="navbar-user">
 

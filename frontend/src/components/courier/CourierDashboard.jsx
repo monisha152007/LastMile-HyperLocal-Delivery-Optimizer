@@ -1,36 +1,35 @@
 import React, { useEffect, useState } from "react";
 import api from "../../services/api";
 import EmptyState from "../common/EmptyState";
-import CapacityBar from "../common/CapacityBar";
 
 function CourierDashboard() {
   const [tasks, setTasks] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const [updatingTask, setUpdatingTask] = useState(null);
+  const [updatingId, setUpdatingId] = useState(null);
 
   const loadMyTasks = async () => {
     try {
       setLoading(true);
       setError("");
 
-      const response = await api.get("/api/couriers/my-tasks");
+      const response = await api.get(
+        "/api/couriers/my-tasks"
+      );
 
       const data = response.data;
 
-      const list = Array.isArray(data)
-        ? data
-        : data?.content || [];
-
-      setTasks(list);
+      setTasks(
+        Array.isArray(data)
+          ? data
+          : data?.content || []
+      );
     } catch (err) {
-      console.error("Failed to load courier tasks:", err);
-
       setError(
         err.response?.data?.message ||
           err.response?.data ||
           err.message ||
-          "Unable to load your delivery tasks."
+          "Unable to load your assignments."
       );
     } finally {
       setLoading(false);
@@ -43,275 +42,248 @@ function CourierDashboard() {
 
   const updateStatus = async (taskId, status) => {
     try {
-      setUpdatingTask(taskId);
-      setError("");
+      setUpdatingId(taskId);
 
       await api.put(
-        `/api/tasks/${taskId}/status?status=${status}`
+        `/api/tasks/${taskId}/status`,
+        null,
+        {
+          params: {
+            status: status,
+          },
+        }
       );
 
       await loadMyTasks();
     } catch (err) {
-      console.error("Status update failed:", err);
-
-      window.alert(
+      alert(
         err.response?.data?.message ||
           err.response?.data ||
-          err.message ||
           "Unable to update delivery status."
       );
     } finally {
-      setUpdatingTask(null);
+      setUpdatingId(null);
     }
   };
 
-  const completedTasks = tasks.filter(
-    (task) => task.status === "COMPLETED"
-  ).length;
+  const getMerchantName = (task) => {
+    if (typeof task.merchantName === "string") {
+      return task.merchantName;
+    }
 
-  const totalTasks = tasks.length;
+    if (
+      task.merchant &&
+      typeof task.merchant === "object"
+    ) {
+      return (
+        task.merchant.username ||
+        task.merchant.name ||
+        task.merchant.email ||
+        "Merchant"
+      );
+    }
 
-  const remainingTasks = tasks.filter(
-    (task) => task.status !== "COMPLETED"
-  ).length;
+    if (
+      task.store &&
+      typeof task.store === "object"
+    ) {
+      return (
+        task.store.name ||
+        task.store.storeName ||
+        "Store"
+      );
+    }
+
+    return task.merchantName || "Merchant";
+  };
+
+  const getStatusClass = (status) => {
+    if (!status) {
+      return "status-pending";
+    }
+
+    return `status-${String(status).toLowerCase()}`;
+  };
+
+  const getAction = (task) => {
+    const status = task.status;
+
+    if (
+      status === "OPEN" ||
+      status === "PENDING"
+    ) {
+      return (
+        <button
+          type="button"
+          className="courier-action-button"
+          disabled={updatingId === task.id}
+          onClick={() =>
+            updateStatus(task.id, "PICKED_UP")
+          }
+        >
+          {updatingId === task.id
+            ? "Updating..."
+            : "Pick Up"}
+        </button>
+      );
+    }
+
+    if (status === "PICKED_UP") {
+      return (
+        <button
+          type="button"
+          className="courier-action-button"
+          disabled={updatingId === task.id}
+          onClick={() =>
+            updateStatus(task.id, "COMPLETED")
+          }
+        >
+          {updatingId === task.id
+            ? "Updating..."
+            : "Complete"}
+        </button>
+      );
+    }
+
+    if (status === "COMPLETED") {
+      return (
+        <span className="delivered-text">
+          DELIVERED
+        </span>
+      );
+    }
+
+    if (status === "CANCELLED") {
+      return (
+        <span className="cancelled-text">
+          CANCELLED
+        </span>
+      );
+    }
+
+    return "—";
+  };
 
   return (
-    <section className="page-section">
-      <div className="page-header">
-        <div>
-          <p className="eyebrow">FIELD OPERATIONS</p>
+    <section className="page-section courier-assignments">
 
-          <h1>Courier Dashboard</h1>
+      <div className="page-header courier-header">
+        <div>
+          <p className="eyebrow courier-eyebrow">
+            FIELD OPERATIONS
+          </p>
+
+          <h1>Courier Mission Control</h1>
 
           <p className="page-description">
-            Manage your assigned deliveries and update delivery status.
+            On-field logistics execution & assignment tracking
+            (historical data included).
           </p>
         </div>
       </div>
 
-      {loading ? (
-        <div className="loading-state">
-          <div className="spinner"></div>
+      <div className="assignments-card">
 
-          <p>Loading Assigned Deliveries...</p>
-        </div>
-      ) : error ? (
-        <div className="error-panel">
-          {String(error)}
-        </div>
-      ) : (
-        <>
-          {/* STATISTICS */}
-          <div className="stats-grid">
+        <h2>My Assignments</h2>
 
-            <div className="stat-card">
-              <span className="stat-label">
-                ASSIGNED TASKS
-              </span>
+        {loading ? (
+          <div className="loading-state">
+            <div className="spinner"></div>
 
-              <strong>
-                {totalTasks}
-              </strong>
-            </div>
+            <p>
+              Loading Assigned Deliveries...
+            </p>
+          </div>
+        ) : error ? (
+          <div className="error-panel">
+            {String(error)}
+          </div>
+        ) : tasks.length === 0 ? (
+          <EmptyState
+            message="No delivery assignments found."
+          />
+        ) : (
+          <div className="table-wrapper">
 
-            <div className="stat-card">
-              <span className="stat-label">
-                COMPLETED
-              </span>
+            <table className="courier-table">
 
-              <strong>
-                {completedTasks}
-              </strong>
-            </div>
+              <thead>
+                <tr>
+                  <th>TASK ID</th>
+                  <th>PARCEL NAME</th>
+                  <th>MERCHANT INFO</th>
+                  <th>PICKUP LOCATION</th>
+                  <th>DESTINATION ADDRESS</th>
+                  <th>WEIGHT</th>
+                  <th>STATUS</th>
+                  <th>ACTIONS</th>
+                </tr>
+              </thead>
 
-            <div className="stat-card">
-              <span className="stat-label">
-                REMAINING
-              </span>
+              <tbody>
 
-              <strong>
-                {remainingTasks}
-              </strong>
-            </div>
+                {tasks.map((task) => (
+                  <tr key={task.id}>
 
-            <div className="stat-card">
-              <span className="stat-label">
-                CAPACITY
-              </span>
+                    <td>
+                      {task.id}
+                    </td>
 
-              <CapacityBar
-                value={remainingTasks}
-                max={10}
-              />
-            </div>
+                    <td className="parcel-name">
+                      {task.parcelName ||
+                        task.name ||
+                        "Delivery Parcel"}
+                    </td>
+
+                    <td>
+                      {getMerchantName(task)}
+                    </td>
+
+                    <td>
+                      {task.pickupLocation ||
+                        "—"}
+                    </td>
+
+                    <td>
+                      {task.deliveryLocation ||
+                        "—"}
+                    </td>
+
+                    <td>
+                      {task.packageWeightKg !==
+                      undefined &&
+                      task.packageWeightKg !==
+                      null
+                        ? `${task.packageWeightKg} kg`
+                        : "—"}
+                    </td>
+
+                    <td>
+                      <span
+                        className={`status-badge ${getStatusClass(
+                          task.status
+                        )}`}
+                      >
+                        {task.status ||
+                          "UNKNOWN"}
+                      </span>
+                    </td>
+
+                    <td className="action-cell">
+                      {getAction(task)}
+                    </td>
+
+                  </tr>
+                ))}
+
+              </tbody>
+
+            </table>
 
           </div>
+        )}
 
-          {/* TASK TABLE */}
-          {tasks.length === 0 ? (
-            <EmptyState
-              message="No deliveries are currently assigned to you."
-            />
-          ) : (
-            <div className="table-card">
-
-              <div className="table-wrapper">
-
-                <table className="task-table">
-
-                  <thead>
-                    <tr>
-                      <th>ID</th>
-                      <th>Pickup</th>
-                      <th>Delivery</th>
-                      <th>Weight</th>
-                      <th>Status</th>
-                      <th>Action</th>
-                    </tr>
-                  </thead>
-
-                  <tbody>
-
-                    {tasks.map((task) => (
-
-                      <tr key={task.id}>
-
-                        {/* ID */}
-                        <td>
-                          #{task.id}
-                        </td>
-
-                        {/* PICKUP */}
-                        <td>
-                          {task.pickupLocation || "—"}
-                        </td>
-
-                        {/* DELIVERY */}
-                        <td>
-                          {task.deliveryLocation || "—"}
-                        </td>
-
-                        {/* WEIGHT */}
-                        <td>
-                          {task.packageWeightKg ?? "—"} kg
-                        </td>
-
-                        {/* STATUS */}
-                        <td>
-                          <span
-                            className={`status-badge status-${String(
-                              task.status || ""
-                            ).toLowerCase()}`}
-                          >
-                            {task.status || "UNKNOWN"}
-                          </span>
-                        </td>
-
-                        {/* ACTION */}
-                        <td>
-
-                          {/* PICK UP */}
-                          {task.status === "PENDING" && (
-                            <button
-                              type="button"
-                              className="small-button"
-                              disabled={
-                                updatingTask === task.id
-                              }
-                              onClick={() =>
-                                updateStatus(
-                                  task.id,
-                                  "PICKED_UP"
-                                )
-                              }
-                            >
-                              {updatingTask === task.id
-                                ? "Updating..."
-                                : "Pick Up"}
-                            </button>
-                          )}
-
-                          {/* ALSO SUPPORT ASSIGNED
-                              if your backend returns ASSIGNED */}
-                          {task.status === "ASSIGNED" && (
-                            <button
-                              type="button"
-                              className="small-button"
-                              disabled={
-                                updatingTask === task.id
-                              }
-                              onClick={() =>
-                                updateStatus(
-                                  task.id,
-                                  "PICKED_UP"
-                                )
-                              }
-                            >
-                              {updatingTask === task.id
-                                ? "Updating..."
-                                : "Pick Up"}
-                            </button>
-                          )}
-
-                          {/* COMPLETE */}
-                          {task.status === "PICKED_UP" && (
-                            <button
-                              type="button"
-                              className="small-button"
-                              disabled={
-                                updatingTask === task.id
-                              }
-                              onClick={() =>
-                                updateStatus(
-                                  task.id,
-                                  "COMPLETED"
-                                )
-                              }
-                            >
-                              {updatingTask === task.id
-                                ? "Updating..."
-                                : "Complete"}
-                            </button>
-                          )}
-
-                          {/* COMPLETED */}
-                          {task.status === "COMPLETED" && (
-                            <span className="completed-text">
-                              Delivered
-                            </span>
-                          )}
-
-                          {/* CANCELLED */}
-                          {task.status === "CANCELLED" && (
-                            <span className="completed-text">
-                              Cancelled
-                            </span>
-                          )}
-
-                          {/* OPEN */}
-                          {task.status === "OPEN" && (
-                            <span className="action-muted">
-                              Waiting for assignment
-                            </span>
-                          )}
-
-                        </td>
-
-                      </tr>
-
-                    ))}
-
-                  </tbody>
-
-                </table>
-
-              </div>
-
-            </div>
-          )}
-
-        </>
-      )}
+      </div>
 
     </section>
   );
