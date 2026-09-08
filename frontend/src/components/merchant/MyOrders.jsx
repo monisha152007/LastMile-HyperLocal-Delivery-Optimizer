@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import merchantService from "../../services/merchantService";
 import EmptyState from "../common/EmptyState";
+import "./MyOrders.css";
 
 function MyOrders() {
   const [orders, setOrders] = useState([]);
