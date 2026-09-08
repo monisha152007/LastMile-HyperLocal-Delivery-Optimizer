@@ -254,6 +254,4 @@ function AuditPage() {
     </section>
   );
 }
-
-
 export default App;
