@@ -2,27 +2,21 @@ import React, { useEffect, useState } from "react";
 import merchantService from "../../services/merchantService";
 import EmptyState from "../common/EmptyState";
 import "./MyOrders.css";
-
 function MyOrders() {
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-
   useEffect(() => {
     loadOrders();
   }, []);
-
   const loadOrders = async () => {
     try {
       setLoading(true);
       setError("");
-
       const data = await merchantService.getMyTasks();
-
       const list = Array.isArray(data)
         ? data
         : data?.content || [];
-
       setOrders(list);
     } catch (err) {
       console.error("Failed to load orders:", err);
