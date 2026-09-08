@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
 import merchantService from "../../services/merchantService";
 import taskService from "../../services/taskService";
-import "./CreateTask.css";
 
 function CreateTask() {
   const [stores, setStores] = useState([]);
@@ -61,9 +60,6 @@ function CreateTask() {
       ...prev,
       [name]: value,
     }));
-
-    setError("");
-    setSuccess("");
   };
 
   const handleSubmit = async (event) => {
@@ -122,9 +118,9 @@ function CreateTask() {
 
   if (loading) {
     return (
-      <section className="create-task-page">
-        <div className="create-task-loading">
-          <div className="create-task-spinner"></div>
+      <section className="page-section">
+        <div className="loading-state">
+          <div className="spinner"></div>
           <p>Preparing Logistics Terminal...</p>
         </div>
       </section>
@@ -132,236 +128,135 @@ function CreateTask() {
   }
 
   return (
-    <section className="create-task-page">
-      <div className="create-task-container">
+    <section className="page-section">
+      <div className="page-header">
+        <div>
+          <p className="eyebrow">MERCHANT OPERATIONS</p>
 
-        {/* Page Header */}
-        <div className="create-task-header">
-          <div>
-            <p className="create-task-eyebrow">
-              MERCHANT OPERATIONS
-            </p>
+          <h1>Create Delivery Task</h1>
 
-            <h1>New Delivery Deployment</h1>
-
-            <p className="create-task-subtitle">
-              Create and dispatch a new delivery request from your store.
-            </p>
-          </div>
-
-          <div className="deployment-badge">
-            <span className="status-dot"></span>
-            LOGISTICS READY
-          </div>
+          <p className="page-description">
+            Create a new delivery request for your store.
+          </p>
         </div>
+      </div>
 
-        {/* Main Card */}
-        <div className="create-task-card">
+      <div className="form-card">
+        <form onSubmit={handleSubmit}>
+          <div className="form-group">
+            <label htmlFor="parcelName">
+              Parcel Name
+            </label>
 
-          <div className="create-task-card-header">
-            <div className="card-icon">
-              +
-            </div>
-
-            <div>
-              <h2>Delivery Details</h2>
-              <p>
-                Enter the shipment information below to create a new mission.
-              </p>
-            </div>
+            <input
+              id="parcelName"
+              name="parcelName"
+              type="text"
+              placeholder="e.g., Artisanal Bread Batch A"
+              value={form.parcelName}
+              onChange={handleChange}
+              required
+            />
           </div>
 
-          <form onSubmit={handleSubmit}>
+          <div className="form-group">
+            <label htmlFor="pickupLocation">
+              Pickup Location
+            </label>
 
-            <div className="form-grid">
+            <input
+              id="pickupLocation"
+              name="pickupLocation"
+              type="text"
+              placeholder="Full pickup coordinates"
+              value={form.pickupLocation}
+              onChange={handleChange}
+            />
+          </div>
 
-              {/* Parcel Name */}
-              <div className="task-field full-width">
-                <label htmlFor="parcelName">
-                  Parcel Name
-                  <span>*</span>
-                </label>
+          <div className="form-group">
+            <label htmlFor="deliveryLocation">
+              Delivery Location
+            </label>
 
-                <input
-                  id="parcelName"
-                  name="parcelName"
-                  type="text"
-                  placeholder="e.g., Artisanal Bread"
-                  value={form.parcelName}
-                  onChange={handleChange}
-                  required
-                />
+            <input
+              id="deliveryLocation"
+              name="deliveryLocation"
+              type="text"
+              placeholder="Full drop-off coordinates"
+              value={form.deliveryLocation}
+              onChange={handleChange}
+              required
+            />
+          </div>
 
-                <small>
-                  Give the shipment a recognizable name.
-                </small>
-              </div>
+          <div className="form-group">
+            <label htmlFor="packageWeightKg">
+              Package Weight (kg)
+            </label>
 
-              {/* Pickup Location */}
-              <div className="task-field">
-                <label htmlFor="pickupLocation">
-                  Pickup Location
-                </label>
+            <input
+              id="packageWeightKg"
+              name="packageWeightKg"
+              type="number"
+              min="0"
+              step="0.01"
+              placeholder="e.g. 2.5"
+              value={form.packageWeightKg}
+              onChange={handleChange}
+            />
+          </div>
 
-                <input
-                  id="pickupLocation"
-                  name="pickupLocation"
-                  type="text"
-                  placeholder="Full pickup coordinates"
-                  value={form.pickupLocation}
-                  onChange={handleChange}
-                />
-              </div>
+          <div className="form-group">
+            <label htmlFor="storeId">
+              Store
+            </label>
 
-              {/* Delivery Location */}
-              <div className="task-field">
-                <label htmlFor="deliveryLocation">
-                  Delivery Location
-                  <span>*</span>
-                </label>
+            <select
+              id="storeId"
+              name="storeId"
+              value={form.storeId}
+              onChange={handleChange}
+            >
+              <option value="">
+                Select Store
+              </option>
 
-                <input
-                  id="deliveryLocation"
-                  name="deliveryLocation"
-                  type="text"
-                  placeholder="Full drop-off coordinates"
-                  value={form.deliveryLocation}
-                  onChange={handleChange}
-                  required
-                />
-              </div>
-
-              {/* Package Weight */}
-              <div className="task-field">
-                <label htmlFor="packageWeightKg">
-                  Package Weight
-                </label>
-
-                <div className="input-with-unit">
-                  <input
-                    id="packageWeightKg"
-                    name="packageWeightKg"
-                    type="number"
-                    min="0"
-                    step="0.01"
-                    placeholder="e.g. 2.5"
-                    value={form.packageWeightKg}
-                    onChange={handleChange}
-                  />
-
-                  <span>KG</span>
-                </div>
-              </div>
-
-              {/* Store */}
-              <div className="task-field">
-                <label htmlFor="storeId">
-                  Origin Outlet
-                </label>
-
-                <select
-                  id="storeId"
-                  name="storeId"
-                  value={form.storeId}
-                  onChange={handleChange}
+              {stores.map((store) => (
+                <option
+                  key={store.id}
+                  value={store.id}
                 >
-                  <option value="">
-                    Select Store
-                  </option>
-
-                  {stores.map((store) => (
-                    <option
-                      key={store.id}
-                      value={store.id}
-                    >
-                      {store.name ||
-                        store.storeName ||
-                        `Store ${store.id}`}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-            </div>
-
-            {/* Error */}
-            {error && (
-              <div className="task-message error-message">
-                <strong>!</strong>
-                <span>{String(error)}</span>
-              </div>
-            )}
-
-            {/* Success */}
-            {success && (
-              <div className="task-message success-message">
-                <strong>✓</strong>
-                <span>{success}</span>
-              </div>
-            )}
-
-            {/* Footer */}
-            <div className="create-task-footer">
-
-              <div className="required-note">
-                <span>*</span>
-                Required information
-              </div>
-
-              <button
-                type="submit"
-                className="create-delivery-button"
-                disabled={submitting}
-              >
-                {submitting ? (
-                  <>
-                    <span className="button-spinner"></span>
-                    Creating Delivery...
-                  </>
-                ) : (
-                  <>
-                    Create New Delivery
-                    <span className="button-arrow">→</span>
-                  </>
-                )}
-              </button>
-
-            </div>
-
-          </form>
-        </div>
-
-        {/* Bottom information */}
-        <div className="deployment-info">
-          <div className="info-item">
-            <span className="info-number">01</span>
-            <div>
-              <strong>Enter Details</strong>
-              <p>Provide accurate shipment information.</p>
-            </div>
+                  {store.name ||
+                    store.storeName ||
+                    `Store ${store.id}`}
+                </option>
+              ))}
+            </select>
           </div>
 
-          <div className="info-line"></div>
-
-          <div className="info-item">
-            <span className="info-number">02</span>
-            <div>
-              <strong>Create Mission</strong>
-              <p>Your delivery enters the dispatch queue.</p>
+          {error && (
+            <div className="error-panel">
+              {String(error)}
             </div>
-          </div>
+          )}
 
-          <div className="info-line"></div>
-
-          <div className="info-item">
-            <span className="info-number">03</span>
-            <div>
-              <strong>Track Delivery</strong>
-              <p>Monitor progress from your orders.</p>
+          {success && (
+            <div className="success-panel">
+              {success}
             </div>
-          </div>
-        </div>
+          )}
 
+          <button
+            type="submit"
+            className="primary-button"
+            disabled={submitting}
+          >
+            {submitting
+              ? "Creating Delivery..."
+              : "Create New Delivery"}
+          </button>
+        </form>
       </div>
     </section>
   );
