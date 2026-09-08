@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import merchantService from "../../services/merchantService";
 import taskService from "../../services/taskService";
+import "./CreateTask.css";
 
 function CreateTask() {
   const [stores, setStores] = useState([]);

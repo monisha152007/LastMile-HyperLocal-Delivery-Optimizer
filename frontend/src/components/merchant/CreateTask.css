@@ -1,355 +1,249 @@
-.create-task-page {
-  min-height: calc(100vh - 72px);
+/* ================================
+   CREATE DELIVERY PAGE
+   ================================ */
+
+.page-section {
+  min-height: calc(100vh - 70px);
+  padding: 45px 60px 60px;
   background: #f4f7fb;
-  padding: 48px 30px 60px;
+  box-sizing: border-box;
 }
 
-.create-task-container {
-  width: 100%;
-  max-width: 1050px;
-  margin: 0 auto;
+/* ================================
+   PAGE HEADER
+   ================================ */
+
+.page-header {
+  max-width: 900px;
+  margin: 0 auto 28px;
 }
 
-.create-task-header {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 30px;
-  margin-bottom: 30px;
-}
-
-.create-task-eyebrow {
-  margin: 0 0 9px;
-  color: #1d6ff2;
-  font-size: 12px;
+.eyebrow {
+  margin: 0 0 8px;
+  color: #1769e0;
+  font-size: 11px;
   font-weight: 800;
   letter-spacing: 2px;
 }
 
-.create-task-header h1 {
-  margin: 0;
-  color: #0b1b35;
-  font-size: 34px;
-  font-weight: 800;
-  letter-spacing: -0.8px;
-}
-
-.create-task-subtitle {
-  margin: 9px 0 0;
-  color: #6b7a90;
-  font-size: 15px;
-}
-
-.deployment-badge {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  padding: 11px 16px;
-  border: 1px solid #d9e2ef;
-  border-radius: 8px;
-  background: #ffffff;
-  color: #52647d;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 1px;
-  white-space: nowrap;
-}
-
-.status-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #18b979;
-  box-shadow: 0 0 0 4px #e5f8f0;
-}
-
-/* Main card */
-
-.create-task-card {
-  background: #ffffff;
-  border: 1px solid #e1e8f1;
-  border-radius: 14px;
-  box-shadow: 0 8px 28px rgba(18, 43, 77, 0.06);
-  overflow: hidden;
-}
-
-.create-task-card-header {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  padding: 24px 30px;
-  border-bottom: 1px solid #e8edf4;
-}
-
-.card-icon {
-  width: 42px;
-  height: 42px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 9px;
-  background: #edf4ff;
-  color: #1769e0;
-  font-size: 26px;
-  font-weight: 400;
-}
-
-.create-task-card-header h2 {
+.page-header h1 {
   margin: 0;
   color: #10213d;
-  font-size: 18px;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
 }
 
-.create-task-card-header p {
-  margin: 4px 0 0;
-  color: #8290a3;
-  font-size: 13px;
+.page-description {
+  margin: 8px 0 0;
+  color: #718096;
+  font-size: 14px;
 }
 
-/* Form */
+/* ================================
+   FORM CARD
+   ================================ */
 
-.create-task-card form {
-  padding: 30px;
+.form-card {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 32px;
+  box-sizing: border-box;
+
+  background: #ffffff;
+  border: 1px solid #e1e7ef;
+  border-radius: 12px;
+
+  box-shadow: 0 8px 25px rgba(20, 40, 70, 0.06);
 }
 
-.form-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px 22px;
+/* ================================
+   FORM
+   ================================ */
+
+.form-card form {
+  width: 100%;
 }
 
-.task-field {
-  display: flex;
-  flex-direction: column;
+.form-group {
+  margin-bottom: 22px;
 }
 
-.task-field.full-width {
-  grid-column: 1 / -1;
-}
-
-.task-field label {
+.form-group label {
+  display: block;
   margin-bottom: 8px;
+
   color: #263850;
   font-size: 13px;
   font-weight: 700;
 }
 
-.task-field label span {
-  margin-left: 3px;
-  color: #e14b4b;
-}
+/* ================================
+   INPUTS
+   ================================ */
 
-.task-field input,
-.task-field select {
+.form-group input,
+.form-group select {
   width: 100%;
   height: 46px;
   box-sizing: border-box;
+
   padding: 0 14px;
+
   border: 1px solid #d6dfeb;
   border-radius: 7px;
-  outline: none;
+
   background: #ffffff;
   color: #172943;
+
   font-family: inherit;
   font-size: 14px;
-  transition: border-color 0.2s, box-shadow 0.2s;
+
+  outline: none;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
 }
 
-.task-field input::placeholder {
-  color: #a2adbc;
+.form-group input::placeholder {
+  color: #a0aaba;
 }
 
-.task-field input:focus,
-.task-field select:focus {
-  border-color: #3d82ef;
-  box-shadow: 0 0 0 3px rgba(61, 130, 239, 0.1);
+.form-group input:hover,
+.form-group select:hover {
+  border-color: #b8c6d8;
 }
 
-.task-field small {
-  margin-top: 6px;
-  color: #8c99aa;
-  font-size: 11px;
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #397ff0;
+  box-shadow: 0 0 0 3px rgba(57, 127, 240, 0.1);
 }
 
-.input-with-unit {
-  position: relative;
+/* Number input */
+
+.form-group input[type="number"] {
+  appearance: textfield;
 }
 
-.input-with-unit input {
-  padding-right: 52px;
+.form-group input[type="number"]::-webkit-inner-spin-button,
+.form-group input[type="number"]::-webkit-outer-spin-button {
+  opacity: 1;
 }
 
-.input-with-unit span {
-  position: absolute;
-  top: 50%;
-  right: 14px;
-  transform: translateY(-50%);
-  color: #8190a5;
-  font-size: 11px;
-  font-weight: 800;
+/* Select */
+
+.form-group select {
+  cursor: pointer;
 }
 
-/* Messages */
+/* ================================
+   ERROR MESSAGE
+   ================================ */
 
-.task-message {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: 24px;
+.error-panel {
+  margin: 8px 0 18px;
   padding: 13px 15px;
+
+  border: 1px solid #f1cccc;
   border-radius: 7px;
-  font-size: 13px;
-}
 
-.error-message {
-  border: 1px solid #f0cccc;
   background: #fff5f5;
-  color: #bd4141;
+  color: #c44242;
+
+  font-size: 13px;
+  line-height: 1.5;
 }
 
-.success-message {
+/* ================================
+   SUCCESS MESSAGE
+   ================================ */
+
+.success-panel {
+  margin: 8px 0 18px;
+  padding: 13px 15px;
+
   border: 1px solid #c8eadb;
+  border-radius: 7px;
+
   background: #f1fbf6;
   color: #168356;
+
+  font-size: 13px;
+  line-height: 1.5;
 }
 
-.task-message strong {
-  width: 20px;
-  height: 20px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  font-size: 11px;
-}
+/* ================================
+   BUTTON
+   ================================ */
 
-/* Footer */
+.primary-button {
+  width: 100%;
+  height: 48px;
 
-.create-task-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  margin-top: 30px;
-  padding-top: 24px;
-  border-top: 1px solid #e8edf4;
-}
+  margin-top: 5px;
 
-.required-note {
-  color: #8b97a8;
-  font-size: 12px;
-}
-
-.required-note span {
-  color: #e14b4b;
-  margin-right: 4px;
-}
-
-.create-delivery-button {
-  min-width: 210px;
-  height: 46px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  padding: 0 20px;
   border: none;
   border-radius: 7px;
+
   background: #0d1d36;
   color: #ffffff;
+
   font-family: inherit;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
+
   cursor: pointer;
-  transition: transform 0.15s, background 0.2s;
+
+  transition:
+    background 0.2s ease,
+    transform 0.15s ease,
+    box-shadow 0.2s ease;
 }
 
-.create-delivery-button:hover:not(:disabled) {
+.primary-button:hover:not(:disabled) {
   background: #18345b;
   transform: translateY(-1px);
+  box-shadow: 0 5px 14px rgba(13, 29, 54, 0.15);
 }
 
-.create-delivery-button:disabled {
-  cursor: not-allowed;
+.primary-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.primary-button:disabled {
   opacity: 0.65;
+  cursor: not-allowed;
 }
 
-.button-arrow {
-  font-size: 18px;
-}
+/* ================================
+   LOADING STATE
+   ================================ */
 
-.button-spinner {
-  width: 13px;
-  height: 13px;
-  border: 2px solid rgba(255, 255, 255, 0.4);
-  border-top-color: #ffffff;
-  border-radius: 50%;
-  animation: createTaskSpin 0.7s linear infinite;
-}
-
-/* Bottom process section */
-
-.deployment-info {
-  display: flex;
-  align-items: center;
-  margin-top: 22px;
-  padding: 22px 26px;
-  border: 1px solid #e1e8f1;
-  border-radius: 12px;
-  background: #ffffff;
-}
-
-.info-item {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.info-number {
-  color: #1c70ed;
-  font-size: 11px;
-  font-weight: 900;
-}
-
-.info-item strong {
-  display: block;
-  color: #33445c;
-  font-size: 12px;
-}
-
-.info-item p {
-  margin: 3px 0 0;
-  color: #919dac;
-  font-size: 10px;
-}
-
-.info-line {
-  width: 1px;
-  height: 30px;
-  margin: 0 22px;
-  background: #e1e7ef;
-}
-
-/* Loading */
-
-.create-task-loading {
+.loading-state {
   min-height: 500px;
+
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  color: #6c7b90;
-  font-size: 13px;
+
+  color: #6e7d91;
+  font-size: 14px;
 }
 
-.create-task-spinner {
-  width: 28px;
-  height: 28px;
+.spinner {
+  width: 30px;
+  height: 30px;
+
   margin-bottom: 15px;
+
   border: 3px solid #dce5f0;
   border-top-color: #1769e0;
   border-radius: 50%;
+
   animation: createTaskSpin 0.8s linear infinite;
 }
 
@@ -359,56 +253,40 @@
   }
 }
 
-/* Responsive */
+/* ================================
+   RESPONSIVE
+   ================================ */
 
-@media (max-width: 750px) {
-  .create-task-page {
-    padding: 30px 18px 40px;
+@media (max-width: 768px) {
+  .page-section {
+    padding: 30px 20px 40px;
   }
 
-  .create-task-header {
-    align-items: flex-start;
-    flex-direction: column;
+  .page-header h1 {
+    font-size: 27px;
   }
 
-  .create-task-header h1 {
-    font-size: 28px;
+  .form-card {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-section {
+    padding: 25px 15px 35px;
   }
 
-  .form-grid {
-    grid-template-columns: 1fr;
+  .form-card {
+    padding: 20px;
+    border-radius: 9px;
   }
 
-  .task-field.full-width {
-    grid-column: auto;
+  .page-header h1 {
+    font-size: 24px;
   }
 
-  .create-task-card form {
-    padding: 22px;
-  }
-
-  .create-task-card-header {
-    padding: 20px 22px;
-  }
-
-  .create-task-footer {
-    align-items: stretch;
-    flex-direction: column;
-  }
-
-  .create-delivery-button {
-    width: 100%;
-  }
-
-  .deployment-info {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 18px;
-  }
-
-  .info-line {
-    width: 100%;
-    height: 1px;
-    margin: 0;
+  .form-group input,
+  .form-group select {
+    height: 44px;
   }
 }
