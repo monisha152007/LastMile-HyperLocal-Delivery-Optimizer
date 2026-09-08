@@ -162,10 +162,6 @@ function HomePage() {
     />
   );
 }
-
-
-
-
 function MerchantHome() {
   return (
     <section className="page-section">
