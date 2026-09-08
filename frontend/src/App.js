@@ -97,9 +97,6 @@ function App() {
 }
 
 
-/* =====================================
-   HOME ROUTING BASED ON USER ROLE
-===================================== */
 
 function HomePage() {
   let user = null;
@@ -167,9 +164,7 @@ function HomePage() {
 }
 
 
-/* =====================================
-   MERCHANT HOME
-===================================== */
+
 
 function MerchantHome() {
   return (
@@ -226,9 +221,6 @@ function MerchantHome() {
 }
 
 
-/* =====================================
-   ADMIN AUDIT
-===================================== */
 
 function AuditPage() {
   return (
