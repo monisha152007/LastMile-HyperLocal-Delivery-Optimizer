@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import merchantService from "../../services/merchantService";
+import "./MerchantDashboard.css";
 
 function MerchantDashboard() {
   const [stores, setStores] = useState([]);
