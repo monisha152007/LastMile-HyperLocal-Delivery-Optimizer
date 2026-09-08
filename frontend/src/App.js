@@ -219,9 +219,6 @@ function MerchantHome() {
     </section>
   );
 }
-
-
-
 function AuditPage() {
   return (
     <section className="page-section">
