@@ -25,31 +25,22 @@ function App() {
       <Navbar />
 
       <Routes>
-
-        {/* LOGIN */}
         <Route
           path="/login"
           element={<Login />}
         />
 
-        {/* HOME */}
         <Route
           path="/"
           element={<HomePage />}
         />
 
-        {/* =========================
-            DISPATCH MANAGER
-        ========================= */}
 
         <Route
           path="/tasks"
           element={<TaskList />}
         />
 
-        {/* =========================
-            ADMIN
-        ========================= */}
 
         <Route
           path="/admin/users"
@@ -61,9 +52,7 @@ function App() {
           element={<AuditPage />}
         />
 
-        {/* =========================
-            MERCHANT PARTNER
-        ========================= */}
+     
 
         <Route
           path="/merchant"
@@ -80,9 +69,7 @@ function App() {
           element={<CreateTask />}
         />
 
-        {/* =========================
-            COURIER
-        ========================= */}
+        
 
         <Route
           path="/courier"
@@ -94,7 +81,6 @@ function App() {
           element={<CourierDashboard />}
         />
 
-        {/* UNKNOWN PAGE */}
         <Route
           path="*"
           element={
