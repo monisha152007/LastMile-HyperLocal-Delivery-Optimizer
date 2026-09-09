@@ -95,6 +95,28 @@ function UserManagement() {
 
     setRegisterError("");
     setRegisterSuccess("");
+
+    if (!form.username.trim()) {
+      setRegisterError("Username is required.");
+      return;
+    }
+
+    if (!form.email.trim()) {
+      setRegisterError("Email is required.");
+      return;
+    }
+
+    if (!form.password) {
+      setRegisterError("Password is required.");
+      return;
+    }
+
+    if (form.password.length < 8) {
+      setRegisterError(
+        "Password must contain at least 8 characters."
+      );
+      return;
+    }
 if (
   form.password.length < 8 ||
   !/[A-Za-z]/.test(form.password) ||
@@ -106,28 +128,6 @@ if (
   );
   return;
 }
-    }
-
-    if (!/[A-Za-z]/.test(form.password)) {
-      setRegisterError(
-        "Password must contain at least one alphabet."
-      );
-      return;
-    }
-
-    if (!/[0-9]/.test(form.password)) {
-      setRegisterError(
-        "Password must contain at least one number."
-      );
-      return;
-    }
-
-    if (!/[^A-Za-z0-9]/.test(form.password)) {
-      setRegisterError(
-        "Password must contain at least one symbol."
-      );
-      return;
-    }
 
     if (form.password !== form.confirmPassword) {
       setRegisterError("Passwords do not match.");
