@@ -213,6 +213,9 @@ function Register() {
               <option value="FIELD_COURIER">
                 Field Courier
               </option>
+              <option value="DISPATCH_MANAGER">
+                Dispatch Manager
+              </option>
             </select>
           </div>
 
