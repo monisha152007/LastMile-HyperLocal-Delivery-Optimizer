@@ -1,25 +1,12 @@
 import React, { useEffect, useState } from "react";
 
 import adminService from "../../services/adminService";
-import authService from "../../services/authService";
 import EmptyState from "../common/EmptyState";
 
 function UserManagement() {
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-
-  const [form, setForm] = useState({
-    username: "",
-    email: "",
-    password: "",
-    confirmPassword: "",
-    role: "FIELD_COURIER",
-  });
-
-  const [registering, setRegistering] = useState(false);
-  const [registerError, setRegisterError] = useState("");
-  const [registerSuccess, setRegisterSuccess] = useState("");
 
   useEffect(() => {
     loadUsers();
@@ -81,94 +68,6 @@ function UserManagement() {
     }
   };
 
-  const handleFormChange = (event) => {
-    const { name, value } = event.target;
-
-    setForm((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
-  };
-
-  const handleRegister = async (event) => {
-    event.preventDefault();
-
-    setRegisterError("");
-    setRegisterSuccess("");
-
-    if (!form.username.trim()) {
-      setRegisterError("Username is required.");
-      return;
-    }
-
-    if (!form.email.trim()) {
-      setRegisterError("Email is required.");
-      return;
-    }
-
-    if (!form.password) {
-      setRegisterError("Password is required.");
-      return;
-    }
-
-    if (form.password.length < 8) {
-      setRegisterError(
-        "Password must contain at least 8 characters."
-      );
-      return;
-    }
-if (
-  form.password.length < 8 ||
-  !/[A-Za-z]/.test(form.password) ||
-  !/[0-9]/.test(form.password) ||
-  !/[^A-Za-z0-9]/.test(form.password)
-) {
-  setRegisterError(
-    "Password must contain at least 8 characters, one alphabet, one number, and one symbol."
-  );
-  return;
-}
-
-    if (form.password !== form.confirmPassword) {
-      setRegisterError("Passwords do not match.");
-      return;
-    }
-
-    try {
-      setRegistering(true);
-
-      await authService.register({
-        username: form.username.trim(),
-        password: form.password,
-        email: form.email.trim(),
-        role: form.role,
-      });
-
-      setRegisterSuccess(
-        `${form.role} registered successfully.`
-      );
-
-      setForm({
-        username: "",
-        email: "",
-        password: "",
-        confirmPassword: "",
-        role: "FIELD_COURIER",
-      });
-
-      await loadUsers();
-    } catch (err) {
-      setRegisterError(
-        err.response?.data?.message ||
-          err.response?.data ||
-          err.message ||
-          "Unable to register user."
-      );
-    } finally {
-      setRegistering(false);
-    }
-  };
-
   return (
     <section className="page-section">
       <div className="page-header">
@@ -181,132 +80,6 @@ if (
             Manage platform personnel and access privileges.
           </p>
         </div>
-      </div>
-
-      <div className="form-card">
-        <div className="form-card-header">
-          <p className="eyebrow">PERSONNEL REGISTRATION</p>
-
-          <h2>Create New User</h2>
-
-          <p className="page-description">
-            Register a new courier, dispatch manager, or merchant
-            partner.
-          </p>
-        </div>
-
-        {registerError && (
-          <div className="error-panel">
-            {String(registerError)}
-          </div>
-        )}
-
-        {registerSuccess && (
-          <div className="success-panel">
-            {String(registerSuccess)}
-          </div>
-        )}
-
-        <form onSubmit={handleRegister}>
-          <div className="form-group">
-            <label htmlFor="username">
-              Username
-            </label>
-
-            <input
-              id="username"
-              name="username"
-              type="text"
-              placeholder="Enter username"
-              value={form.username}
-              onChange={handleFormChange}
-              required
-            />
-          </div>
-
-          <div className="form-group">
-            <label htmlFor="email">
-              Email
-            </label>
-
-            <input
-              id="email"
-              name="email"
-              type="email"
-              placeholder="Enter email address"
-              value={form.email}
-              onChange={handleFormChange}
-              required
-            />
-          </div>
-
-          <div className="form-group">
-            <label htmlFor="password">
-              Password
-            </label>
-
-            <input
-              id="password"
-              name="password"
-              type="password"
-              placeholder="Minimum 8 characters"
-              value={form.password}
-              onChange={handleFormChange}
-              required
-            />
-          </div>
-
-          <div className="form-group">
-            <label htmlFor="confirmPassword">
-              Confirm Password
-            </label>
-
-            <input
-              id="confirmPassword"
-              name="confirmPassword"
-              type="password"
-              placeholder="Re-enter password"
-              value={form.confirmPassword}
-              onChange={handleFormChange}
-              required
-            />
-          </div>
-
-          <div className="form-group">
-            <label htmlFor="role">
-              User Role
-            </label>
-
-            <select
-              id="role"
-              name="role"
-              value={form.role}
-              onChange={handleFormChange}
-            >
-              <option value="FIELD_COURIER">
-                Field Courier
-              </option>
-
-              <option value="DISPATCH_MANAGER">
-                Dispatch Manager
-              </option>
-
-              <option value="MERCHANT_PARTNER">
-                Merchant Partner
-              </option>
-            </select>
-          </div>
-
-          <button
-            type="submit"
-            className="primary-button"
-            disabled={registering}
-          >
-            {registering
-              ? "Registering User..."
-              : "Create New User"}
-          </button>
-        </form>
       </div>
 
       {loading ? (
