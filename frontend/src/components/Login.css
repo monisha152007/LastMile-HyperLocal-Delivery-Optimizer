@@ -307,3 +307,19 @@
     font-size: 28px;
   }
 }
+.register-link {
+  text-align: center;
+  margin-top: 22px;
+  color: #71819a;
+  font-size: 13px;
+}
+
+.register-link a {
+  color: #1769e8;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.register-link a:hover {
+  text-decoration: underline;
+}

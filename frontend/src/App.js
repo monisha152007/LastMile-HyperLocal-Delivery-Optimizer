@@ -7,7 +7,7 @@ import {
 
 import Navbar from "./components/layout/Navbar";
 import Login from "./components/Login";
-
+import Register from "./components/Register";
 import TaskList from "./components/tasks/TaskList";
 
 import UserManagement from "./components/admin/UserManagement";
@@ -29,6 +29,7 @@ function App() {
           path="/login"
           element={<Login />}
         />
+        <Route path="/register" element={<Register />} />
 
         <Route
           path="/"
