@@ -3,10 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
 
 import authService from "../services/authService";
-import {
-  loginSuccess,
-  loginFailure
-} from "../store/slices/authSlice";
+import { loginSuccess, loginFailure } from "../store/slices/authSlice";
 
 import "./Login.css";
 
@@ -26,9 +23,7 @@ function Login() {
     setError("");
 
     if (!username.trim() || !password.trim()) {
-      setError(
-        "Please enter your username and password."
-      );
+      setError("Please enter your username and password.");
       return;
     }
 
@@ -43,26 +38,16 @@ function Login() {
       console.log("LOGIN RESPONSE:", data);
 
       if (!data || !data.token) {
-        throw new Error(
-          "No token received from server."
-        );
+        throw new Error("No token received from server.");
       }
 
       const user = {
-        username:
-          data.username || username.trim(),
+        username: data.username || username.trim(),
         role: data.role,
       };
 
-      localStorage.setItem(
-        "token",
-        data.token
-      );
-
-      localStorage.setItem(
-        "user",
-        JSON.stringify(user)
-      );
+      localStorage.setItem("token", data.token);
+      localStorage.setItem("user", JSON.stringify(user));
 
       dispatch(
         loginSuccess({
@@ -73,69 +58,44 @@ function Login() {
 
       if (user.role === "PLATFORM_ADMIN") {
         navigate("/");
-      } else if (
-        user.role === "DISPATCH_MANAGER"
-      ) {
+      } else if (user.role === "DISPATCH_MANAGER") {
         navigate("/");
-      } else if (
-        user.role === "MERCHANT_PARTNER"
-      ) {
+      } else if (user.role === "MERCHANT_PARTNER") {
         navigate("/merchant");
-      } else if (
-        user.role === "FIELD_COURIER"
-      ) {
+      } else if (user.role === "FIELD_COURIER") {
         navigate("/courier");
       } else {
         navigate("/");
       }
-
     } catch (err) {
-      console.error(
-        "LOGIN ERROR:",
-        err
-      );
+      console.error("LOGIN ERROR:", err);
 
-      const status =
-        err?.response?.status;
-
-      /*
-       * Handle all authentication/
-       * authorization failures with
-       * one clean message.
-       *
-       * Do NOT display the backend
-       * response body.
-       */
-      if (
-        status >= 400 &&
-        status < 500
-      ) {
+      if (err.response?.status === 403) {
         const message =
-          "Invalid username or password.";
+          "Your access has been revoked by the administrator.";
 
         setError(message);
+        dispatch(loginFailure(message));
+      } else if (err.response?.status === 401) {
+        const message =
+          "Login is invalid. Please check your credentials.";
 
-        dispatch(
-          loginFailure(message)
-        );
-
+        setError(message);
+        dispatch(loginFailure(message));
       } else {
-
-        /*
-         * Only use the server message for
-         * non-authentication errors.
-         */
+        const serverMessage =
+          typeof err.response?.data === "string"
+            ? err.response.data
+            : err.response?.data?.message;
 
         const message =
+          serverMessage ||
+          err.message ||
           "Unable to connect to the login server.";
 
         setError(message);
-
-        dispatch(
-          loginFailure(message)
-        );
+        dispatch(loginFailure(message));
       }
-
     } finally {
       setLoading(false);
     }
@@ -143,46 +103,27 @@ function Login() {
 
   return (
     <main className="login-page">
-
       <div className="login-card">
-
-        <div className="login-logo">
-          LASTMILE
-        </div>
+        <div className="login-logo">LASTMILE</div>
 
         <div className="login-heading">
+          <p className="login-eyebrow">LASTMILE LOGISTICS</p>
 
-          <p className="login-eyebrow">
-            LASTMILE LOGISTICS
-          </p>
-
-          <h1>
-            Secure Login
-          </h1>
+          <h1>Secure Login</h1>
 
           <p className="login-description">
-            Sign in to access the delivery
-            management platform.
+            Sign in to access the delivery management platform.
           </p>
-
         </div>
 
         {error && (
-          <div
-            className="login-error"
-            role="alert"
-          >
+          <div className="login-error" role="alert">
             {error}
           </div>
         )}
 
-        <form
-          className="login-form"
-          onSubmit={handleSubmit}
-        >
-
+        <form className="login-form" onSubmit={handleSubmit}>
           <div className="login-field">
-
             <label htmlFor="username">
               Username
             </label>
@@ -193,17 +134,12 @@ function Login() {
               type="text"
               placeholder="e.g. dispatch_01"
               value={username}
-              onChange={(e) =>
-                setUsername(e.target.value)
-              }
+              onChange={(e) => setUsername(e.target.value)}
               autoComplete="username"
             />
-
           </div>
 
-
           <div className="login-field">
-
             <label htmlFor="password">
               Password
             </label>
@@ -214,14 +150,10 @@ function Login() {
               type="password"
               placeholder="••••••••"
               value={password}
-              onChange={(e) =>
-                setPassword(e.target.value)
-              }
+              onChange={(e) => setPassword(e.target.value)}
               autoComplete="current-password"
             />
-
           </div>
-
 
           <button
             type="submit"
@@ -232,26 +164,16 @@ function Login() {
               ? "Verifying Identity..."
               : "Login"}
           </button>
-
         </form>
 
-
         <div className="register-link">
-
-          <span>
-            Don't have an account?
-          </span>{" "}
-
+          <span>Don't have an account?</span>{" "}
           <Link to="/register">
             Register
           </Link>
-
         </div>
-
       </div>
-
     </main>
   );
 }
-
 export default Login;
