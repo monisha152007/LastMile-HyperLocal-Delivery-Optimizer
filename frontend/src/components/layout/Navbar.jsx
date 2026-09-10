@@ -46,12 +46,17 @@ function Navbar() {
           </>
         )}
 
-        {/* DISPATCH MANAGER */}
         {user?.role === "DISPATCH_MANAGER" && (
-          <Link to="/tasks">
-            Delivery Task
-          </Link>
-        )}
+  <>
+    <Link to="/">
+      Home
+    </Link>
+
+    <Link to="/tasks">
+      Delivery Task
+    </Link>
+  </>
+)}
 
         {/* MERCHANT PARTNER */}
         {user?.role === "MERCHANT_PARTNER" && (
