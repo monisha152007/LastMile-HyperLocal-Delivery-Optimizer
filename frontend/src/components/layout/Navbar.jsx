@@ -29,15 +29,7 @@ function Navbar() {
 
       <div className="navbar-links">
 
-        {/* Home
-            Hide Home only for Dispatch Manager */}
-        {user && user.role !== "DISPATCH_MANAGER" && (
-          <Link to="/">
-            Home
-          </Link>
-        )}
-
-        {/* Admin */}
+        {/* PLATFORM ADMIN */}
         {user?.role === "PLATFORM_ADMIN" && (
           <>
             <Link to="/admin">
@@ -54,14 +46,14 @@ function Navbar() {
           </>
         )}
 
-        {/* Dispatch Manager */}
+        {/* DISPATCH MANAGER */}
         {user?.role === "DISPATCH_MANAGER" && (
           <Link to="/tasks">
             Delivery Task
           </Link>
         )}
 
-        {/* Merchant */}
+        {/* MERCHANT PARTNER */}
         {user?.role === "MERCHANT_PARTNER" && (
           <>
             <Link to="/merchant">
@@ -78,7 +70,7 @@ function Navbar() {
           </>
         )}
 
-        {/* Courier */}
+        {/* FIELD COURIER */}
         {user?.role === "FIELD_COURIER" && (
           <>
             <Link to="/courier">
