@@ -13,16 +13,14 @@ function Navbar() {
 
   const handleLogout = () => {
     dispatch(logout());
-
-    localStorage.removeItem("token");
-    localStorage.removeItem("user");
-
     navigate("/login");
   };
 
   return (
-    <nav className="navbar" role="navigation">
-
+    <nav
+      className="navbar"
+      role="navigation"
+    >
       <div className="navbar-brand">
         <Link to="/">
           LASTMILE
@@ -31,15 +29,21 @@ function Navbar() {
 
       <div className="navbar-links">
 
-        {user && (
+        {/* Home
+            Hide Home only for Dispatch Manager */}
+        {user && user.role !== "DISPATCH_MANAGER" && (
           <Link to="/">
             Home
           </Link>
         )}
 
-        {/* ADMIN */}
+        {/* Admin */}
         {user?.role === "PLATFORM_ADMIN" && (
           <>
+            <Link to="/admin">
+              Home
+            </Link>
+
             <Link to="/admin/users">
               User Management
             </Link>
@@ -50,16 +54,20 @@ function Navbar() {
           </>
         )}
 
-        {/* DISPATCH MANAGER */}
+        {/* Dispatch Manager */}
         {user?.role === "DISPATCH_MANAGER" && (
           <Link to="/tasks">
             Delivery Task
           </Link>
         )}
 
-        {/* MERCHANT */}
+        {/* Merchant */}
         {user?.role === "MERCHANT_PARTNER" && (
           <>
+            <Link to="/merchant">
+              Home
+            </Link>
+
             <Link to="/merchant/orders">
               My Orders
             </Link>
@@ -70,11 +78,17 @@ function Navbar() {
           </>
         )}
 
-        {/* COURIER */}
+        {/* Courier */}
         {user?.role === "FIELD_COURIER" && (
-          <Link to="/courier/tasks">
-            My Assignments
-          </Link>
+          <>
+            <Link to="/courier">
+              Home
+            </Link>
+
+            <Link to="/courier/tasks">
+              My Assignments
+            </Link>
+          </>
         )}
 
       </div>
@@ -98,7 +112,6 @@ function Navbar() {
         )}
 
       </div>
-
     </nav>
   );
 }
