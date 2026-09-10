@@ -8,17 +8,23 @@ import {
 import Navbar from "./components/layout/Navbar";
 
 import Login from "./components/Login";
+import Register from "./components/Register";
 
 import TaskList from "./components/tasks/TaskList";
 
+import AdminDashboard from "./components/admin/AdminDashboard";
 import UserManagement from "./components/admin/UserManagement";
 import SystemAuditLog from "./components/admin/SystemAuditLog";
-import AdminDashboard from "./components/admin/AdminDashboard";
-import CreateTask from "./components/merchant/CreateTask";
+
+import MerchantDashboard from "./components/merchant/MerchantDashboard";
 import MyOrders from "./components/merchant/MyOrders";
-import ManagerDashboard from "./components/manager/ManagerDashboard";
+import CreateTask from "./components/merchant/CreateTask";
+
 import CourierHome from "./components/courier/CourierHome";
 import CourierDashboard from "./components/courier/CourierDashboard";
+
+import ManagerDashboard from "./components/manager/ManagerDashboard";
+
 
 function App() {
   return (
@@ -38,12 +44,12 @@ function App() {
 
         <Route
           path="/register"
-          element={<RegisterPage />}
+          element={<Register />}
         />
 
 
         {/* =========================
-            HOME
+            ROLE BASED HOME
            ========================= */}
 
         <Route
@@ -88,7 +94,7 @@ function App() {
 
         <Route
           path="/merchant"
-          element={<MerchantHome />}
+          element={<MerchantDashboard />}
         />
 
         <Route
@@ -138,7 +144,7 @@ function App() {
 
 
 /* =========================================
-   HOME PAGE
+   ROLE BASED HOME PAGE
    ========================================= */
 
 function HomePage() {
@@ -153,9 +159,6 @@ function HomePage() {
     localStorage.removeItem("token");
   }
 
-
-  /* No logged-in user */
-
   if (!user) {
     return (
       <Navigate
@@ -166,46 +169,25 @@ function HomePage() {
   }
 
 
-  /* PLATFORM ADMIN
-     Home should open Admin Dashboard */
-
   if (user.role === "PLATFORM_ADMIN") {
     return <AdminDashboard />;
   }
 
 
-  /* DISPATCH MANAGER */
+  if (user.role === "DISPATCH_MANAGER") {
+    return <ManagerDashboard />;
+  }
 
- if (user.role === "DISPATCH_MANAGER") {
-  return <ManagerDashboard />;
-}
-
-
-  /* MERCHANT PARTNER */
 
   if (user.role === "MERCHANT_PARTNER") {
-    return (
-      <Navigate
-        to="/merchant"
-        replace
-      />
-    );
+    return <MerchantDashboard />;
   }
 
-
-  /* FIELD COURIER */
 
   if (user.role === "FIELD_COURIER") {
-    return (
-      <Navigate
-        to="/courier"
-        replace
-      />
-    );
+    return <CourierHome />;
   }
 
-
-  /* Unknown role */
 
   return (
     <Navigate
@@ -215,100 +197,5 @@ function HomePage() {
   );
 }
 
-
-/* =========================================
-   MERCHANT HOME
-   ========================================= */
-
-function MerchantHome() {
-  return (
-    <section className="page-section">
-
-      <div className="page-header">
-
-        <div>
-
-          <p className="eyebrow">
-            MERCHANT OPERATIONS
-          </p>
-
-          <h1>
-            Merchant Business Suite
-          </h1>
-
-          <p className="page-description">
-            Strategic control and oversight for your
-            retail operations.
-          </p>
-
-        </div>
-
-      </div>
-
-
-      <div className="merchant-welcome">
-
-        <h2>
-          Welcome to LastMile
-        </h2>
-
-        <p>
-          Your hyper-local delivery hub is active.
-          Use the navigation to manage orders or
-          initiate new shipments.
-        </p>
-
-      </div>
-
-
-      <div className="merchant-outlets">
-
-        <h2>
-          Your Registered Outlets
-        </h2>
-
-        <p>
-          Use <strong>New Delivery</strong> to create
-          a shipment from one of your registered outlets.
-        </p>
-
-      </div>
-
-    </section>
-  );
-}
-
-
-/* =========================================
-   REGISTER PLACEHOLDER
-   ========================================= */
-
-function RegisterPage() {
-  return (
-    <section className="page-section">
-
-      <div className="page-header">
-
-        <div>
-
-          <p className="eyebrow">
-            LASTMILE LOGISTICS
-          </p>
-
-          <h1>
-            Register
-          </h1>
-
-          <p className="page-description">
-            Create a new LastMile account.
-          </p>
-
-        </div>
-
-      </div>
-
-    </section>
-  );
-}
 
 export default App;
