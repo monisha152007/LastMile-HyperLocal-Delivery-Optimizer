@@ -57,7 +57,7 @@ function Login() {
       );
 
       if (user.role === "PLATFORM_ADMIN") {
-        navigate("/admin/users");
+        navigate("/");
       } else if (user.role === "DISPATCH_MANAGER") {
         navigate("/");
       } else if (user.role === "MERCHANT_PARTNER") {
