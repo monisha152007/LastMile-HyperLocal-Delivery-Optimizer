@@ -70,35 +70,13 @@ function Login() {
     } catch (err) {
       console.error("LOGIN ERROR:", err);
 
-     if (
-  err.response?.status === 401 ||
-  err.response?.status === 403
-) {
-  const message = "Invalid username or password";
+      if (err.response?.status === 403) {
+        const message =
+          "Your access has been revoked by the administrator.";
 
-  setError(message);
-
-  dispatch(
-    loginFailure(message)
-  );
-} else {
-  const serverMessage =
-    typeof err.response?.data === "string"
-      ? err.response.data
-      : err.response?.data?.message;
-
-  const message =
-    serverMessage ||
-    err.message ||
-    "Unable to connect to the login server.";
-
-  setError(message);
-
-  dispatch(
-    loginFailure(message)
-  );
-} 
-else if (err.response?.status === 401) {
+        setError(message);
+        dispatch(loginFailure(message));
+      } else if (err.response?.status === 401) {
         const message =
           "Login is invalid. Please check your credentials.";
 
