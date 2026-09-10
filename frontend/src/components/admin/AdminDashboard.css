@@ -1,0 +1,489 @@
+/* =========================================
+   ADMIN DASHBOARD
+   Only affects AdminDashboard.jsx
+   ========================================= */
+
+.admin-dashboard-page {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+
+  padding: 48px 32px 60px;
+
+  box-sizing: border-box;
+}
+
+
+/* =========================================
+   HEADER
+   ========================================= */
+
+.admin-dashboard-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+
+  margin-bottom: 30px;
+}
+
+.admin-header-accent {
+  width: 5px;
+  min-width: 5px;
+
+  min-height: 92px;
+
+  border-radius: 5px;
+
+  background: #2878e8;
+}
+
+.admin-eyebrow {
+  margin: 0 0 8px;
+
+  color: #2878e8;
+
+  font-size: 11px;
+
+  font-weight: 800;
+
+  letter-spacing: 1.8px;
+}
+
+.admin-dashboard-header h1 {
+  margin: 0;
+
+  color: #10264a;
+
+  font-size: 36px;
+
+  font-weight: 800;
+
+  line-height: 1.15;
+}
+
+.admin-page-description {
+  margin: 10px 0 0;
+
+  color: #71819a;
+
+  font-size: 14px;
+
+  line-height: 1.6;
+}
+
+
+/* =========================================
+   SYSTEM STATUS CARD
+   ========================================= */
+
+.admin-status-card {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 30px;
+
+  padding: 24px 28px;
+
+  margin-bottom: 30px;
+
+  background: #ffffff;
+
+  border: 1px solid #e2e9f2;
+
+  border-radius: 12px;
+
+  box-shadow:
+    0 8px 22px rgba(17, 42, 80, 0.07);
+}
+
+.admin-status-left {
+  display: flex;
+
+  align-items: center;
+
+  gap: 14px;
+
+  min-width: 240px;
+}
+
+.admin-status-dot {
+  width: 13px;
+  height: 13px;
+
+  border-radius: 50%;
+
+  background: #20b86b;
+
+  box-shadow:
+    0 0 0 5px rgba(32, 184, 107, 0.12);
+}
+
+.admin-status-label {
+  margin: 0 0 3px;
+
+  color: #8090a7;
+
+  font-size: 10px;
+
+  font-weight: 800;
+
+  letter-spacing: 1.3px;
+}
+
+.admin-status-left h2 {
+  margin: 0;
+
+  color: #17345d;
+
+  font-size: 20px;
+
+  font-weight: 800;
+}
+
+.admin-status-message {
+  max-width: 600px;
+
+  color: #6d7d95;
+
+  font-size: 13px;
+
+  line-height: 1.6;
+
+  text-align: right;
+}
+
+
+/* =========================================
+   MODULE GRID
+   ========================================= */
+
+.admin-module-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 22px;
+
+  margin-bottom: 26px;
+}
+
+
+/* =========================================
+   MODULE CARD
+   ========================================= */
+
+.admin-module-card {
+  position: relative;
+
+  display: flex;
+
+  gap: 20px;
+
+  min-height: 210px;
+
+  padding: 28px;
+
+  box-sizing: border-box;
+
+  background: #ffffff;
+
+  border: 1px solid #e1e8f1;
+
+  border-radius: 14px;
+
+  text-decoration: none;
+
+  box-shadow:
+    0 8px 22px rgba(17, 42, 80, 0.06);
+
+  overflow: hidden;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.admin-module-card::before {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  top: 0;
+  bottom: 0;
+
+  width: 4px;
+
+  background: #2878e8;
+}
+
+.admin-module-card:hover {
+  transform: translateY(-3px);
+
+  border-color: #bfd3ee;
+
+  box-shadow:
+    0 14px 30px rgba(17, 42, 80, 0.10);
+}
+
+
+/* =========================================
+   ICON
+   ========================================= */
+
+.admin-module-icon {
+  width: 54px;
+  height: 54px;
+
+  min-width: 54px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 12px;
+
+  background: #edf4ff;
+
+  color: #2878e8;
+
+  font-size: 25px;
+
+  box-sizing: border-box;
+}
+
+
+/* =========================================
+   CARD CONTENT
+   ========================================= */
+
+.admin-module-content {
+  flex: 1;
+}
+
+.admin-module-label {
+  margin: 2px 0 7px;
+
+  color: #2878e8;
+
+  font-size: 10px;
+
+  font-weight: 800;
+
+  letter-spacing: 1.4px;
+}
+
+.admin-module-content h2 {
+  margin: 0 0 9px;
+
+  color: #10264a;
+
+  font-size: 21px;
+
+  font-weight: 800;
+}
+
+.admin-module-content > p:not(.admin-module-label) {
+  margin: 0;
+
+  color: #71819a;
+
+  font-size: 13px;
+
+  line-height: 1.6;
+
+  max-width: 350px;
+}
+
+.admin-module-link {
+  display: inline-block;
+
+  margin-top: 18px;
+
+  color: #2878e8;
+
+  font-size: 12px;
+
+  font-weight: 800;
+}
+
+
+/* =========================================
+   ADMIN PROFILE PANEL
+   ========================================= */
+
+.admin-welcome-panel {
+  display: flex;
+
+  align-items: center;
+
+  gap: 16px;
+
+  padding: 18px 22px;
+
+  background: #10264a;
+
+  border-radius: 12px;
+
+  box-shadow:
+    0 8px 22px rgba(16, 38, 74, 0.12);
+}
+
+.admin-welcome-avatar {
+  width: 48px;
+  height: 48px;
+
+  min-width: 48px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: #2878e8;
+
+  color: #ffffff;
+
+  font-size: 18px;
+
+  font-weight: 800;
+}
+
+.admin-welcome-info {
+  flex: 1;
+}
+
+.admin-welcome-info p {
+  margin: 0 0 4px;
+
+  color: #9eb0c9;
+
+  font-size: 9px;
+
+  font-weight: 800;
+
+  letter-spacing: 1.4px;
+}
+
+.admin-welcome-info strong {
+  color: #ffffff;
+
+  font-size: 16px;
+
+  font-weight: 700;
+}
+
+.admin-welcome-role {
+  padding: 7px 11px;
+
+  border-radius: 999px;
+
+  background: rgba(255, 255, 255, 0.10);
+
+  color: #dbe7f7;
+
+  font-size: 10px;
+
+  font-weight: 800;
+
+  letter-spacing: 0.8px;
+}
+
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+
+@media (max-width: 800px) {
+
+  .admin-dashboard-page {
+    padding: 35px 20px 45px;
+  }
+
+  .admin-dashboard-header h1 {
+    font-size: 30px;
+  }
+
+  .admin-status-card {
+    align-items: flex-start;
+
+    flex-direction: column;
+
+    gap: 15px;
+  }
+
+  .admin-status-message {
+    max-width: none;
+
+    text-align: left;
+  }
+
+  .admin-module-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-welcome-panel {
+    flex-wrap: wrap;
+  }
+
+  .admin-welcome-role {
+    margin-left: 64px;
+  }
+}
+
+
+@media (max-width: 520px) {
+
+  .admin-dashboard-page {
+    padding: 28px 15px 40px;
+  }
+
+  .admin-dashboard-header {
+    gap: 11px;
+  }
+
+  .admin-header-accent {
+    width: 4px;
+    min-width: 4px;
+  }
+
+  .admin-dashboard-header h1 {
+    font-size: 26px;
+  }
+
+  .admin-page-description {
+    font-size: 13px;
+  }
+
+  .admin-module-card {
+    padding: 22px;
+
+    gap: 14px;
+
+    min-height: 190px;
+  }
+
+  .admin-module-icon {
+    width: 46px;
+    height: 46px;
+    min-width: 46px;
+
+    font-size: 21px;
+  }
+
+  .admin-module-content h2 {
+    font-size: 18px;
+  }
+
+  .admin-welcome-role {
+    margin-left: 0;
+  }
+}

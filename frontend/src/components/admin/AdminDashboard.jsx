@@ -2,102 +2,178 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { useSelector } from "react-redux";
 
+import "./AdminDashboard.css";
+
 function AdminDashboard() {
   const user = useSelector(
     (state) => state.auth.user
   );
 
   return (
-    <section className="page-section admin-dashboard">
-      <div className="admin-hero">
-        <div className="admin-hero-line"></div>
+    <main className="admin-dashboard-page">
+
+      {/* =========================
+          PAGE HEADER
+         ========================= */}
+
+      <section className="admin-dashboard-header">
+
+        <div className="admin-header-accent"></div>
 
         <div>
-          <p className="eyebrow">
+          <p className="admin-eyebrow">
             ADMINISTRATION
           </p>
 
-          <h1>Admin Control Center</h1>
+          <h1>
+            Admin Control Center
+          </h1>
 
-          <p className="page-description">
+          <p className="admin-page-description">
             Strategic management of platform users and
             logistics audit logs.
           </p>
         </div>
-      </div>
 
-      <div className="admin-status-card">
-        <div className="status-indicator">
-          <span className="status-dot"></span>
+      </section>
+
+
+      {/* =========================
+          SYSTEM STATUS
+         ========================= */}
+
+      <section className="admin-status-card">
+
+        <div className="admin-status-left">
+
+          <div className="admin-status-dot"></div>
 
           <div>
-            <h2>System Status: Operational</h2>
-
-            <p>
-              All logistics modules are active. Use the
-              navigation links to manage personnel and
-              audit activities.
+            <p className="admin-status-label">
+              SYSTEM STATUS
             </p>
-          </div>
-        </div>
-      </div>
 
-      <div className="admin-dashboard-grid">
+            <h2>
+              Operational
+            </h2>
+          </div>
+
+        </div>
+
+        <div className="admin-status-message">
+          All logistics modules are active. Use the
+          navigation below to manage personnel and
+          review audit activities.
+        </div>
+
+      </section>
+
+
+      {/* =========================
+          MODULE CARDS
+         ========================= */}
+
+      <section className="admin-module-grid">
+
         <Link
           to="/admin/users"
           className="admin-module-card"
         >
-          <div className="module-icon">
+
+          <div className="admin-module-icon">
             👥
           </div>
 
-          <div>
-            <p className="module-label">
+          <div className="admin-module-content">
+
+            <p className="admin-module-label">
               PERSONNEL
             </p>
 
-            <h3>User Management</h3>
+            <h2>
+              User Management
+            </h2>
 
             <p>
               Manage platform users, roles, and access
               status.
             </p>
+
+            <span className="admin-module-link">
+              Manage Users →
+            </span>
+
           </div>
+
         </Link>
+
 
         <Link
           to="/admin/audit"
           className="admin-module-card"
         >
-          <div className="module-icon">
+
+          <div className="admin-module-icon">
             ◷
           </div>
 
-          <div>
-            <p className="module-label">
+          <div className="admin-module-content">
+
+            <p className="admin-module-label">
               AUDIT
             </p>
 
-            <h3>System Audit Log</h3>
+            <h2>
+              System Audit Log
+            </h2>
 
             <p>
               Review logistics activity and delivery
               task audit records.
             </p>
+
+            <span className="admin-module-link">
+              View Audit Log →
+            </span>
+
           </div>
+
         </Link>
-      </div>
 
-      <div className="admin-welcome-panel">
-        <span>
-          Authenticated Administrator
-        </span>
+      </section>
 
-        <strong>
-          {user?.username || "Administrator"}
-        </strong>
-      </div>
-    </section>
+
+      {/* =========================
+          ADMIN PROFILE
+         ========================= */}
+
+      <section className="admin-welcome-panel">
+
+        <div className="admin-welcome-avatar">
+          {(user?.username || "A")
+            .charAt(0)
+            .toUpperCase()}
+        </div>
+
+        <div className="admin-welcome-info">
+
+          <p>
+            AUTHENTICATED ADMINISTRATOR
+          </p>
+
+          <strong>
+            {user?.username || "Administrator"}
+          </strong>
+
+        </div>
+
+        <div className="admin-welcome-role">
+          PLATFORM ADMIN
+        </div>
+
+      </section>
+
+    </main>
   );
 }
 
