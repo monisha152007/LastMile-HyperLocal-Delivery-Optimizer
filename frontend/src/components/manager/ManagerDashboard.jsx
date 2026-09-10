@@ -1,10 +1,17 @@
 import React, { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import api from "../../services/api";
+
+import "./ManagerDashboard.css";
 
 function ManagerDashboard() {
   const [tasks, setTasks] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+
+  const user = JSON.parse(
+    localStorage.getItem("user") || "null"
+  );
 
   const loadTasks = async () => {
     try {
@@ -21,7 +28,10 @@ function ManagerDashboard() {
 
       setTasks(list);
     } catch (err) {
-      console.error("Failed to load dashboard:", err);
+      console.error(
+        "Failed to load dashboard:",
+        err
+      );
 
       setError(
         err.response?.data?.message ||
@@ -54,50 +64,68 @@ function ManagerDashboard() {
     (task) => task.status === "COMPLETED"
   ).length;
 
+  const cancelledRoutes = tasks.filter(
+    (task) => task.status === "CANCELLED"
+  ).length;
+
   if (loading) {
     return (
-      <section className="page-section">
-        <div className="loading-state">
-          <div className="spinner"></div>
-          <p>Loading Command Center...</p>
+      <main className="manager-dashboard-page">
+        <div className="manager-loading">
+          <div className="manager-spinner"></div>
+
+          <p>
+            Loading Dispatch Command Center...
+          </p>
         </div>
-      </section>
+      </main>
     );
   }
 
   if (error) {
     return (
-      <section className="page-section">
-        <div className="page-header">
+      <main className="manager-dashboard-page">
+
+        <section className="manager-header">
+          <div className="manager-header-accent"></div>
+
           <div>
-            <p className="eyebrow">
+            <p className="manager-eyebrow">
               DELIVERY OPERATIONS
             </p>
 
-            <h1>Dispatch Command Center</h1>
+            <h1>
+              Dispatch Command Center
+            </h1>
 
-            <p className="page-description">
+            <p className="manager-subtitle">
               Logistics Optimization &amp; Strategy
             </p>
           </div>
-        </div>
+        </section>
 
-        <div className="error-panel">
+        <div className="manager-error">
           {String(error)}
         </div>
-      </section>
+
+      </main>
     );
   }
 
   return (
-    <section className="page-section manager-home">
+    <main className="manager-dashboard-page">
 
-      {/* HEADER */}
+      {/* =========================
+          HEADER
+         ========================= */}
 
-      <div className="page-header">
+      <section className="manager-header">
 
-        <div>
-          <p className="eyebrow">
+        <div className="manager-header-accent"></div>
+
+        <div className="manager-header-content">
+
+          <p className="manager-eyebrow">
             DELIVERY OPERATIONS
           </p>
 
@@ -105,100 +133,302 @@ function ManagerDashboard() {
             Dispatch Command Center
           </h1>
 
-          <p className="page-description">
+          <p className="manager-subtitle">
             Logistics Optimization &amp; Strategy
           </p>
+
+          <p className="manager-welcome">
+            Welcome back,{" "}
+            <strong>
+              {user?.username || "Manager"}
+            </strong>
+            . Monitor delivery operations and
+            coordinate active missions from one place.
+          </p>
+
         </div>
 
-      </div>
+      </section>
 
-      {/* STAT CARDS */}
 
-      <div className="manager-stats-grid">
+      {/* =========================
+          STATISTICS
+         ========================= */}
+
+      <section className="manager-stats-grid">
 
         <div className="manager-stat-card">
 
-          <div className="manager-stat-line"></div>
+          <div className="manager-stat-icon">
+            ▣
+          </div>
 
-          <div>
-            <p className="manager-stat-label">
+          <div className="manager-stat-content">
+
+            <span>
               TOTAL VOLUME
-            </p>
+            </span>
 
             <strong>
               {totalVolume}
             </strong>
+
+            <p>
+              Total delivery missions
+            </p>
+
           </div>
 
         </div>
 
+
         <div className="manager-stat-card">
 
-          <div className="manager-stat-line"></div>
+          <div className="manager-stat-icon">
+            +
+          </div>
 
-          <div>
-            <p className="manager-stat-label">
+          <div className="manager-stat-content">
+
+            <span>
               NEW SHIPMENTS
-            </p>
+            </span>
 
             <strong>
               {newShipments}
             </strong>
+
+            <p>
+              Awaiting dispatch
+            </p>
+
           </div>
 
         </div>
 
+
         <div className="manager-stat-card">
 
-          <div className="manager-stat-line"></div>
+          <div className="manager-stat-icon">
+            →
+          </div>
 
-          <div>
-            <p className="manager-stat-label">
+          <div className="manager-stat-content">
+
+            <span>
               ONGOING ROUTES
-            </p>
+            </span>
 
             <strong>
               {ongoingRoutes}
             </strong>
+
+            <p>
+              Currently in progress
+            </p>
+
           </div>
 
         </div>
 
+
         <div className="manager-stat-card">
 
-          <div className="manager-stat-line"></div>
+          <div className="manager-stat-icon">
+            ✓
+          </div>
 
-          <div>
-            <p className="manager-stat-label">
+          <div className="manager-stat-content">
+
+            <span>
               DELIVERED ROUTES
-            </p>
+            </span>
 
             <strong>
               {deliveredRoutes}
             </strong>
+
+            <p>
+              Successfully completed
+            </p>
+
           </div>
 
         </div>
 
-      </div>
+      </section>
 
-      {/* STRATEGIC OVERSIGHT */}
 
-      <div className="strategic-card">
+      {/* =========================
+          SECONDARY INFORMATION
+         ========================= */}
 
-        <h2>
-          Strategic Oversight
-        </h2>
+      <section className="manager-summary-row">
 
-        <p>
-          Optimize hyper-local logistics by orchestrating
-          fleet deployment and monitoring real-time delivery
-          throughput to ensure target SLA compliance.
-        </p>
+        <div className="manager-summary-card">
 
-      </div>
+          <div>
+            <span className="manager-summary-label">
+              CURRENT OPERATIONS
+            </span>
 
-    </section>
+            <h2>
+              {ongoingRoutes}
+            </h2>
+
+            <p>
+              Missions are currently being
+              processed by the courier fleet.
+            </p>
+          </div>
+
+          <div className="manager-summary-number">
+            {ongoingRoutes}
+          </div>
+
+        </div>
+
+
+        <div className="manager-summary-card">
+
+          <div>
+            <span className="manager-summary-label">
+              CANCELLED ROUTES
+            </span>
+
+            <h2>
+              {cancelledRoutes}
+            </h2>
+
+            <p>
+              Routes that require operational
+              attention or review.
+            </p>
+          </div>
+
+          <div className="manager-summary-number">
+            {cancelledRoutes}
+          </div>
+
+        </div>
+
+      </section>
+
+
+      {/* =========================
+          STRATEGIC OVERSIGHT
+         ========================= */}
+
+      <section className="strategic-card">
+
+        <div className="strategic-content">
+
+          <p className="strategic-label">
+            STRATEGIC OVERSIGHT
+          </p>
+
+          <h2>
+            Optimize Hyper-Local Logistics
+          </h2>
+
+          <p>
+            Optimize hyper-local logistics by
+            orchestrating fleet deployment and
+            monitoring real-time delivery throughput
+            to ensure target SLA compliance.
+          </p>
+
+        </div>
+
+      </section>
+
+
+      {/* =========================
+          QUICK ACTIONS
+         ========================= */}
+
+      <section className="manager-actions">
+
+        <div className="manager-actions-heading">
+
+          <div>
+            <p>
+              OPERATIONS
+            </p>
+
+            <h2>
+              Quick Access
+            </h2>
+          </div>
+
+        </div>
+
+
+        <div className="manager-action-grid">
+
+          <Link
+            to="/tasks"
+            className="manager-action-card"
+          >
+
+            <div className="manager-action-icon">
+              ≡
+            </div>
+
+            <div>
+              <span>
+                DELIVERY OPERATIONS
+              </span>
+
+              <h3>
+                Logistics Optimization Queue
+              </h3>
+
+              <p>
+                View, assign, reassign and monitor
+                delivery tasks.
+              </p>
+
+              <strong>
+                Open Delivery Tasks →
+              </strong>
+            </div>
+
+          </Link>
+
+
+          <div className="manager-action-card manager-action-info">
+
+            <div className="manager-action-icon">
+              ◉
+            </div>
+
+            <div>
+              <span>
+                FLEET STATUS
+              </span>
+
+              <h3>
+                Active Operations
+              </h3>
+
+              <p>
+                {ongoingRoutes} routes are currently
+                active across the delivery network.
+              </p>
+
+              <strong>
+                System Operational
+              </strong>
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+    </main>
   );
 }
 
