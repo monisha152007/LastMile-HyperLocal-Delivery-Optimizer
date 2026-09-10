@@ -6,12 +6,14 @@ import {
 } from "react-router-dom";
 
 import Navbar from "./components/layout/Navbar";
+
 import Login from "./components/Login";
 
 import TaskList from "./components/tasks/TaskList";
 
 import UserManagement from "./components/admin/UserManagement";
 import SystemAuditLog from "./components/admin/SystemAuditLog";
+import AdminDashboard from "./components/admin/AdminDashboard";
 
 import CreateTask from "./components/merchant/CreateTask";
 import MyOrders from "./components/merchant/MyOrders";
@@ -26,31 +28,40 @@ function App() {
 
       <Routes>
 
-        {/* Login */}
+        {/* =========================
+            AUTHENTICATION
+           ========================= */}
+
         <Route
           path="/login"
           element={<Login />}
         />
 
-        {/* Register */}
         <Route
           path="/register"
           element={<RegisterPage />}
         />
 
-        {/* Home */}
+
+        {/* =========================
+            HOME
+           ========================= */}
+
         <Route
           path="/"
           element={<HomePage />}
         />
 
-        {/* Dispatch Manager */}
+
+        {/* =========================
+            ADMIN
+           ========================= */}
+
         <Route
-          path="/tasks"
-          element={<TaskList />}
+          path="/admin"
+          element={<AdminDashboard />}
         />
 
-        {/* Admin */}
         <Route
           path="/admin/users"
           element={<UserManagement />}
@@ -61,7 +72,21 @@ function App() {
           element={<SystemAuditLog />}
         />
 
-        {/* Merchant */}
+
+        {/* =========================
+            DISPATCH MANAGER
+           ========================= */}
+
+        <Route
+          path="/tasks"
+          element={<TaskList />}
+        />
+
+
+        {/* =========================
+            MERCHANT
+           ========================= */}
+
         <Route
           path="/merchant"
           element={<MerchantHome />}
@@ -77,7 +102,11 @@ function App() {
           element={<CreateTask />}
         />
 
-        {/* Courier */}
+
+        {/* =========================
+            COURIER
+           ========================= */}
+
         <Route
           path="/courier"
           element={<CourierHome />}
@@ -88,7 +117,11 @@ function App() {
           element={<CourierDashboard />}
         />
 
-        {/* Unknown route */}
+
+        {/* =========================
+            UNKNOWN ROUTE
+           ========================= */}
+
         <Route
           path="*"
           element={
@@ -106,7 +139,7 @@ function App() {
 
 
 /* =========================================
-   HOME PAGE / ROLE REDIRECT
+   HOME PAGE
    ========================================= */
 
 function HomePage() {
@@ -121,6 +154,9 @@ function HomePage() {
     localStorage.removeItem("token");
   }
 
+
+  /* No logged-in user */
+
   if (!user) {
     return (
       <Navigate
@@ -130,14 +166,16 @@ function HomePage() {
     );
   }
 
+
+  /* PLATFORM ADMIN
+     Home should open Admin Dashboard */
+
   if (user.role === "PLATFORM_ADMIN") {
-    return (
-      <Navigate
-        to="/admin/users"
-        replace
-      />
-    );
+    return <AdminDashboard />;
   }
+
+
+  /* DISPATCH MANAGER */
 
   if (user.role === "DISPATCH_MANAGER") {
     return (
@@ -148,6 +186,9 @@ function HomePage() {
     );
   }
 
+
+  /* MERCHANT PARTNER */
+
   if (user.role === "MERCHANT_PARTNER") {
     return (
       <Navigate
@@ -157,6 +198,9 @@ function HomePage() {
     );
   }
 
+
+  /* FIELD COURIER */
+
   if (user.role === "FIELD_COURIER") {
     return (
       <Navigate
@@ -165,6 +209,9 @@ function HomePage() {
       />
     );
   }
+
+
+  /* Unknown role */
 
   return (
     <Navigate
@@ -204,6 +251,7 @@ function MerchantHome() {
 
       </div>
 
+
       <div className="merchant-welcome">
 
         <h2>
@@ -217,6 +265,7 @@ function MerchantHome() {
         </p>
 
       </div>
+
 
       <div className="merchant-outlets">
 
@@ -237,7 +286,7 @@ function MerchantHome() {
 
 
 /* =========================================
-   REGISTER PAGE
+   REGISTER PLACEHOLDER
    ========================================= */
 
 function RegisterPage() {
@@ -267,6 +316,5 @@ function RegisterPage() {
     </section>
   );
 }
-
 
 export default App;
