@@ -14,7 +14,7 @@ import TaskList from "./components/tasks/TaskList";
 import UserManagement from "./components/admin/UserManagement";
 import SystemAuditLog from "./components/admin/SystemAuditLog";
 import AdminDashboard from "./components/admin/AdminDashboard";
-
+import ManagerHome from "./components/manager/ManagerHome";
 import CreateTask from "./components/merchant/CreateTask";
 import MyOrders from "./components/merchant/MyOrders";
 
@@ -178,13 +178,8 @@ function HomePage() {
   /* DISPATCH MANAGER */
 
   if (user.role === "DISPATCH_MANAGER") {
-    return (
-      <Navigate
-        to="/tasks"
-        replace
-      />
-    );
-  }
+  return <ManagerHome />;
+}
 
 
   /* MERCHANT PARTNER */

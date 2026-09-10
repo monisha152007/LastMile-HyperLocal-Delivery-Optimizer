@@ -1,0 +1,246 @@
+/* =========================================
+   MANAGER HOME
+   Scoped only to ManagerHome.jsx
+   ========================================= */
+
+.manager-home-page {
+  width: 100%;
+  max-width: 1100px;
+
+  margin: 0 auto;
+
+  padding: 48px 32px 60px;
+
+  box-sizing: border-box;
+}
+
+
+/* =========================================
+   HEADER
+   ========================================= */
+
+.manager-home-header {
+  display: flex;
+
+  align-items: flex-start;
+
+  gap: 16px;
+
+  margin-bottom: 34px;
+}
+
+.manager-header-accent {
+  width: 5px;
+  min-width: 5px;
+
+  height: 92px;
+
+  border-radius: 5px;
+
+  background: #2878e8;
+}
+
+.manager-eyebrow {
+  margin: 0 0 9px;
+
+  color: #2878e8;
+
+  font-size: 11px;
+
+  font-weight: 800;
+
+  letter-spacing: 1.7px;
+}
+
+.manager-home-header h1 {
+  margin: 0;
+
+  color: #10264a;
+
+  font-size: 36px;
+
+  font-weight: 800;
+
+  line-height: 1.15;
+}
+
+.manager-subtitle {
+  margin: 10px 0 0;
+
+  color: #617694;
+
+  font-size: 14px;
+
+  font-weight: 600;
+}
+
+
+/* =========================================
+   STATISTICS
+   ========================================= */
+
+.manager-stats-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap: 20px;
+
+  margin-bottom: 30px;
+}
+
+.manager-stat-card {
+  min-height: 130px;
+
+  padding: 25px 22px;
+
+  box-sizing: border-box;
+
+  background: #ffffff;
+
+  border: 1px solid #e1e8f1;
+
+  border-left: 4px solid #2878e8;
+
+  border-radius: 10px;
+
+  box-shadow:
+    0 7px 20px rgba(17, 42, 80, 0.05);
+}
+
+.manager-stat-card span {
+  display: block;
+
+  margin-bottom: 14px;
+
+  color: #8492a8;
+
+  font-size: 10px;
+
+  font-weight: 800;
+
+  letter-spacing: 0.8px;
+}
+
+.manager-stat-card strong {
+  display: block;
+
+  color: #10264a;
+
+  font-size: 30px;
+
+  font-weight: 800;
+}
+
+
+/* =========================================
+   STRATEGIC OVERSIGHT
+   ========================================= */
+
+.manager-oversight-card {
+  min-height: 145px;
+
+  display: flex;
+
+  align-items: center;
+
+  padding: 0 34px;
+
+  box-sizing: border-box;
+
+  background: linear-gradient(
+    135deg,
+    #12284b,
+    #183967
+  );
+
+  border-radius: 14px;
+
+  box-shadow:
+    0 12px 28px rgba(18, 40, 75, 0.14);
+}
+
+.manager-oversight-content {
+  width: 100%;
+}
+
+.manager-oversight-label {
+  margin: 0 0 12px;
+
+  color: #37a1ff;
+
+  font-size: 16px;
+
+  font-weight: 800;
+}
+
+.manager-oversight-text {
+  max-width: 960px;
+
+  margin: 0;
+
+  color: #e0e9f5;
+
+  font-size: 14px;
+
+  line-height: 1.7;
+}
+
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+
+@media (max-width: 900px) {
+
+  .manager-home-page {
+    padding: 38px 20px 45px;
+  }
+
+  .manager-stats-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .manager-home-header h1 {
+    font-size: 30px;
+  }
+}
+
+
+@media (max-width: 520px) {
+
+  .manager-home-page {
+    padding: 28px 15px 40px;
+  }
+
+  .manager-home-header {
+    gap: 11px;
+  }
+
+  .manager-header-accent {
+    width: 4px;
+    min-width: 4px;
+  }
+
+  .manager-home-header h1 {
+    font-size: 26px;
+  }
+
+  .manager-subtitle {
+    font-size: 13px;
+  }
+
+  .manager-stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .manager-oversight-card {
+    padding: 25px 22px;
+  }
+
+  .manager-oversight-text {
+    font-size: 13px;
+  }
+}
