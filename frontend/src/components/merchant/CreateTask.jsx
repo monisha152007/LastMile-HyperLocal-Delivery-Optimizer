@@ -136,9 +136,7 @@ function CreateTask() {
 
           <h1>Create Delivery Task</h1>
 
-          <p className="page-description">
-            Create a new delivery request for your store.
-          </p>
+         
         </div>
       </div>
 
