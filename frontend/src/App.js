@@ -7,10 +7,11 @@ import {
 
 import Navbar from "./components/layout/Navbar";
 import Login from "./components/Login";
-import Register from "./components/Register";
+
 import TaskList from "./components/tasks/TaskList";
 
 import UserManagement from "./components/admin/UserManagement";
+import SystemAuditLog from "./components/admin/SystemAuditLog";
 
 import CreateTask from "./components/merchant/CreateTask";
 import MyOrders from "./components/merchant/MyOrders";
@@ -18,31 +19,38 @@ import MyOrders from "./components/merchant/MyOrders";
 import CourierHome from "./components/courier/CourierHome";
 import CourierDashboard from "./components/courier/CourierDashboard";
 
-
 function App() {
   return (
     <>
       <Navbar />
 
       <Routes>
+
+        {/* Login */}
         <Route
           path="/login"
           element={<Login />}
         />
-        <Route path="/register" element={<Register />} />
 
+        {/* Register */}
+        <Route
+          path="/register"
+          element={<RegisterPage />}
+        />
+
+        {/* Home */}
         <Route
           path="/"
           element={<HomePage />}
         />
 
-
+        {/* Dispatch Manager */}
         <Route
           path="/tasks"
           element={<TaskList />}
         />
 
-
+        {/* Admin */}
         <Route
           path="/admin/users"
           element={<UserManagement />}
@@ -50,11 +58,10 @@ function App() {
 
         <Route
           path="/admin/audit"
-          element={<AuditPage />}
+          element={<SystemAuditLog />}
         />
 
-     
-
+        {/* Merchant */}
         <Route
           path="/merchant"
           element={<MerchantHome />}
@@ -70,8 +77,7 @@ function App() {
           element={<CreateTask />}
         />
 
-        
-
+        {/* Courier */}
         <Route
           path="/courier"
           element={<CourierHome />}
@@ -82,6 +88,7 @@ function App() {
           element={<CourierDashboard />}
         />
 
+        {/* Unknown route */}
         <Route
           path="*"
           element={
@@ -98,6 +105,9 @@ function App() {
 }
 
 
+/* =========================================
+   HOME PAGE / ROLE REDIRECT
+   ========================================= */
 
 function HomePage() {
   let user = null;
@@ -163,6 +173,12 @@ function HomePage() {
     />
   );
 }
+
+
+/* =========================================
+   MERCHANT HOME
+   ========================================= */
+
 function MerchantHome() {
   return (
     <section className="page-section">
@@ -170,6 +186,7 @@ function MerchantHome() {
       <div className="page-header">
 
         <div>
+
           <p className="eyebrow">
             MERCHANT OPERATIONS
           </p>
@@ -182,6 +199,7 @@ function MerchantHome() {
             Strategic control and oversight for your
             retail operations.
           </p>
+
         </div>
 
       </div>
@@ -216,36 +234,39 @@ function MerchantHome() {
     </section>
   );
 }
-function AuditPage() {
+
+
+/* =========================================
+   REGISTER PAGE
+   ========================================= */
+
+function RegisterPage() {
   return (
     <section className="page-section">
 
       <div className="page-header">
 
-        <p className="eyebrow">
-          ADMINISTRATION
-        </p>
+        <div>
 
-        <h1>
-          System Audit Log
-        </h1>
+          <p className="eyebrow">
+            LASTMILE LOGISTICS
+          </p>
 
-        <p className="page-description">
-          Review system activity and delivery
-          task audit records.
-        </p>
+          <h1>
+            Register
+          </h1>
 
-      </div>
+          <p className="page-description">
+            Create a new LastMile account.
+          </p>
 
-      <div className="empty-state">
-
-        <p>
-          System audit information will appear here.
-        </p>
+        </div>
 
       </div>
 
     </section>
   );
 }
+
+
 export default App;
