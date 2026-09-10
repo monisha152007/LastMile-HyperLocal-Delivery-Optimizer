@@ -95,9 +95,20 @@ function Login() {
         err
       );
 
+      const status =
+        err?.response?.status;
+
+      /*
+       * Handle all authentication/
+       * authorization failures with
+       * one clean message.
+       *
+       * Do NOT display the backend
+       * response body.
+       */
       if (
-        err.response?.status === 401 ||
-        err.response?.status === 403
+        status >= 400 &&
+        status < 500
       ) {
         const message =
           "Invalid username or password.";
@@ -109,14 +120,13 @@ function Login() {
         );
 
       } else {
-        const serverMessage =
-          typeof err.response?.data === "string"
-            ? err.response.data
-            : err.response?.data?.message;
+
+        /*
+         * Only use the server message for
+         * non-authentication errors.
+         */
 
         const message =
-          serverMessage ||
-          err.message ||
           "Unable to connect to the login server.";
 
         setError(message);
