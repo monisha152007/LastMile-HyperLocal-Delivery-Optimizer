@@ -14,10 +14,9 @@ import TaskList from "./components/tasks/TaskList";
 import UserManagement from "./components/admin/UserManagement";
 import SystemAuditLog from "./components/admin/SystemAuditLog";
 import AdminDashboard from "./components/admin/AdminDashboard";
-import ManagerHome from "./components/manager/ManagerHome";
 import CreateTask from "./components/merchant/CreateTask";
 import MyOrders from "./components/merchant/MyOrders";
-
+import ManagerDashboard from "./components/manager/ManagerDashboard";
 import CourierHome from "./components/courier/CourierHome";
 import CourierDashboard from "./components/courier/CourierDashboard";
 
@@ -177,8 +176,8 @@ function HomePage() {
 
   /* DISPATCH MANAGER */
 
-  if (user.role === "DISPATCH_MANAGER") {
-  return <ManagerHome />;
+ if (user.role === "DISPATCH_MANAGER") {
+  return <ManagerDashboard />;
 }
 
 
