@@ -8,8 +8,6 @@ function CourierHome() {
 
   const loadTasks = async () => {
     try {
-      setLoading(true);
-
       const response = await api.get(
         "/api/couriers/my-tasks"
       );
@@ -35,10 +33,23 @@ function CourierHome() {
 
   useEffect(() => {
     loadTasks();
+
+    /*
+     * Refresh the dashboard periodically so that
+     * completed missions are reflected automatically.
+     */
+    const refreshInterval = setInterval(() => {
+      loadTasks();
+    }, 3000);
+
+    return () => {
+      clearInterval(refreshInterval);
+    };
   }, []);
 
   /*
-   * Backend statuses:
+   * Backend TaskStatus values:
+   *
    * OPEN
    * PENDING
    * PICKED_UP
@@ -47,18 +58,15 @@ function CourierHome() {
    */
 
   const awaitingPickup = tasks.filter(
-    (task) =>
-      task.status === "PENDING"
+    (task) => task.status === "PENDING"
   ).length;
 
   const inTransit = tasks.filter(
-    (task) =>
-      task.status === "PICKED_UP"
+    (task) => task.status === "PICKED_UP"
   ).length;
 
   const completed = tasks.filter(
-    (task) =>
-      task.status === "COMPLETED"
+    (task) => task.status === "COMPLETED"
   ).length;
 
   return (
@@ -132,8 +140,13 @@ function CourierHome() {
         {loading ? (
 
           <div className="courier-loading">
+
             <div className="courier-spinner"></div>
-            <p>Loading mission summary...</p>
+
+            <p>
+              Loading mission summary...
+            </p>
+
           </div>
 
         ) : (
