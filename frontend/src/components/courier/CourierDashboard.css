@@ -1,207 +1,160 @@
-/* ================================
-   COURIER PAGES
-================================ */
+/* =========================================
+   COURIER MISSION CONTROL
+   ========================================= */
 
-.courier-container {
-  width: min(1100px, calc(100% - 60px));
-  margin: 0 auto;
-  padding: 45px 0 70px;
+.page-section {
+  min-height: calc(100vh - 70px);
+  padding: 45px 40px 65px;
+  box-sizing: border-box;
+  background: #f4f7fb;
 }
 
-/* Header */
 
-.courier-header {
-  border-left: 5px solid #20aa8b;
+/* =========================================
+   PAGE HEADER
+   ========================================= */
+
+.page-header {
+  max-width: 1100px;
+  margin: 0 auto 30px;
+}
+
+.page-header > div {
+  border-left: 5px solid #2878e8;
   padding-left: 18px;
-  margin-bottom: 32px;
 }
 
-.courier-header .eyebrow {
-  color: #2168e8;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 1.5px;
-  margin: 0 0 8px;
+.eyebrow {
+  margin: 0 0 9px;
+  color: #1769e8;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 2px;
 }
 
-.courier-header h1 {
+.page-header h1 {
   margin: 0;
-  color: #10213f;
-  font-size: 30px;
-  font-weight: 800;
+  color: #10264a;
+  font-size: 32px;
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: -0.6px;
 }
 
-.courier-header p {
-  margin-top: 9px;
-  color: #71809a;
-  font-size: 13px;
+.page-description {
+  margin: 9px 0 0;
+  color: #687a94;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
 }
 
 
-/* ================================
-   MISSION STATUS
-================================ */
+/* =========================================
+   ASSIGNMENTS CARD
+   ========================================= */
 
-.mission-panel {
+.assignments-card {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+
   background: #ffffff;
+  border: 1px solid #dfe6ef;
+  border-radius: 11px;
 
-  border-top: 4px solid #2874f0;
-  border-radius: 8px;
-
-  padding: 30px;
-
-  box-shadow: 0 5px 18px rgba(16, 33, 63, 0.08);
-
-  margin-bottom: 28px;
-}
-
-.mission-panel h2 {
-  margin: 0 0 12px;
-
-  color: #1766df;
-
-  font-size: 21px;
-}
-
-.mission-panel > p {
-  color: #63738e;
-
-  font-size: 13px;
-
-  line-height: 1.6;
-
-  margin-bottom: 30px;
-}
-
-
-/* ================================
-   MISSION STATS
-================================ */
-
-.mission-stats {
-  display: grid;
-
-  grid-template-columns: repeat(3, 1fr);
-
-  gap: 22px;
-}
-
-.mission-stat {
-  background: #ffffff;
-
-  padding: 24px;
-
-  border-radius: 7px;
-
-  border-bottom: 3px solid #2874f0;
-
-  box-shadow: 0 3px 12px rgba(16, 33, 63, 0.06);
-}
-
-.mission-stat:nth-child(1) {
-  border-bottom-color: #f07d20;
-}
-
-.mission-stat:nth-child(2) {
-  border-bottom-color: #28a8e8;
-}
-
-.mission-stat:nth-child(3) {
-  border-bottom-color: #20b89a;
-}
-
-.mission-stat strong {
-  display: block;
-
-  color: #10213f;
-
-  font-size: 30px;
-
-  margin-bottom: 7px;
-}
-
-.mission-stat span {
-  color: #71809a;
-
-  font-size: 12px;
-}
-
-
-/* ================================
-   ASSIGNMENTS
-================================ */
-
-.assignments-title {
-  margin: 30px 0 18px;
-
-  color: #10213f;
-
-  font-size: 21px;
-}
-
-
-/* ================================
-   TABLE
-================================ */
-
-.courier-table-card {
-  background: #ffffff;
-
-  border: 1px solid #e0e6ef;
-
-  border-radius: 8px;
+  box-shadow: 0 9px 28px rgba(16, 38, 74, 0.07);
 
   overflow: hidden;
-
-  box-shadow: 0 5px 18px rgba(16, 33, 63, 0.07);
 }
 
-.courier-table-wrapper {
-  width: 100%;
+.assignments-card h2 {
+  margin: 0;
+  padding: 20px 24px;
 
+  color: #10264a;
+  background: #ffffff;
+
+  font-size: 21px;
+  font-weight: 900;
+  letter-spacing: -0.2px;
+
+  border-bottom: 1px solid #e5ebf2;
+}
+
+
+/* =========================================
+   TABLE WRAPPER
+   ========================================= */
+
+.table-wrapper {
+  width: 100%;
   overflow-x: auto;
 }
 
+
+/* =========================================
+   COURIER TABLE
+   ========================================= */
+
 .courier-table {
   width: 100%;
+  min-width: 1000px;
 
   border-collapse: collapse;
 
-  min-width: 950px;
+  color: #263850;
+  font-size: 13px;
 }
 
+
+/* =========================================
+   TABLE HEADER
+   ========================================= */
+
 .courier-table thead {
-  background: #f8fafc;
+  background: #f8faff;
 }
 
 .courier-table th {
-  padding: 14px 13px;
+  padding: 15px 14px;
 
-  text-align: left;
+  color: #4d607b;
 
-  color: #536783;
-
-  font-size: 9px;
-
-  font-weight: 800;
-
+  font-size: 10px;
+  font-weight: 900;
   letter-spacing: 0.7px;
 
-  border-bottom: 1px solid #e2e7ef;
+  text-align: left;
+  white-space: nowrap;
+
+  border-bottom: 1px solid #dfe6ef;
 }
 
+
+/* =========================================
+   TABLE BODY
+   ========================================= */
+
 .courier-table td {
-  padding: 15px 13px;
+  padding: 17px 14px;
 
-  color: #52627b;
+  color: #52637b;
 
-  font-size: 12px;
+  font-size: 13px;
+  font-weight: 500;
 
-  border-bottom: 1px solid #edf0f5;
+  white-space: nowrap;
+
+  border-bottom: 1px solid #edf1f5;
+}
+
+.courier-table tbody tr {
+  transition: background 0.15s ease;
 }
 
 .courier-table tbody tr:hover {
-  background: #fafcff;
+  background: #f8faff;
 }
 
 .courier-table tbody tr:last-child td {
@@ -209,167 +162,343 @@
 }
 
 
-/* ================================
-   STATUS
-================================ */
+/* =========================================
+   TASK ID
+   ========================================= */
 
-.courier-status {
-  display: inline-block;
+.courier-table td:first-child {
+  color: #63738a;
+  font-weight: 700;
+}
 
-  padding: 5px 10px;
+
+/* =========================================
+   PARCEL NAME
+   ========================================= */
+
+.courier-table .parcel-name {
+  color: #10264a;
+  font-weight: 900;
+}
+
+
+/* =========================================
+   STATUS BADGES
+   ========================================= */
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 72px;
+
+  padding: 6px 10px;
 
   border-radius: 20px;
 
   font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
 
-  font-weight: 800;
-}
-
-.courier-status.pending {
-  background: #fff1c9;
-  color: #b97800;
-}
-
-.courier-status.open {
-  background: #e5efff;
-  color: #2468dd;
-}
-
-.courier-status.assigned {
-  background: #e1f8ea;
-  color: #16904b;
-}
-
-.courier-status.picked-up {
-  background: #e6edff;
-  color: #4169d8;
-}
-
-.courier-status.completed {
-  background: #dff8e9;
-  color: #168d4a;
-}
-
-.courier-status.cancelled {
-  background: #ffe2e4;
-  color: #c53642;
+  white-space: nowrap;
 }
 
 
-/* ================================
+/* OPEN */
+
+.status-open {
+  background: #eaf2ff;
+  color: #1769e8;
+}
+
+
+/* PENDING */
+
+.status-pending {
+  background: #fff2d3;
+  color: #ad7200;
+}
+
+
+/* PICKED UP */
+
+.status-picked_up {
+  background: #eee9ff;
+  color: #6847bd;
+}
+
+
+/* COMPLETED */
+
+.status-completed {
+  background: #dff7ea;
+  color: #118653;
+}
+
+
+/* CANCELLED */
+
+.status-cancelled {
+  background: #ffe5e5;
+  color: #c33f3f;
+}
+
+
+/* UNKNOWN */
+
+.status-unknown {
+  background: #edf0f4;
+  color: #69778a;
+}
+
+
+/* =========================================
+   ACTION CELL
+   ========================================= */
+
+.action-cell {
+  min-width: 105px;
+}
+
+
+/* =========================================
    ACTION BUTTON
-================================ */
+   ========================================= */
 
 .courier-action-button {
+  min-width: 78px;
+  height: 34px;
+
+  padding: 0 14px;
+
   border: none;
+  border-radius: 6px;
 
-  background: #2868e8;
+  background: #2878e8;
+  color: #ffffff;
 
-  color: white;
-
-  padding: 8px 14px;
-
-  border-radius: 5px;
-
+  font-family: inherit;
   font-size: 11px;
+  font-weight: 800;
 
-  font-weight: 700;
+  cursor: pointer;
 
-  transition: 0.2s;
+  transition:
+    background 0.2s ease,
+    transform 0.15s ease,
+    box-shadow 0.2s ease;
 }
 
 .courier-action-button:hover {
-  background: #1855ca;
+  background: #1769d5;
+
+  transform: translateY(-1px);
+
+  box-shadow: 0 4px 10px rgba(40, 120, 232, 0.22);
+}
+
+.courier-action-button:active {
+  transform: translateY(0);
 }
 
 .courier-action-button:disabled {
-  background: #d9e0ea;
-
-  color: #7b8798;
-
+  background: #cfd8e5;
+  color: #718096;
   cursor: not-allowed;
-}
-
-.courier-delivered {
-  color: #168d4a;
-
-  font-size: 11px;
-
-  font-weight: 700;
+  box-shadow: none;
 }
 
 
-/* ================================
+/* =========================================
+   DELIVERED
+   ========================================= */
+
+.delivered-text {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 78px;
+
+  padding: 7px 10px;
+
+  border-radius: 20px;
+
+  background: #dff7ea;
+  color: #118653;
+
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+}
+
+
+/* =========================================
+   CANCELLED
+   ========================================= */
+
+.cancelled-text {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 78px;
+
+  padding: 7px 10px;
+
+  border-radius: 20px;
+
+  background: #ffe5e5;
+  color: #c33f3f;
+
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+}
+
+
+/* =========================================
    LOADING
-================================ */
+   ========================================= */
 
-.courier-loading {
-  text-align: center;
+.loading-state {
+  min-height: 350px;
 
-  padding: 60px;
+  display: flex;
+  flex-direction: column;
 
-  color: #71809a;
+  align-items: center;
+  justify-content: center;
+
+  color: #71819a;
+
+  font-size: 14px;
 }
 
-.courier-spinner {
+.spinner {
   width: 32px;
   height: 32px;
 
-  margin: 0 auto 15px;
+  margin-bottom: 14px;
 
-  border: 3px solid #dfe6f0;
-
-  border-top-color: #2868e8;
+  border: 3px solid #dce5f0;
+  border-top-color: #2878e8;
 
   border-radius: 50%;
 
-  animation: courier-spin 0.8s linear infinite;
+  animation: courierDashboardSpin 0.8s linear infinite;
 }
 
-@keyframes courier-spin {
+@keyframes courierDashboardSpin {
   to {
     transform: rotate(360deg);
   }
 }
 
 
-/* ================================
-   EMPTY
-================================ */
+/* =========================================
+   ERROR
+   ========================================= */
 
-.courier-empty {
-  background: white;
+.error-panel {
+  margin: 20px 24px;
 
-  border: 1px solid #e1e7ef;
+  padding: 14px 16px;
 
-  border-radius: 8px;
+  background: #fff4f4;
 
-  padding: 55px 25px;
+  border: 1px solid #f0cccc;
+  border-radius: 7px;
 
-  text-align: center;
+  color: #bd4141;
 
-  color: #71809a;
-
-  box-shadow: 0 4px 15px rgba(16, 33, 63, 0.05);
+  font-size: 13px;
+  line-height: 1.5;
 }
 
 
-/* ================================
+/* =========================================
+   EMPTY STATE
+   ========================================= */
+
+.empty-state {
+  min-height: 250px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 30px;
+
+  color: #71819a;
+
+  font-size: 14px;
+
+  text-align: center;
+}
+
+
+/* =========================================
    RESPONSIVE
-================================ */
+   ========================================= */
 
-@media (max-width: 800px) {
+@media (max-width: 900px) {
 
-  .courier-container {
-    width: calc(100% - 30px);
-    padding-top: 30px;
+  .page-section {
+    padding: 35px 20px 50px;
   }
 
-  .mission-stats {
-    grid-template-columns: 1fr;
+  .page-header h1 {
+    font-size: 28px;
   }
 
-  .courier-header h1 {
+  .assignments-card h2 {
+    font-size: 19px;
+  }
+
+  .courier-table {
+    min-width: 950px;
+  }
+}
+
+
+@media (max-width: 600px) {
+
+  .page-section {
+    padding: 28px 15px 40px;
+  }
+
+  .page-header > div {
+    padding-left: 13px;
+  }
+
+  .eyebrow {
+    font-size: 10px;
+  }
+
+  .page-header h1 {
     font-size: 25px;
+  }
+
+  .page-description {
+    font-size: 13px;
+  }
+
+  .assignments-card {
+    border-radius: 8px;
+  }
+
+  .assignments-card h2 {
+    padding: 17px 18px;
+    font-size: 18px;
+  }
+
+  .courier-table th {
+    padding: 13px 12px;
+  }
+
+  .courier-table td {
+    padding: 15px 12px;
   }
 }
