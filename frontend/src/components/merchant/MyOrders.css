@@ -15,31 +15,33 @@
 
 .page-header {
   max-width: 1150px;
-  margin: 0 auto 28px;
+  margin: 0 auto 30px;
 }
 
 .eyebrow {
-  margin: 0 0 8px;
+  margin: 0 0 9px;
   color: #1769e0;
-  font-size: 11px;
-  font-weight: 800;
+  font-size: 12px;
+  font-weight: 900;
   letter-spacing: 2px;
 }
 
 .page-header h1 {
   margin: 0;
   color: #10213d;
-  font-size: 32px;
-  font-weight: 800;
+  font-size: 34px;
+  font-weight: 900;
   letter-spacing: -0.7px;
+  line-height: 1.2;
 }
 
 .page-description {
-  max-width: 750px;
-  margin: 8px 0 0;
-  color: #718096;
-  font-size: 14px;
-  line-height: 1.5;
+  max-width: 850px;
+  margin: 9px 0 0;
+  color: #667895;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.55;
 }
 
 /* =========================================
@@ -49,13 +51,10 @@
 .merchant-orders-card {
   max-width: 1150px;
   margin: 0 auto;
-
   background: #ffffff;
-  border: 1px solid #e1e7ef;
-  border-radius: 10px;
-
-  box-shadow: 0 7px 24px rgba(20, 40, 70, 0.06);
-
+  border: 1px solid #dce4ee;
+  border-radius: 11px;
+  box-shadow: 0 9px 28px rgba(20, 40, 70, 0.08);
   overflow: hidden;
 }
 
@@ -76,9 +75,8 @@
   width: 100%;
   min-width: 950px;
   border-collapse: collapse;
-
   color: #263850;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 /* =========================================
@@ -86,20 +84,19 @@
    ========================================= */
 
 .merchant-orders-table thead {
-  background: #f8faff;
+  background: #f7f9fc;
 }
 
 .merchant-orders-table th {
-  padding: 15px 14px;
-
-  border-bottom: 1px solid #dfe6ef;
-
-  color: #506078;
-  font-size: 11px;
-  font-weight: 800;
+  padding: 17px 14px;
+  border-bottom: 1px solid #dbe3ed;
+  color: #405673;
+  font-size: 12px;
+  font-weight: 900;
   text-align: left;
   white-space: nowrap;
-  letter-spacing: 0.2px;
+  letter-spacing: 0.35px;
+  text-transform: uppercase;
 }
 
 /* =========================================
@@ -107,12 +104,11 @@
    ========================================= */
 
 .merchant-orders-table td {
-  padding: 15px 14px;
-
-  border-bottom: 1px solid #edf1f5;
-
-  color: #34445b;
-  font-size: 12px;
+  padding: 17px 14px;
+  border-bottom: 1px solid #e7ecf2;
+  color: #304865;
+  font-size: 14px;
+  font-weight: 600;
   white-space: nowrap;
 }
 
@@ -121,7 +117,7 @@
 }
 
 .merchant-orders-table tbody tr:hover {
-  background: #f8faff;
+  background: #f7faff;
 }
 
 .merchant-orders-table tbody tr:last-child td {
@@ -133,8 +129,8 @@
    ========================================= */
 
 .merchant-orders-table td:first-child {
-  color: #66758a;
-  font-weight: 700;
+  color: #526783;
+  font-weight: 800;
 }
 
 /* =========================================
@@ -142,8 +138,46 @@
    ========================================= */
 
 .merchant-orders-table .parcel-name {
-  color: #18345b;
-  font-weight: 750;
+  color: #142f55;
+  font-size: 14px;
+  font-weight: 900;
+}
+
+/* =========================================
+   MERCHANT / OUTLET
+   ========================================= */
+
+.merchant-orders-table td:nth-child(3) {
+  color: #29486f;
+  font-weight: 700;
+}
+
+/* =========================================
+   PICKUP / DESTINATION
+   ========================================= */
+
+.merchant-orders-table td:nth-child(4),
+.merchant-orders-table td:nth-child(5) {
+  color: #405673;
+  font-weight: 600;
+}
+
+/* =========================================
+   WEIGHT
+   ========================================= */
+
+.merchant-orders-table td:nth-child(6) {
+  color: #304865;
+  font-weight: 700;
+}
+
+/* =========================================
+   COURIER INFO
+   ========================================= */
+
+.merchant-orders-table td:nth-child(8) {
+  color: #29486f;
+  font-weight: 700;
 }
 
 /* =========================================
@@ -154,15 +188,14 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-
-  min-width: 62px;
-  padding: 5px 9px;
-
+  min-width: 75px;
+  min-height: 27px;
+  padding: 5px 11px;
+  box-sizing: border-box;
   border-radius: 20px;
-
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 900;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.6px;
 }
 
 /* OPEN */
@@ -175,7 +208,7 @@
 /* PENDING */
 
 .status-pending {
-  background: #fff5dc;
+  background: #fff2d2;
   color: #b57900;
 }
 
@@ -189,14 +222,14 @@
 /* COMPLETED */
 
 .status-completed {
-  background: #e1f8ec;
-  color: #13945b;
+  background: #ddf7e9;
+  color: #109257;
 }
 
 /* CANCELLED */
 
 .status-cancelled {
-  background: #ffe9e9;
+  background: #ffe8e8;
   color: #c44343;
 }
 
@@ -214,18 +247,14 @@
 .page-section > .error-panel {
   max-width: 1150px;
   margin: 0 auto 20px;
-
-  padding: 14px 17px;
-
+  padding: 15px 17px;
   box-sizing: border-box;
-
   border: 1px solid #f0cccc;
   border-radius: 8px;
-
   background: #fff5f5;
   color: #bd4141;
-
-  font-size: 13px;
+  font-size: 14px;
+  font-weight: 600;
   line-height: 1.5;
 }
 
@@ -235,26 +264,22 @@
 
 .page-section .loading-state {
   min-height: 500px;
-
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-
-  color: #6e7d91;
-  font-size: 14px;
+  color: #61738d;
+  font-size: 15px;
+  font-weight: 600;
 }
 
 .page-section .spinner {
   width: 30px;
   height: 30px;
-
   margin-bottom: 15px;
-
   border: 3px solid #dce5f0;
   border-top-color: #1769e0;
   border-radius: 50%;
-
   animation: ordersSpin 0.8s linear infinite;
 }
 
@@ -274,7 +299,11 @@
   }
 
   .page-header h1 {
-    font-size: 28px;
+    font-size: 30px;
+  }
+
+  .page-description {
+    font-size: 14px;
   }
 
   .merchant-orders-card {
@@ -288,10 +317,24 @@
   }
 
   .page-header h1 {
-    font-size: 25px;
+    font-size: 27px;
   }
 
   .page-description {
+    font-size: 13px;
+  }
+
+  .merchant-orders-table th {
+    padding: 14px 12px;
+    font-size: 10px;
+  }
+
+  .merchant-orders-table td {
+    padding: 15px 12px;
+    font-size: 13px;
+  }
+
+  .merchant-orders-table .parcel-name {
     font-size: 13px;
   }
 }
