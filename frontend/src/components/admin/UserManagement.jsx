@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 
 import adminService from "../../services/adminService";
 import EmptyState from "../common/EmptyState";
-
+import "./UserManagement.css";
 function UserManagement() {
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -69,7 +69,7 @@ function UserManagement() {
   };
 
   return (
-    <section className="page-section">
+    <section className="user-management-page">
       <div className="page-header">
         <div>
           <p className="eyebrow">ADMINISTRATION</p>
