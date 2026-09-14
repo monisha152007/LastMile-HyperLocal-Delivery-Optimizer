@@ -27,19 +27,33 @@ public class TaskDispatchService {
     }
 
     @Autowired
-    public TaskDispatchService(DeliveryTaskRepository deliveryTaskRepository,
-                               SystemUserRepository systemUserRepository) {
+    public TaskDispatchService(
+            DeliveryTaskRepository deliveryTaskRepository,
+            SystemUserRepository systemUserRepository) {
+
         this.deliveryTaskRepository = deliveryTaskRepository;
         this.systemUserRepository = systemUserRepository;
     }
 
-    public DeliveryTask assignTaskToCourier(Long taskId, Long courierId) {
+    public DeliveryTask assignTaskToCourier(
+            Long taskId,
+            Long courierId) {
 
-        DeliveryTask task = deliveryTaskRepository.findById(taskId)
-                .orElseThrow(() -> new ResourceNotFoundException("Task not found"));
+        DeliveryTask task =
+                deliveryTaskRepository.findById(taskId)
+                        .orElseThrow(
+                                () -> new ResourceNotFoundException(
+                                        "Task not found"
+                                )
+                        );
 
-        SystemUser courier = systemUserRepository.findById(courierId)
-                .orElseThrow(() -> new ResourceNotFoundException("Courier not found"));
+        SystemUser courier =
+                systemUserRepository.findById(courierId)
+                        .orElseThrow(
+                                () -> new ResourceNotFoundException(
+                                        "Courier not found"
+                                )
+                        );
 
         task.setCourier(courier);
         task.setStatus(TaskStatus.PENDING);
@@ -47,10 +61,17 @@ public class TaskDispatchService {
         return deliveryTaskRepository.save(task);
     }
 
-    public DeliveryTask updateTaskStatus(Long taskId, TaskStatus status) {
+    public DeliveryTask updateTaskStatus(
+            Long taskId,
+            TaskStatus status) {
 
-        DeliveryTask task = deliveryTaskRepository.findById(taskId)
-                .orElseThrow(() -> new ResourceNotFoundException("Task not found"));
+        DeliveryTask task =
+                deliveryTaskRepository.findById(taskId)
+                        .orElseThrow(
+                                () -> new ResourceNotFoundException(
+                                        "Task not found"
+                                )
+                        );
 
         task.setStatus(status);
 
@@ -59,7 +80,9 @@ public class TaskDispatchService {
 
     public List<DeliveryTask> getPendingTasks() {
 
-        return deliveryTaskRepository.findByStatus(TaskStatus.PENDING);
+        return deliveryTaskRepository.findByStatus(
+                TaskStatus.PENDING
+        );
     }
 
     public List<SystemUser> getAvailableCouriers() {
@@ -75,20 +98,42 @@ public class TaskDispatchService {
         return deliveryTaskRepository.findAll();
     }
 
-    public List<DeliveryTask> getCourierTasks(String username) {
+    public List<DeliveryTask> getCourierTasks(
+            String username) {
 
-        SystemUser courier = systemUserRepository.findByUsername(username)
-                .orElseThrow(() -> new ResourceNotFoundException("Courier not found"));
+        SystemUser courier =
+                systemUserRepository.findByUsername(username)
+                        .orElseThrow(
+                                () -> new ResourceNotFoundException(
+                                        "Courier not found"
+                                )
+                        );
 
-        return deliveryTaskRepository.findByCourierIdAndStatusIn(
-                courier.getId(),
-                List.of(TaskStatus.PENDING, TaskStatus.PICKED_UP)
+        /*
+         * Return ALL tasks assigned to this courier.
+         *
+         * This includes:
+         * PENDING
+         * PICKED_UP
+         * COMPLETED
+         * CANCELLED
+         *
+         * Completed tasks must be returned so that the
+         * Courier Home dashboard can correctly calculate
+         * "Missions Completed".
+         */
+        return deliveryTaskRepository.findByCourierId(
+                courier.getId()
         );
     }
 
     public DeliveryTask getTaskById(Long id) {
 
         return deliveryTaskRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Task not found"));
+                .orElseThrow(
+                        () -> new ResourceNotFoundException(
+                                "Task not found"
+                        )
+                );
     }
 }
