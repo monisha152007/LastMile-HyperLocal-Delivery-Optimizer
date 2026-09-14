@@ -1,296 +1,179 @@
-/* =========================================
-   LASTMILE LOGIN PAGE
-   ========================================= */
+import React, { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { useDispatch } from "react-redux";
 
-.login-page {
-  min-height: calc(100vh - 70px);
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background: #f4f7fb;
-  padding: 45px 20px;
-  box-sizing: border-box;
+import authService from "../services/authService";
+import { loginSuccess, loginFailure } from "../store/slices/authSlice";
+
+import "./Login.css";
+
+function Login() {
+  const navigate = useNavigate();
+  const dispatch = useDispatch();
+
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    setError("");
+
+    if (!username.trim() || !password.trim()) {
+      setError("Please enter your username and password.");
+      return;
+    }
+
+    setLoading(true);
+
+    try {
+      const data = await authService.login({
+        username: username.trim(),
+        password: password,
+      });
+
+      console.log("LOGIN RESPONSE:", data);
+
+      if (!data || !data.token) {
+        throw new Error("No token received from server.");
+      }
+
+      const user = {
+        username: data.username || username.trim(),
+        role: data.role,
+      };
+
+      localStorage.setItem("token", data.token);
+      localStorage.setItem("user", JSON.stringify(user));
+
+      dispatch(
+        loginSuccess({
+          token: data.token,
+          user: user,
+        })
+      );
+
+      if (user.role === "PLATFORM_ADMIN") {
+        navigate("/");
+      } else if (user.role === "DISPATCH_MANAGER") {
+        navigate("/");
+      } else if (user.role === "MERCHANT_PARTNER") {
+        navigate("/merchant");
+      } else if (user.role === "FIELD_COURIER") {
+        navigate("/courier");
+      } else {
+        navigate("/");
+      }
+    } catch (err) {
+      console.error("LOGIN ERROR:", err);
+
+      if (err.response?.status === 403) {
+        const message =
+          "Your access has been revoked by the administrator.";
+
+        setError(message);
+        dispatch(loginFailure(message));
+      } else if (err.response?.status === 401) {
+        const message =
+          "Login is invalid. Please check your credentials.";
+
+        setError(message);
+        dispatch(loginFailure(message));
+      } else {
+        const serverMessage =
+          typeof err.response?.data === "string"
+            ? err.response.data
+            : err.response?.data?.message;
+
+        const message =
+          serverMessage ||
+          err.message ||
+          "Unable to connect to the login server.";
+
+        setError(message);
+        dispatch(loginFailure(message));
+      }
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <main className="login-page">
+      <div className="login-card">
+        <div className="login-logo">LASTMILE</div>
+
+        <div className="login-heading">
+          <p className="login-eyebrow">LASTMILE LOGISTICS</p>
+
+          <h1>Secure Login</h1>
+
+          <p className="login-description">
+            Sign in to access the delivery management platform.
+          </p>
+        </div>
+
+        {error && (
+          <div className="login-error" role="alert">
+            {error}
+          </div>
+        )}
+
+        <form className="login-form" onSubmit={handleSubmit}>
+          <div className="login-field">
+            <label htmlFor="username">
+              Username
+            </label>
+
+            <input
+              id="username"
+              name="username"
+              type="text"
+              placeholder="e.g. dispatch_01"
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+              autoComplete="username"
+            />
+          </div>
+
+          <div className="login-field">
+            <label htmlFor="password">
+              Password
+            </label>
+
+            <input
+              id="password"
+              name="password"
+              type="password"
+              placeholder="••••••••"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              autoComplete="current-password"
+            />
+          </div>
+
+          <button
+            type="submit"
+            className="login-button"
+            disabled={loading}
+          >
+            {loading
+              ? "Verifying Identity..."
+              : "Login"}
+          </button>
+        </form>
+
+        <div className="register-link">
+          <span>Don't have an account?</span>{" "}
+          <Link to="/register">
+            Register
+          </Link>
+        </div>
+      </div>
+    </main>
+  );
 }
-
-/* =========================================
-   LOGIN CARD
-   ========================================= */
-
-.login-card {
-  width: 100%;
-  max-width: 430px;
-  background: #ffffff;
-  border-radius: 16px;
-  padding: 42px 40px 34px;
-  box-sizing: border-box;
-  border: 1px solid #e2e8f1;
-  box-shadow: 0 18px 45px rgba(17, 42, 80, 0.11);
-}
-
-/* =========================================
-   LOGO
-   ========================================= */
-
-.login-logo {
-  color: #10264a;
-  font-size: 24px;
-  font-weight: 800;
-  letter-spacing: 1px;
-  margin-bottom: 34px;
-}
-
-/* =========================================
-   HEADING
-   ========================================= */
-
-.login-heading {
-  margin-bottom: 27px;
-}
-
-.login-eyebrow {
-  margin: 0 0 9px;
-  color: #1769e8;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 1.8px;
-}
-
-.login-heading h1 {
-  margin: 0;
-  color: #10264a;
-  font-size: 31px;
-  font-weight: 800;
-  line-height: 1.2;
-  letter-spacing: -0.4px;
-}
-
-.login-description {
-  margin: 10px 0 0;
-  color: #71819a;
-  font-size: 13px;
-  line-height: 1.6;
-}
-
-/* =========================================
-   ERROR MESSAGE
-   ========================================= */
-
-.login-error {
-  background: #fff4f4;
-  border: 1px solid #f1cccc;
-  color: #bd3b3b;
-  border-radius: 8px;
-  padding: 11px 13px;
-  margin-bottom: 21px;
-  font-size: 12px;
-  line-height: 1.5;
-}
-
-/* =========================================
-   FORM
-   ========================================= */
-
-.login-form {
-  width: 100%;
-}
-
-/* =========================================
-   FORM FIELDS
-   ========================================= */
-
-.login-field {
-  margin-bottom: 20px;
-}
-
-.login-field label {
-  display: block;
-  color: #29486f;
-  font-size: 12px;
-  font-weight: 700;
-  margin-bottom: 7px;
-}
-
-/* Normal input */
-
-.login-field > input {
-  width: 100%;
-  height: 47px;
-  box-sizing: border-box;
-  border: 1px solid #d5deea;
-  border-radius: 8px;
-  background: #ffffff;
-  padding: 0 13px;
-  color: #172b4d;
-  font-size: 13px;
-  outline: none;
-  transition:
-    border-color 0.2s ease,
-    box-shadow 0.2s ease,
-    background 0.2s ease;
-}
-
-.login-field > input:hover {
-  border-color: #b9c7d8;
-}
-
-.login-field input::placeholder {
-  color: #a4b0c0;
-}
-
-/* =========================================
-   PASSWORD
-   ========================================= */
-
-.password-wrapper {
-  position: relative;
-  width: 100%;
-}
-
-.password-wrapper input {
-  width: 100%;
-  height: 47px;
-  box-sizing: border-box;
-  border: 1px solid #d5deea;
-  border-radius: 8px;
-  background: #ffffff;
-  padding: 0 72px 0 13px;
-  color: #172b4d;
-  font-size: 13px;
-  outline: none;
-  transition:
-    border-color 0.2s ease,
-    box-shadow 0.2s ease,
-    background 0.2s ease;
-}
-
-.password-wrapper input:hover {
-  border-color: #b9c7d8;
-}
-
-/* Focus */
-
-.login-field > input:focus,
-.password-wrapper input:focus {
-  border-color: #2878e8;
-  background: #ffffff;
-  box-shadow: 0 0 0 3px rgba(40, 120, 232, 0.11);
-}
-
-/* =========================================
-   SHOW / HIDE PASSWORD
-   ========================================= */
-
-.password-toggle {
-  position: absolute;
-  top: 50%;
-  right: 9px;
-  transform: translateY(-50%);
-  height: 30px;
-  padding: 0 8px;
-  border: none;
-  background: transparent;
-  color: #2878e8;
-  font-family: inherit;
-  font-size: 11px;
-  font-weight: 700;
-  cursor: pointer;
-  border-radius: 5px;
-}
-
-.password-toggle:hover {
-  color: #1769d5;
-  background: #f1f6ff;
-}
-
-/* =========================================
-   LOGIN BUTTON
-   ========================================= */
-
-.login-button {
-  width: 100%;
-  height: 48px;
-  margin-top: 7px;
-  border: none;
-  border-radius: 8px;
-  background: #2878e8;
-  color: #ffffff;
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-  transition:
-    background 0.2s ease,
-    transform 0.1s ease,
-    box-shadow 0.2s ease;
-}
-
-.login-button:hover:not(:disabled) {
-  background: #1769d5;
-  box-shadow: 0 7px 17px rgba(40, 120, 232, 0.22);
-  transform: translateY(-1px);
-}
-
-.login-button:active:not(:disabled) {
-  transform: translateY(0);
-}
-
-.login-button:disabled {
-  background: #91b8ee;
-  cursor: not-allowed;
-  box-shadow: none;
-}
-
-/* =========================================
-   REGISTER LINK
-   ========================================= */
-
-.register-link {
-  text-align: center;
-  margin-top: 20px;
-  color: #71819a;
-  font-size: 12px;
-}
-
-.register-link a {
-  color: #1769e8;
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.register-link a:hover {
-  text-decoration: underline;
-}
-
-/* =========================================
-   RESPONSIVE
-   ========================================= */
-
-@media (max-width: 600px) {
-  .login-page {
-    padding: 30px 15px;
-  }
-
-  .login-card {
-    max-width: 430px;
-    padding: 34px 25px 28px;
-    border-radius: 14px;
-  }
-
-  .login-logo {
-    margin-bottom: 28px;
-  }
-
-  .login-heading h1 {
-    font-size: 28px;
-  }
-}
-
-@media (max-width: 380px) {
-  .login-card {
-    padding: 30px 20px 25px;
-  }
-
-  .login-heading h1 {
-    font-size: 26px;
-  }
-}
+export default Login;
