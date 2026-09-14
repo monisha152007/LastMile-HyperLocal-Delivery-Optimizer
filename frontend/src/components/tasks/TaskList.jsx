@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
-
+import "./TaskList.css";
 import api from "../../services/api";
 import EmptyState from "../common/EmptyState";
 

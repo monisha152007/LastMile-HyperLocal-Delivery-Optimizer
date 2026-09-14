@@ -1,0 +1,768 @@
+/* =========================================
+   TASK LIST / LOGISTICS OPTIMIZATION QUEUE
+   ========================================= */
+
+.page-section {
+  min-height: calc(100vh - 70px);
+  padding: 45px 40px 60px;
+  box-sizing: border-box;
+  background: #f4f7fb;
+}
+
+
+/* =========================================
+   PAGE HEADER
+   ========================================= */
+
+.page-header {
+  max-width: 1040px;
+  margin: 0 auto 28px;
+}
+
+.eyebrow {
+  margin: 0 0 9px;
+
+  color: #1769e0;
+
+  font-size: 12px;
+  font-weight: 900;
+
+  letter-spacing: 2px;
+}
+
+.page-header h1 {
+  margin: 0;
+
+  color: #10213d;
+
+  font-size: 34px;
+  font-weight: 900;
+
+  line-height: 1.2;
+
+  letter-spacing: -0.6px;
+}
+
+.page-description {
+  margin: 9px 0 0;
+
+  color: #647895;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  line-height: 1.5;
+}
+
+
+/* =========================================
+   TABLE CARD
+   ========================================= */
+
+.table-card {
+  max-width: 1040px;
+
+  margin: 0 auto;
+
+  background: #ffffff;
+
+  border: 1px solid #dfe6ef;
+
+  border-radius: 11px;
+
+  box-shadow:
+    0 9px 28px rgba(17, 42, 80, 0.075);
+
+  overflow: hidden;
+}
+
+
+/* =========================================
+   TABLE WRAPPER
+   ========================================= */
+
+.table-wrapper {
+  width: 100%;
+
+  overflow-x: auto;
+}
+
+
+/* =========================================
+   TASK TABLE
+   ========================================= */
+
+.task-table {
+  width: 100%;
+
+  min-width: 850px;
+
+  border-collapse: collapse;
+
+  color: #263850;
+
+  font-size: 13px;
+}
+
+
+/* =========================================
+   TABLE HEADER
+   ========================================= */
+
+.task-table thead {
+  background: #f8faff;
+}
+
+.task-table th {
+  padding: 15px 12px;
+
+  border-bottom: 1px solid #dce4ee;
+
+  color: #50627a;
+
+  font-size: 10px;
+
+  font-weight: 900;
+
+  text-align: left;
+
+  white-space: nowrap;
+
+  letter-spacing: 0.8px;
+
+  text-transform: uppercase;
+}
+
+
+/* =========================================
+   TABLE BODY
+   ========================================= */
+
+.task-table td {
+  padding: 16px 12px;
+
+  border-bottom: 1px solid #edf1f5;
+
+  color: #4c607b;
+
+  font-size: 13px;
+
+  font-weight: 600;
+
+  white-space: nowrap;
+}
+
+.task-table tbody tr {
+  transition:
+    background 0.15s ease;
+}
+
+.task-table tbody tr:hover {
+  background: #f7faff;
+}
+
+.task-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+
+/* =========================================
+   TASK ID
+   ========================================= */
+
+.task-table td:first-child {
+  color: #657895;
+
+  font-weight: 800;
+}
+
+
+/* =========================================
+   PARCEL NAME
+   ========================================= */
+
+.task-table .parcel-name {
+  color: #152f54;
+
+  font-size: 13px;
+
+  font-weight: 900;
+}
+
+
+/* =========================================
+   STATUS BADGES
+   ========================================= */
+
+.status-badge {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  min-width: 65px;
+
+  padding: 5px 10px;
+
+  border-radius: 20px;
+
+  font-size: 9px;
+
+  font-weight: 900;
+
+  letter-spacing: 0.6px;
+
+  line-height: 1;
+
+  white-space: nowrap;
+}
+
+
+/* OPEN */
+
+.status-open {
+  background: #eaf2ff;
+
+  color: #1769e0;
+}
+
+
+/* PENDING */
+
+.status-pending {
+  background: #fff2d5;
+
+  color: #b57500;
+}
+
+
+/* PICKED UP */
+
+.status-picked {
+  background: #eee9ff;
+
+  color: #6545bd;
+}
+
+
+/* COMPLETED */
+
+.status-completed {
+  background: #def7e9;
+
+  color: #13945b;
+}
+
+
+/* CANCELLED */
+
+.status-cancelled {
+  background: #ffe7e7;
+
+  color: #c43d3d;
+}
+
+
+/* =========================================
+   ASSIGN BUTTON
+   ========================================= */
+
+.assign-button,
+.reassign-button {
+  min-width: 64px;
+
+  height: 30px;
+
+  padding: 0 12px;
+
+  border: none;
+
+  border-radius: 5px;
+
+  background: #286fe0;
+
+  color: #ffffff;
+
+  font-family: inherit;
+
+  font-size: 11px;
+
+  font-weight: 800;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    transform 0.15s ease,
+    box-shadow 0.2s ease;
+}
+
+.assign-button:hover,
+.reassign-button:hover {
+  background: #175cc8;
+
+  transform: translateY(-1px);
+
+  box-shadow:
+    0 4px 10px rgba(40, 111, 224, 0.22);
+}
+
+.assign-button:active,
+.reassign-button:active {
+  transform: translateY(0);
+}
+
+
+/* =========================================
+   NO ACTION
+   ========================================= */
+
+.no-action {
+  color: #a6b1c0;
+
+  font-size: 15px;
+
+  font-weight: 700;
+}
+
+
+/* =========================================
+   LOADING
+   ========================================= */
+
+.loading-state {
+  min-height: 500px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: center;
+
+  color: #647895;
+
+  font-size: 14px;
+
+  font-weight: 600;
+}
+
+.spinner {
+  width: 32px;
+  height: 32px;
+
+  margin-bottom: 15px;
+
+  border: 3px solid #dce5f0;
+
+  border-top-color: #1769e0;
+
+  border-radius: 50%;
+
+  animation: taskListSpin 0.8s linear infinite;
+}
+
+@keyframes taskListSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* =========================================
+   ERROR
+   ========================================= */
+
+.error-panel {
+  max-width: 1040px;
+
+  margin: 0 auto;
+
+  padding: 15px 17px;
+
+  box-sizing: border-box;
+
+  background: #fff4f4;
+
+  border: 1px solid #f0cccc;
+
+  border-radius: 8px;
+
+  color: #c13e3e;
+
+  font-size: 14px;
+
+  font-weight: 600;
+
+  line-height: 1.5;
+}
+
+
+/* =========================================
+   ASSIGN / REASSIGN MODAL
+   ========================================= */
+
+.modal-overlay {
+  position: fixed;
+
+  inset: 0;
+
+  z-index: 1000;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+
+  box-sizing: border-box;
+
+  background: rgba(10, 24, 45, 0.62);
+}
+
+.assign-modal {
+  width: 100%;
+
+  max-width: 420px;
+
+  background: #ffffff;
+
+  border-radius: 12px;
+
+  box-shadow:
+    0 20px 50px rgba(10, 30, 60, 0.25);
+
+  overflow: hidden;
+}
+
+
+/* =========================================
+   MODAL HEADER
+   ========================================= */
+
+.modal-header {
+  display: flex;
+
+  align-items: flex-start;
+
+  justify-content: space-between;
+
+  gap: 20px;
+
+  padding: 21px 22px;
+
+  border-bottom: 1px solid #e7edf4;
+}
+
+.modal-header .eyebrow {
+  margin-bottom: 6px;
+
+  font-size: 9px;
+}
+
+.modal-header h2 {
+  margin: 0;
+
+  color: #172f53;
+
+  font-size: 19px;
+
+  font-weight: 900;
+}
+
+.modal-header > div > p:last-child {
+  margin: 5px 0 0;
+
+  color: #8290a4;
+
+  font-size: 11px;
+
+  font-weight: 600;
+}
+
+.modal-close {
+  width: 30px;
+  height: 30px;
+
+  border: none;
+
+  border-radius: 50%;
+
+  background: #f1f5f9;
+
+  color: #718096;
+
+  font-size: 20px;
+
+  line-height: 1;
+
+  cursor: pointer;
+}
+
+.modal-close:hover {
+  background: #e7edf5;
+
+  color: #233a5d;
+}
+
+
+/* =========================================
+   MODAL BODY
+   ========================================= */
+
+.modal-body {
+  padding: 20px 22px;
+}
+
+.modal-description {
+  margin: 0 0 14px;
+
+  color: #687a93;
+
+  font-size: 12px;
+
+  font-weight: 600;
+}
+
+
+/* =========================================
+   COURIER LIST
+   ========================================= */
+
+.courier-list {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 9px;
+}
+
+.courier-option {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 15px;
+
+  padding: 10px;
+
+  border: 1px solid #dfe7f0;
+
+  border-radius: 7px;
+
+  background: #ffffff;
+
+  transition:
+    border-color 0.15s ease,
+    background 0.15s ease;
+}
+
+.courier-option:hover {
+  border-color: #bdd2ed;
+
+  background: #f8fbff;
+}
+
+.courier-info {
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  min-width: 0;
+}
+
+.courier-avatar {
+  width: 32px;
+  height: 32px;
+
+  min-width: 32px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: #e9f1ff;
+
+  color: #2878e8;
+
+  font-size: 13px;
+
+  font-weight: 900;
+}
+
+.courier-info strong {
+  display: block;
+
+  color: #203858;
+
+  font-size: 12px;
+
+  font-weight: 900;
+}
+
+.courier-info span {
+  display: block;
+
+  margin-top: 2px;
+
+  color: #8996a8;
+
+  font-size: 9px;
+
+  font-weight: 600;
+}
+
+.modal-assign-button {
+  height: 30px;
+
+  padding: 0 13px;
+
+  border: none;
+
+  border-radius: 5px;
+
+  background: #286fe0;
+
+  color: #ffffff;
+
+  font-family: inherit;
+
+  font-size: 10px;
+
+  font-weight: 800;
+
+  cursor: pointer;
+}
+
+.modal-assign-button:hover:not(:disabled) {
+  background: #175cc8;
+}
+
+.modal-assign-button:disabled {
+  opacity: 0.6;
+
+  cursor: not-allowed;
+}
+
+
+/* =========================================
+   EMPTY COURIER
+   ========================================= */
+
+.empty-courier {
+  padding: 20px;
+
+  text-align: center;
+
+  border: 1px dashed #d7e0eb;
+
+  border-radius: 7px;
+
+  color: #7d8ca1;
+
+  font-size: 12px;
+
+  font-weight: 600;
+}
+
+
+/* =========================================
+   MODAL FOOTER
+   ========================================= */
+
+.modal-footer {
+  display: flex;
+
+  justify-content: flex-end;
+
+  padding: 12px 18px;
+
+  border-top: 1px solid #e7edf4;
+}
+
+.cancel-button {
+  height: 32px;
+
+  padding: 0 14px;
+
+  border: 1px solid #d4deea;
+
+  border-radius: 5px;
+
+  background: #ffffff;
+
+  color: #61738c;
+
+  font-family: inherit;
+
+  font-size: 11px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+.cancel-button:hover:not(:disabled) {
+  background: #f6f8fb;
+}
+
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+
+@media (max-width: 900px) {
+
+  .page-section {
+    padding: 35px 20px 50px;
+  }
+
+  .page-header h1 {
+    font-size: 30px;
+  }
+
+  .table-card {
+    border-radius: 8px;
+  }
+}
+
+
+@media (max-width: 600px) {
+
+  .page-section {
+    padding: 28px 15px 40px;
+  }
+
+  .page-header h1 {
+    font-size: 26px;
+  }
+
+  .page-description {
+    font-size: 13px;
+  }
+
+  .task-table {
+    min-width: 780px;
+  }
+
+  .task-table th {
+    padding: 13px 10px;
+  }
+
+  .task-table td {
+    padding: 14px 10px;
+  }
+
+  .assign-modal {
+    max-width: 100%;
+  }
+}
