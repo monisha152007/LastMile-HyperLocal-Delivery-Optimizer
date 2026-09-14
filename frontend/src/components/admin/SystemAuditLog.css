@@ -1,0 +1,274 @@
+/* =========================================
+   SYSTEM AUDIT LOG PAGE
+   ========================================= */
+
+.system-audit-page {
+  min-height: calc(100vh - 70px);
+  padding: 45px 55px 60px;
+  box-sizing: border-box;
+  background: #f4f7fb;
+}
+
+/* =========================================
+   PAGE HEADER
+   ========================================= */
+
+.system-audit-page .page-header {
+  max-width: 1000px;
+  margin: 0 auto 30px;
+}
+
+.system-audit-page .eyebrow {
+  margin: 0 0 9px;
+  color: #1769e8;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.system-audit-page .page-header h1 {
+  margin: 0;
+  color: #10264a;
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+}
+
+.system-audit-page .page-description {
+  margin: 9px 0 0;
+  color: #667895;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+/* =========================================
+   TABLE CARD
+   ========================================= */
+
+.system-audit-page .table-card {
+  max-width: 1000px;
+  margin: 0 auto;
+  background: #ffffff;
+  border: 1px solid #dfe6ef;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(16, 38, 74, 0.08);
+}
+
+.system-audit-page .table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+/* =========================================
+   TABLE
+   ========================================= */
+
+.system-audit-page .task-table {
+  width: 100%;
+  min-width: 900px;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.system-audit-page .task-table thead {
+  background: #f7f9fc;
+}
+
+.system-audit-page .task-table th {
+  height: 50px;
+  padding: 0 14px;
+  text-align: left;
+  color: #526783;
+  border-bottom: 1px solid #dfe6ef;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.system-audit-page .task-table td {
+  height: 58px;
+  padding: 0 14px;
+  color: #405673;
+  border-bottom: 1px solid #e9edf3;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.system-audit-page .task-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.system-audit-page .task-table tbody tr {
+  transition: background 0.15s ease;
+}
+
+.system-audit-page .task-table tbody tr:hover {
+  background: #f8faff;
+}
+
+/* =========================================
+   TASK / PARCEL NAME
+   ========================================= */
+
+.system-audit-page .task-id {
+  color: #172f55;
+  font-weight: 750;
+}
+
+/* =========================================
+   MERCHANT & COURIER
+   ========================================= */
+
+.system-audit-page .task-table td:nth-child(3),
+.system-audit-page .task-table td:nth-child(4) {
+  color: #29486f;
+  font-weight: 600;
+}
+
+/* =========================================
+   STATUS BADGES
+   ========================================= */
+
+.system-audit-page .status-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 72px;
+  height: 25px;
+  padding: 0 10px;
+  box-sizing: border-box;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.system-audit-page .status-completed {
+  background: #d9f6e8;
+  color: #078348;
+}
+
+.system-audit-page .status-pending {
+  background: #fff0c9;
+  color: #c27a00;
+}
+
+.system-audit-page .status-picked_up {
+  background: #ebe4ff;
+  color: #6741d9;
+}
+
+.system-audit-page .status-open {
+  background: #e3efff;
+  color: #1769e8;
+}
+
+.system-audit-page .status-cancelled {
+  background: #ffe0e0;
+  color: #d52d2d;
+}
+
+.system-audit-page .status-unknown {
+  background: #edf0f4;
+  color: #667085;
+}
+
+/* =========================================
+   LOADING
+   ========================================= */
+
+.system-audit-page .loading-state {
+  max-width: 1000px;
+  min-height: 350px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #657793;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.system-audit-page .spinner {
+  width: 30px;
+  height: 30px;
+  margin-bottom: 15px;
+  border: 3px solid #dce5f0;
+  border-top-color: #1769e8;
+  border-radius: 50%;
+  animation: auditLogSpin 0.8s linear infinite;
+}
+
+@keyframes auditLogSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================
+   ERROR
+   ========================================= */
+
+.system-audit-page .error-panel {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 14px 16px;
+  box-sizing: border-box;
+  background: #fff4f4;
+  border: 1px solid #f0cccc;
+  border-radius: 8px;
+  color: #c03939;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+
+@media (max-width: 900px) {
+  .system-audit-page {
+    padding: 35px 25px 50px;
+  }
+
+  .system-audit-page .page-header h1 {
+    font-size: 30px;
+  }
+}
+
+@media (max-width: 600px) {
+  .system-audit-page {
+    padding: 28px 15px 40px;
+  }
+
+  .system-audit-page .page-header {
+    margin-bottom: 22px;
+  }
+
+  .system-audit-page .page-header h1 {
+    font-size: 27px;
+  }
+
+  .system-audit-page .page-description {
+    font-size: 14px;
+  }
+
+  .system-audit-page .task-table th {
+    height: 46px;
+    padding: 0 12px;
+    font-size: 10px;
+  }
+
+  .system-audit-page .task-table td {
+    height: 54px;
+    padding: 0 12px;
+    font-size: 13px;
+  }
+}

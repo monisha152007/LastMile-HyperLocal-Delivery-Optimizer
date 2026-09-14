@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import adminService from "../../services/adminService";
 import EmptyState from "../common/EmptyState";
+import "./SystemAuditLog.css";
 
 function SystemAuditLog() {
   const [tasks, setTasks] = useState([]);
@@ -42,7 +43,7 @@ function SystemAuditLog() {
 
   if (loading) {
     return (
-      <section className="page-section">
+      <section className="system-audit-page">
         <div className="loading-state">
           <div className="spinner"></div>
           <p>Loading System Audit Log...</p>
@@ -52,7 +53,7 @@ function SystemAuditLog() {
   }
 
   return (
-    <section className="page-section">
+    <section className="system-audit-page">
       <div className="page-header">
         <div>
           <p className="eyebrow">
@@ -132,6 +133,7 @@ function SystemAuditLog() {
                       {task.packageWeightKg ??
                         task.weight ??
                         "—"}
+
                       {(
                         task.packageWeightKg != null ||
                         task.weight != null
