@@ -15,6 +15,8 @@ public interface DeliveryTaskRepository extends JpaRepository<DeliveryTask, Long
             Long courierId,
             List<TaskStatus> statuses);
 
+    List<DeliveryTask> findByCourierId(Long courierId);
+
     List<DeliveryTask> findByMerchantId(Long merchantId);
 
     List<DeliveryTask> findByMerchantOwnerId(Long ownerId);
