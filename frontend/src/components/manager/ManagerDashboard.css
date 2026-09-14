@@ -5,11 +5,8 @@
 .manager-dashboard-page {
   width: 100%;
   max-width: 1120px;
-
   margin: 0 auto;
-
   padding: 48px 32px 70px;
-
   box-sizing: border-box;
 }
 
@@ -20,22 +17,16 @@
 
 .manager-header {
   display: flex;
-
   align-items: flex-start;
-
   gap: 17px;
-
-  margin-bottom: 30px;
+  margin-bottom: 32px;
 }
 
 .manager-header-accent {
   width: 5px;
   min-width: 5px;
-
   height: 108px;
-
   border-radius: 5px;
-
   background: #2878e8;
 }
 
@@ -44,53 +35,41 @@
 }
 
 .manager-eyebrow {
-  margin: 0 0 9px;
-
+  margin: 0 0 10px;
   color: #2878e8;
-
-  font-size: 10px;
-
-  font-weight: 800;
-
-  letter-spacing: 1.8px;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 2px;
 }
 
 .manager-header h1 {
   margin: 0;
-
   color: #10264a;
-
-  font-size: 36px;
-
-  font-weight: 800;
-
+  font-size: 38px;
+  font-weight: 900;
   line-height: 1.15;
+  letter-spacing: -0.7px;
 }
 
 .manager-subtitle {
-  margin: 9px 0 0;
-
-  color: #607590;
-
-  font-size: 14px;
-
-  font-weight: 600;
+  margin: 10px 0 0;
+  color: #526a88;
+  font-size: 15px;
+  font-weight: 700;
 }
 
 .manager-welcome {
   margin: 14px 0 0;
-
   max-width: 760px;
-
-  color: #7a8ba2;
-
-  font-size: 13px;
-
-  line-height: 1.6;
+  color: #71819a;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.65;
 }
 
 .manager-welcome strong {
   color: #29486f;
+  font-weight: 800;
 }
 
 
@@ -100,38 +79,31 @@
 
 .manager-stats-grid {
   display: grid;
-
-  grid-template-columns:
-    repeat(4, minmax(0, 1fr));
-
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 18px;
-
-  margin-bottom: 22px;
+  margin-bottom: 24px;
 }
 
 .manager-stat-card {
   display: flex;
-
   align-items: center;
+  gap: 15px;
 
-  gap: 14px;
+  min-height: 150px;
 
-  min-height: 142px;
-
-  padding: 21px;
+  padding: 23px;
 
   box-sizing: border-box;
 
   background: #ffffff;
 
-  border: 1px solid #e2e9f2;
-
+  border: 1px solid #dfe6ef;
   border-left: 4px solid #2878e8;
 
   border-radius: 11px;
 
   box-shadow:
-    0 7px 22px rgba(17, 42, 80, 0.055);
+    0 8px 24px rgba(17, 42, 80, 0.07);
 
   transition:
     transform 0.2s ease,
@@ -139,20 +111,19 @@
 }
 
 .manager-stat-card:hover {
-  transform: translateY(-2px);
+  transform: translateY(-3px);
 
   box-shadow:
-    0 11px 26px rgba(17, 42, 80, 0.09);
+    0 12px 28px rgba(17, 42, 80, 0.11);
 }
 
 .manager-stat-icon {
-  width: 46px;
-  height: 46px;
+  width: 48px;
+  height: 48px;
 
-  min-width: 46px;
+  min-width: 48px;
 
   display: flex;
-
   align-items: center;
   justify-content: center;
 
@@ -162,9 +133,8 @@
 
   color: #2878e8;
 
-  font-size: 21px;
-
-  font-weight: 800;
+  font-size: 22px;
+  font-weight: 900;
 }
 
 .manager-stat-content {
@@ -174,15 +144,17 @@
 .manager-stat-content span {
   display: block;
 
-  margin-bottom: 7px;
+  margin-bottom: 8px;
 
-  color: #8291a8;
+  color: #647894;
 
-  font-size: 9px;
+  font-size: 11px;
 
-  font-weight: 800;
+  font-weight: 900;
 
   letter-spacing: 1px;
+
+  text-transform: uppercase;
 }
 
 .manager-stat-content strong {
@@ -190,21 +162,23 @@
 
   color: #10264a;
 
-  font-size: 29px;
+  font-size: 34px;
 
   line-height: 1;
 
-  font-weight: 800;
+  font-weight: 900;
 }
 
 .manager-stat-content p {
-  margin: 7px 0 0;
+  margin: 8px 0 0;
 
-  color: #8b98aa;
+  color: #7a8ba2;
 
-  font-size: 10px;
+  font-size: 11px;
 
-  line-height: 1.4;
+  font-weight: 600;
+
+  line-height: 1.45;
 }
 
 
@@ -220,7 +194,7 @@
 
   gap: 18px;
 
-  margin-bottom: 22px;
+  margin-bottom: 24px;
 }
 
 .manager-summary-card {
@@ -232,30 +206,32 @@
 
   gap: 20px;
 
-  padding: 22px 24px;
+  padding: 24px;
 
   background: #ffffff;
 
-  border: 1px solid #e2e9f2;
+  border: 1px solid #dfe6ef;
 
   border-radius: 11px;
 
   box-shadow:
-    0 7px 20px rgba(17, 42, 80, 0.045);
+    0 8px 22px rgba(17, 42, 80, 0.06);
 }
 
 .manager-summary-label {
   display: block;
 
-  margin-bottom: 7px;
+  margin-bottom: 8px;
 
   color: #2878e8;
 
-  font-size: 9px;
+  font-size: 11px;
 
-  font-weight: 800;
+  font-weight: 900;
 
-  letter-spacing: 1.1px;
+  letter-spacing: 1.2px;
+
+  text-transform: uppercase;
 }
 
 .manager-summary-card h2 {
@@ -263,28 +239,30 @@
 
   color: #17345d;
 
-  font-size: 24px;
+  font-size: 26px;
 
-  font-weight: 800;
+  font-weight: 900;
 }
 
 .manager-summary-card p {
   max-width: 360px;
 
-  margin: 6px 0 0;
+  margin: 7px 0 0;
 
-  color: #7c8ca2;
+  color: #71819a;
 
-  font-size: 11px;
+  font-size: 12px;
 
-  line-height: 1.5;
+  font-weight: 600;
+
+  line-height: 1.55;
 }
 
 .manager-summary-number {
-  width: 52px;
-  height: 52px;
+  width: 54px;
+  height: 54px;
 
-  min-width: 52px;
+  min-width: 54px;
 
   display: flex;
 
@@ -297,9 +275,9 @@
 
   color: #2878e8;
 
-  font-size: 17px;
+  font-size: 18px;
 
-  font-weight: 800;
+  font-weight: 900;
 }
 
 
@@ -310,9 +288,9 @@
 .strategic-card {
   position: relative;
 
-  padding: 30px 34px;
+  padding: 32px 36px;
 
-  margin-bottom: 30px;
+  margin-bottom: 32px;
 
   overflow: hidden;
 
@@ -325,7 +303,7 @@
   border-radius: 14px;
 
   box-shadow:
-    0 12px 28px rgba(18, 40, 75, 0.15);
+    0 12px 30px rgba(18, 40, 75, 0.16);
 }
 
 .strategic-card::after {
@@ -353,33 +331,37 @@
 }
 
 .strategic-label {
-  margin: 0 0 9px;
+  margin: 0 0 10px;
 
-  color: #42a1ff;
+  color: #58a9ff;
 
   font-size: 12px;
 
-  font-weight: 800;
+  font-weight: 900;
 
-  letter-spacing: 1.4px;
+  letter-spacing: 1.5px;
+
+  text-transform: uppercase;
 }
 
 .strategic-card h2 {
-  margin: 0 0 9px;
+  margin: 0 0 10px;
 
   color: #ffffff;
 
-  font-size: 22px;
+  font-size: 24px;
 
-  font-weight: 800;
+  font-weight: 900;
 }
 
 .strategic-card p:last-child {
   margin: 0;
 
-  color: #d3dfef;
+  color: #d8e3f1;
 
-  font-size: 13px;
+  font-size: 14px;
+
+  font-weight: 600;
 
   line-height: 1.7;
 }
@@ -390,23 +372,25 @@
    ========================================= */
 
 .manager-actions {
-  margin-top: 3px;
+  margin-top: 5px;
 }
 
 .manager-actions-heading {
-  margin-bottom: 15px;
+  margin-bottom: 17px;
 }
 
 .manager-actions-heading p {
-  margin: 0 0 5px;
+  margin: 0 0 6px;
 
   color: #2878e8;
 
-  font-size: 9px;
+  font-size: 10px;
 
-  font-weight: 800;
+  font-weight: 900;
 
-  letter-spacing: 1.4px;
+  letter-spacing: 1.5px;
+
+  text-transform: uppercase;
 }
 
 .manager-actions-heading h2 {
@@ -414,9 +398,9 @@
 
   color: #17345d;
 
-  font-size: 22px;
+  font-size: 24px;
 
-  font-weight: 800;
+  font-weight: 900;
 }
 
 .manager-action-grid {
@@ -433,20 +417,20 @@
 
   gap: 17px;
 
-  padding: 23px;
+  padding: 24px;
 
   box-sizing: border-box;
 
   background: #ffffff;
 
-  border: 1px solid #e2e9f2;
+  border: 1px solid #dfe6ef;
 
   border-radius: 11px;
 
   text-decoration: none;
 
   box-shadow:
-    0 7px 20px rgba(17, 42, 80, 0.045);
+    0 8px 22px rgba(17, 42, 80, 0.055);
 
   transition:
     transform 0.2s ease,
@@ -455,19 +439,19 @@
 }
 
 .manager-action-card:hover {
-  transform: translateY(-2px);
+  transform: translateY(-3px);
 
   border-color: #bed3ed;
 
   box-shadow:
-    0 12px 26px rgba(17, 42, 80, 0.08);
+    0 12px 28px rgba(17, 42, 80, 0.09);
 }
 
 .manager-action-icon {
-  width: 46px;
-  height: 46px;
+  width: 48px;
+  height: 48px;
 
-  min-width: 46px;
+  min-width: 48px;
 
   display: flex;
 
@@ -480,9 +464,9 @@
 
   color: #2878e8;
 
-  font-size: 19px;
+  font-size: 20px;
 
-  font-weight: 800;
+  font-weight: 900;
 }
 
 .manager-action-card span {
@@ -490,13 +474,15 @@
 
   margin-bottom: 6px;
 
-  color: #8492a8;
+  color: #71819a;
 
-  font-size: 9px;
+  font-size: 10px;
 
-  font-weight: 800;
+  font-weight: 900;
 
   letter-spacing: 1px;
+
+  text-transform: uppercase;
 }
 
 .manager-action-card h3 {
@@ -504,17 +490,19 @@
 
   color: #17345d;
 
-  font-size: 16px;
+  font-size: 17px;
 
-  font-weight: 800;
+  font-weight: 900;
 }
 
 .manager-action-card p {
   margin: 0;
 
-  color: #7a8aa0;
+  color: #71819a;
 
-  font-size: 11px;
+  font-size: 12px;
+
+  font-weight: 600;
 
   line-height: 1.55;
 }
@@ -526,9 +514,9 @@
 
   color: #2878e8;
 
-  font-size: 10px;
+  font-size: 11px;
 
-  font-weight: 800;
+  font-weight: 900;
 }
 
 .manager-action-info {
@@ -538,10 +526,10 @@
 .manager-action-info:hover {
   transform: none;
 
-  border-color: #e2e9f2;
+  border-color: #dfe6ef;
 
   box-shadow:
-    0 7px 20px rgba(17, 42, 80, 0.045);
+    0 8px 22px rgba(17, 42, 80, 0.055);
 }
 
 .manager-action-info strong {
@@ -564,9 +552,11 @@
 
   justify-content: center;
 
-  color: #74849a;
+  color: #667895;
 
-  font-size: 13px;
+  font-size: 14px;
+
+  font-weight: 600;
 }
 
 .manager-spinner {
@@ -607,7 +597,11 @@
 
   color: #c43e3e;
 
-  font-size: 13px;
+  font-size: 14px;
+
+  font-weight: 600;
+
+  line-height: 1.5;
 }
 
 
@@ -650,7 +644,7 @@
   }
 
   .manager-header h1 {
-    font-size: 27px;
+    font-size: 29px;
   }
 
   .manager-subtitle {
@@ -658,7 +652,7 @@
   }
 
   .manager-welcome {
-    font-size: 12px;
+    font-size: 13px;
   }
 
   .manager-stats-grid,
@@ -666,15 +660,27 @@
     grid-template-columns: 1fr;
   }
 
+  .manager-stat-card {
+    min-height: 135px;
+  }
+
+  .manager-stat-content strong {
+    font-size: 31px;
+  }
+
   .strategic-card {
-    padding: 25px 22px;
+    padding: 27px 22px;
   }
 
   .strategic-card h2 {
-    font-size: 19px;
+    font-size: 21px;
+  }
+
+  .strategic-card p:last-child {
+    font-size: 13px;
   }
 
   .manager-summary-card {
-    padding: 20px;
+    padding: 21px;
   }
 }
