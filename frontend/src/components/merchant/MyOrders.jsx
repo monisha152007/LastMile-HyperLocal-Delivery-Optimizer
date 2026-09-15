@@ -2,21 +2,28 @@ import React, { useEffect, useState } from "react";
 import merchantService from "../../services/merchantService";
 import EmptyState from "../common/EmptyState";
 import "./MyOrders.css";
+
 function MyOrders() {
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [deletingId, setDeletingId] = useState(null);
+
   useEffect(() => {
     loadOrders();
   }, []);
+
   const loadOrders = async () => {
     try {
       setLoading(true);
       setError("");
+
       const data = await merchantService.getMyTasks();
+
       const list = Array.isArray(data)
         ? data
         : data?.content || [];
+
       setOrders(list);
     } catch (err) {
       console.error("Failed to load orders:", err);
@@ -29,6 +36,41 @@ function MyOrders() {
       );
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleDelete = async (task) => {
+    const parcelName =
+      task?.parcelName ||
+      task?.name ||
+      `Task #${task?.id}`;
+
+    const confirmed = window.confirm(
+      `Are you sure you want to delete "${parcelName}"? This action cannot be undone.`
+    );
+
+    if (!confirmed) {
+      return;
+    }
+
+    try {
+      setDeletingId(task.id);
+      setError("");
+
+      await merchantService.deleteTask(task.id);
+
+      await loadOrders();
+    } catch (err) {
+      console.error("Failed to delete order:", err);
+
+      setError(
+        err.response?.data?.message ||
+          err.response?.data ||
+          err.message ||
+          "Unable to delete this parcel."
+      );
+    } finally {
+      setDeletingId(null);
     }
   };
 
@@ -124,7 +166,6 @@ function MyOrders() {
         </div>
       </div>
 
-
       {/* ERROR */}
 
       {error && (
@@ -132,7 +173,6 @@ function MyOrders() {
           {String(error)}
         </div>
       )}
-
 
       {/* EMPTY */}
 
@@ -159,10 +199,10 @@ function MyOrders() {
                   <th>Weight</th>
                   <th>Status</th>
                   <th>Courier Info</th>
+                  <th>Actions</th>
                 </tr>
 
               </thead>
-
 
               <tbody>
 
@@ -176,7 +216,6 @@ function MyOrders() {
                       {task.id ?? "—"}
                     </td>
 
-
                     {/* PARCEL */}
 
                     <td className="parcel-name">
@@ -185,13 +224,11 @@ function MyOrders() {
                         "—"}
                     </td>
 
-
                     {/* STORE */}
 
                     <td>
                       {getStoreName(task)}
                     </td>
-
 
                     {/* PICKUP */}
 
@@ -201,7 +238,6 @@ function MyOrders() {
                         "—"}
                     </td>
 
-
                     {/* DESTINATION */}
 
                     <td>
@@ -209,7 +245,6 @@ function MyOrders() {
                         task.destinationAddress ||
                         "—"}
                     </td>
-
 
                     {/* WEIGHT */}
 
@@ -224,7 +259,6 @@ function MyOrders() {
                       ) !== undefined &&
                         " kg"}
                     </td>
-
 
                     {/* STATUS */}
 
@@ -241,11 +275,29 @@ function MyOrders() {
 
                     </td>
 
-
                     {/* COURIER */}
 
                     <td>
                       {getCourierName(task)}
+                    </td>
+
+                    {/* DELETE */}
+
+                    <td className="order-action-cell">
+
+                      <button
+                        type="button"
+                        className="delete-order-button"
+                        onClick={() =>
+                          handleDelete(task)
+                        }
+                        disabled={deletingId === task.id}
+                      >
+                        {deletingId === task.id
+                          ? "Deleting..."
+                          : "Delete"}
+                      </button>
+
                     </td>
 
                   </tr>
