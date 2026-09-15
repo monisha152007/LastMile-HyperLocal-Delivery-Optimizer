@@ -3,6 +3,7 @@ import React, { useEffect, useState } from "react";
 import adminService from "../../services/adminService";
 import EmptyState from "../common/EmptyState";
 import "./UserManagement.css";
+
 function UserManagement() {
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -68,8 +69,29 @@ function UserManagement() {
     }
   };
 
+  const handleDeleteUser = async (user) => {
+    const confirmed = window.confirm(
+      `Are you sure you want to permanently delete ${user.username}? This action cannot be undone.`
+    );
+
+    if (!confirmed) {
+      return;
+    }
+
+    try {
+      await adminService.deleteUser(user.id);
+      await loadUsers();
+    } catch (err) {
+      window.alert(
+        err.response?.data?.message ||
+          err.response?.data ||
+          "Unable to delete user."
+      );
+    }
+  };
+
   return (
-    <section className="user-management-page">
+    <section className="page-section">
       <div className="page-header">
         <div>
           <p className="eyebrow">ADMINISTRATION</p>
@@ -85,7 +107,10 @@ function UserManagement() {
       {loading ? (
         <div className="loading-state">
           <div className="spinner"></div>
-          <p>Syncing Personnel Database...</p>
+
+          <p>
+            Syncing Personnel Database...
+          </p>
         </div>
       ) : error ? (
         <div className="error-panel">
@@ -117,7 +142,9 @@ function UserManagement() {
 
                   return (
                     <tr key={user.id}>
-                      <td>#{user.id}</td>
+                      <td>
+                        #{user.id}
+                      </td>
 
                       <td className="task-id">
                         {user.username}
@@ -146,21 +173,33 @@ function UserManagement() {
                       </td>
 
                       <td>
-                        <button
-                          type="button"
-                          className={
-                            active
-                              ? "danger-button"
-                              : "small-button"
-                          }
-                          onClick={() =>
-                            handleToggleStatus(user)
-                          }
-                        >
-                          {active
-                            ? "Revoke"
-                            : "Restore"}
-                        </button>
+                        <div className="user-action-buttons">
+                          <button
+                            type="button"
+                            className={
+                              active
+                                ? "danger-button"
+                                : "small-button"
+                            }
+                            onClick={() =>
+                              handleToggleStatus(user)
+                            }
+                          >
+                            {active
+                              ? "Revoke"
+                              : "Restore"}
+                          </button>
+
+                          <button
+                            type="button"
+                            className="delete-button"
+                            onClick={() =>
+                              handleDeleteUser(user)
+                            }
+                          >
+                            Delete
+                          </button>
+                        </div>
                       </td>
                     </tr>
                   );

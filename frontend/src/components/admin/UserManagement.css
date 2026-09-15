@@ -303,3 +303,50 @@
     font-size: 13px;
   }
 }
+/* =========================================
+   USER ACTION BUTTONS
+   ========================================= */
+
+.user-action-buttons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.delete-button {
+  border: 1px solid #e6bcbc;
+  background: #fff4f4;
+  color: #c03939;
+  padding: 8px 13px;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.delete-button:hover {
+  background: #ffe5e5;
+  border-color: #d99595;
+  color: #a92f2f;
+}
+
+.delete-button:active {
+  transform: translateY(1px);
+}
+
+@media (max-width: 700px) {
+  .user-action-buttons {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .user-action-buttons button {
+    width: 100%;
+  }
+}
