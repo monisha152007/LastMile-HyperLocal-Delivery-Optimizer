@@ -11,6 +11,7 @@ import com.example.demo.repository.MerchantStoreRepository;
 import com.example.demo.repository.SystemUserRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
 import java.util.List;
 
 @Service
@@ -20,9 +21,12 @@ public class MerchantStoreService {
     private final MerchantStoreRepository merchantStoreRepository;
     private final DeliveryTaskRepository deliveryTaskRepository;
     private final SystemUserRepository systemUserRepository;
-    public MerchantStoreService(MerchantStoreRepository merchantStoreRepository,
-                                DeliveryTaskRepository deliveryTaskRepository,
-                                SystemUserRepository systemUserRepository) {
+
+    public MerchantStoreService(
+            MerchantStoreRepository merchantStoreRepository,
+            DeliveryTaskRepository deliveryTaskRepository,
+            SystemUserRepository systemUserRepository) {
+
         this.merchantStoreRepository = merchantStoreRepository;
         this.deliveryTaskRepository = deliveryTaskRepository;
         this.systemUserRepository = systemUserRepository;
@@ -64,5 +68,23 @@ public class MerchantStoreService {
                 .orElseThrow(() -> new ResourceNotFoundException("User not found"));
 
         return deliveryTaskRepository.findByMerchantOwnerId(owner.getId());
+    }
+
+    public void deleteTask(Long taskId, String username) {
+
+        SystemUser owner = systemUserRepository.findByUsername(username)
+                .orElseThrow(() -> new ResourceNotFoundException("User not found"));
+
+        DeliveryTask task = deliveryTaskRepository.findById(taskId)
+                .orElseThrow(() -> new ResourceNotFoundException("Parcel not found"));
+
+        if (task.getMerchant() == null ||
+                task.getMerchant().getOwner() == null ||
+                !task.getMerchant().getOwner().getId().equals(owner.getId())) {
+
+            throw new ResourceNotFoundException("Parcel not found");
+        }
+
+        deliveryTaskRepository.delete(task);
     }
 }

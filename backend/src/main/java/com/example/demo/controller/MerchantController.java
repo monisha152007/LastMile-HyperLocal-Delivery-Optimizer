@@ -40,4 +40,17 @@ public class MerchantController {
     public Object myTasks(Authentication authentication) {
         return merchantStoreService.getTasksByOwner(authentication.getName());
     }
+
+    @DeleteMapping("/tasks/{id}")
+    public String deleteTask(
+            @PathVariable Long id,
+            Authentication authentication) {
+
+        merchantStoreService.deleteTask(
+                id,
+                authentication.getName()
+        );
+
+        return "Parcel deleted successfully";
+    }
 }

@@ -26,6 +26,14 @@ const merchantService = {
     return response.data;
   },
 
+  deleteTask: async (taskId) => {
+    const response = await api.delete(
+      `/api/merchants/tasks/${taskId}`
+    );
+
+    return response.data;
+  },
+
 };
 
 export default merchantService;
