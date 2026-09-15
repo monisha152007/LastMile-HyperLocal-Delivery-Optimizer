@@ -384,3 +384,258 @@
     padding: 8px 12px;
   }
 }
+/* =========================================
+   ORDER ACTIONS
+   ========================================= */
+
+.order-action-cell {
+  text-align: center;
+}
+
+.order-action-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.edit-order-button,
+.delete-order-button {
+  min-width: 62px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 900;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.1s ease;
+}
+
+.edit-order-button {
+  border: 1px solid #b9d0ed;
+  background: #eef5ff;
+  color: #1769e0;
+}
+
+.edit-order-button:hover:not(:disabled) {
+  background: #dceaff;
+  border-color: #91b7e8;
+}
+
+.delete-order-button {
+  border: 1px solid #e4bcbc;
+  background: #fff4f4;
+  color: #c03939;
+}
+
+.delete-order-button:hover:not(:disabled) {
+  background: #ffe5e5;
+  border-color: #d99595;
+  color: #a92f2f;
+}
+
+.edit-order-button:active:not(:disabled),
+.delete-order-button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.edit-order-button:disabled,
+.delete-order-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.locked-order-text {
+  color: #8996a8;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+}
+
+/* =========================================
+   EDIT MODAL
+   ========================================= */
+
+.edit-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  box-sizing: border-box;
+  background: rgba(16, 33, 61, 0.48);
+}
+
+.edit-modal {
+  width: min(560px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #ffffff;
+  border: 1px solid #dce4ee;
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(16, 33, 61, 0.25);
+}
+
+.edit-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 25px 27px 18px;
+  border-bottom: 1px solid #e5ebf2;
+}
+
+.edit-modal-header .eyebrow {
+  margin-bottom: 6px;
+}
+
+.edit-modal-header h2 {
+  margin: 0;
+  color: #10213d;
+  font-size: 25px;
+  font-weight: 900;
+}
+
+.edit-modal-header p:last-child {
+  margin: 7px 0 0;
+  color: #718198;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.edit-modal-close {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border: 1px solid #dce4ee;
+  border-radius: 6px;
+  background: #f7f9fc;
+  color: #526783;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.edit-modal-close:hover {
+  background: #edf2f8;
+  color: #10213d;
+}
+
+.edit-parcel-form {
+  padding: 24px 27px 27px;
+}
+
+.edit-form-group {
+  margin-bottom: 18px;
+}
+
+.edit-form-group label {
+  display: block;
+  margin-bottom: 7px;
+  color: #263f60;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.edit-form-group input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  box-sizing: border-box;
+  border: 1px solid #cfd9e6;
+  border-radius: 6px;
+  outline: none;
+  background: #ffffff;
+  color: #263850;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.edit-form-group input:focus {
+  border-color: #1769e0;
+  box-shadow: 0 0 0 3px rgba(23, 105, 224, 0.1);
+}
+
+.edit-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px solid #e5ebf2;
+}
+
+.cancel-edit-button,
+.save-edit-button {
+  padding: 10px 18px;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.cancel-edit-button {
+  border: 1px solid #ccd7e4;
+  background: #ffffff;
+  color: #526783;
+}
+
+.cancel-edit-button:hover {
+  background: #f5f7fa;
+}
+
+.save-edit-button {
+  border: 1px solid #1769e0;
+  background: #1769e0;
+  color: #ffffff;
+}
+
+.save-edit-button:hover {
+  background: #125bc4;
+}
+
+/* =========================================
+   RESPONSIVE ACTIONS
+   ========================================= */
+
+@media (max-width: 600px) {
+  .order-action-buttons {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .edit-order-button,
+  .delete-order-button {
+    width: 100%;
+  }
+
+  .edit-modal-overlay {
+    padding: 15px;
+  }
+
+  .edit-modal-header,
+  .edit-parcel-form {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .edit-modal-actions {
+    flex-direction: column-reverse;
+  }
+
+  .cancel-edit-button,
+  .save-edit-button {
+    width: 100%;
+  }
+}
