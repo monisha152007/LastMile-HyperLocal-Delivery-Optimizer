@@ -7,7 +7,16 @@ function MyOrders() {
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+
   const [deletingId, setDeletingId] = useState(null);
+  const [editingId, setEditingId] = useState(null);
+
+  const [editForm, setEditForm] = useState({
+    parcelName: "",
+    pickupLocation: "",
+    deliveryLocation: "",
+    packageWeightKg: "",
+  });
 
   useEffect(() => {
     loadOrders();
@@ -36,6 +45,88 @@ function MyOrders() {
       );
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleEditClick = (task) => {
+    setEditingId(task.id);
+
+    setEditForm({
+      parcelName: task.parcelName || task.name || "",
+      pickupLocation:
+        task.pickupLocation ||
+        task.pickupAddress ||
+        "",
+      deliveryLocation:
+        task.deliveryLocation ||
+        task.destinationAddress ||
+        "",
+      packageWeightKg:
+        task.packageWeightKg ??
+        task.weight ??
+        "",
+    });
+
+    setError("");
+  };
+
+  const handleEditChange = (event) => {
+    const { name, value } = event.target;
+
+    setEditForm((previous) => ({
+      ...previous,
+      [name]: value,
+    }));
+  };
+
+  const handleEditSubmit = async (event) => {
+    event.preventDefault();
+
+    if (!editForm.parcelName.trim()) {
+      setError("Parcel name is required.");
+      return;
+    }
+
+    if (!editForm.pickupLocation.trim()) {
+      setError("Pickup location is required.");
+      return;
+    }
+
+    if (!editForm.deliveryLocation.trim()) {
+      setError("Destination address is required.");
+      return;
+    }
+
+    if (
+      editForm.packageWeightKg === "" ||
+      Number(editForm.packageWeightKg) <= 0
+    ) {
+      setError("Package weight must be greater than 0.");
+      return;
+    }
+
+    try {
+      setError("");
+
+      await merchantService.updateTask(editingId, {
+        parcelName: editForm.parcelName.trim(),
+        pickupLocation: editForm.pickupLocation.trim(),
+        deliveryLocation: editForm.deliveryLocation.trim(),
+        packageWeightKg: Number(editForm.packageWeightKg),
+      });
+
+      setEditingId(null);
+
+      await loadOrders();
+    } catch (err) {
+      console.error("Failed to update order:", err);
+
+      setError(
+        err.response?.data?.message ||
+          err.response?.data ||
+          err.message ||
+          "Unable to update this parcel."
+      );
     }
   };
 
@@ -74,7 +165,6 @@ function MyOrders() {
     }
   };
 
-  // Safely display store/merchant objects
   const getStoreName = (task) => {
     if (!task) return "—";
 
@@ -133,6 +223,13 @@ function MyOrders() {
     ).toLowerCase()}`;
   };
 
+  const canModify = (status) => {
+    return (
+      status !== "COMPLETED" &&
+      status !== "CANCELLED"
+    );
+  };
+
   if (loading) {
     return (
       <section className="page-section">
@@ -146,8 +243,6 @@ function MyOrders() {
 
   return (
     <section className="page-section">
-
-      {/* HEADER */}
 
       <div className="page-header">
         <div>
@@ -166,15 +261,11 @@ function MyOrders() {
         </div>
       </div>
 
-      {/* ERROR */}
-
       {error && (
         <div className="error-panel">
           {String(error)}
         </div>
       )}
-
-      {/* EMPTY */}
 
       {!error && orders.length === 0 ? (
         <EmptyState
@@ -189,7 +280,6 @@ function MyOrders() {
             <table className="merchant-orders-table">
 
               <thead>
-
                 <tr>
                   <th>Task ID</th>
                   <th>Parcel Name</th>
@@ -201,7 +291,6 @@ function MyOrders() {
                   <th>Courier Info</th>
                   <th>Actions</th>
                 </tr>
-
               </thead>
 
               <tbody>
@@ -210,13 +299,9 @@ function MyOrders() {
 
                   <tr key={task.id}>
 
-                    {/* TASK ID */}
-
                     <td>
                       {task.id ?? "—"}
                     </td>
-
-                    {/* PARCEL */}
 
                     <td className="parcel-name">
                       {task.parcelName ||
@@ -224,13 +309,9 @@ function MyOrders() {
                         "—"}
                     </td>
 
-                    {/* STORE */}
-
                     <td>
                       {getStoreName(task)}
                     </td>
-
-                    {/* PICKUP */}
 
                     <td>
                       {task.pickupLocation ||
@@ -238,15 +319,11 @@ function MyOrders() {
                         "—"}
                     </td>
 
-                    {/* DESTINATION */}
-
                     <td>
                       {task.deliveryLocation ||
                         task.destinationAddress ||
                         "—"}
                     </td>
-
-                    {/* WEIGHT */}
 
                     <td>
                       {task.packageWeightKg ??
@@ -260,10 +337,7 @@ function MyOrders() {
                         " kg"}
                     </td>
 
-                    {/* STATUS */}
-
                     <td>
-
                       <span
                         className={getStatusClass(
                           task.status
@@ -272,31 +346,51 @@ function MyOrders() {
                         {task.status ||
                           "UNKNOWN"}
                       </span>
-
                     </td>
-
-                    {/* COURIER */}
 
                     <td>
                       {getCourierName(task)}
                     </td>
 
-                    {/* DELETE */}
-
                     <td className="order-action-cell">
 
-                      <button
-                        type="button"
-                        className="delete-order-button"
-                        onClick={() =>
-                          handleDelete(task)
-                        }
-                        disabled={deletingId === task.id}
-                      >
-                        {deletingId === task.id
-                          ? "Deleting..."
-                          : "Delete"}
-                      </button>
+                      {canModify(task.status) ? (
+                        <div className="order-action-buttons">
+
+                          <button
+                            type="button"
+                            className="edit-order-button"
+                            onClick={() =>
+                              handleEditClick(task)
+                            }
+                            disabled={
+                              deletingId === task.id
+                            }
+                          >
+                            Edit
+                          </button>
+
+                          <button
+                            type="button"
+                            className="delete-order-button"
+                            onClick={() =>
+                              handleDelete(task)
+                            }
+                            disabled={
+                              deletingId === task.id
+                            }
+                          >
+                            {deletingId === task.id
+                              ? "Deleting..."
+                              : "Delete"}
+                          </button>
+
+                        </div>
+                      ) : (
+                        <span className="locked-order-text">
+                          Locked
+                        </span>
+                      )}
 
                     </td>
 
@@ -313,6 +407,141 @@ function MyOrders() {
         </div>
 
       ) : null}
+
+      {/* EDIT MODAL */}
+
+      {editingId !== null && (
+        <div
+          className="edit-modal-overlay"
+          onClick={() => setEditingId(null)}
+        >
+          <div
+            className="edit-modal"
+            onClick={(event) =>
+              event.stopPropagation()
+            }
+          >
+
+            <div className="edit-modal-header">
+              <div>
+                <p className="eyebrow">
+                  MERCHANT OPERATIONS
+                </p>
+
+                <h2>Edit Parcel</h2>
+
+                <p>
+                  Update the delivery information below.
+                </p>
+              </div>
+
+              <button
+                type="button"
+                className="edit-modal-close"
+                onClick={() =>
+                  setEditingId(null)
+                }
+              >
+                ×
+              </button>
+            </div>
+
+            <form
+              className="edit-parcel-form"
+              onSubmit={handleEditSubmit}
+            >
+
+              <div className="edit-form-group">
+                <label htmlFor="edit-parcel-name">
+                  Parcel Name
+                </label>
+
+                <input
+                  id="edit-parcel-name"
+                  name="parcelName"
+                  type="text"
+                  value={editForm.parcelName}
+                  onChange={handleEditChange}
+                  placeholder="e.g., Artisanal Bread"
+                  required
+                />
+              </div>
+
+              <div className="edit-form-group">
+                <label htmlFor="edit-pickup-location">
+                  Pickup Location
+                </label>
+
+                <input
+                  id="edit-pickup-location"
+                  name="pickupLocation"
+                  type="text"
+                  value={editForm.pickupLocation}
+                  onChange={handleEditChange}
+                  placeholder="Full pickup coordinates"
+                  required
+                />
+              </div>
+
+              <div className="edit-form-group">
+                <label htmlFor="edit-delivery-location">
+                  Destination Address
+                </label>
+
+                <input
+                  id="edit-delivery-location"
+                  name="deliveryLocation"
+                  type="text"
+                  value={editForm.deliveryLocation}
+                  onChange={handleEditChange}
+                  placeholder="Full drop-off coordinates"
+                  required
+                />
+              </div>
+
+              <div className="edit-form-group">
+                <label htmlFor="edit-package-weight">
+                  Package Weight (kg)
+                </label>
+
+                <input
+                  id="edit-package-weight"
+                  name="packageWeightKg"
+                  type="number"
+                  min="0.01"
+                  step="0.01"
+                  value={editForm.packageWeightKg}
+                  onChange={handleEditChange}
+                  required
+                />
+              </div>
+
+              <div className="edit-modal-actions">
+
+                <button
+                  type="button"
+                  className="cancel-edit-button"
+                  onClick={() =>
+                    setEditingId(null)
+                  }
+                >
+                  Cancel
+                </button>
+
+                <button
+                  type="submit"
+                  className="save-edit-button"
+                >
+                  Save Changes
+                </button>
+
+              </div>
+
+            </form>
+
+          </div>
+        </div>
+      )}
 
     </section>
   );

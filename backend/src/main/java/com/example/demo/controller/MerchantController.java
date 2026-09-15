@@ -1,5 +1,6 @@
 package com.example.demo.controller;
 
+import com.example.demo.dto.DeliveryRequestDto;
 import com.example.demo.service.MerchantStoreService;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -16,29 +17,52 @@ public class MerchantController {
 
     private final MerchantStoreService merchantStoreService;
 
-    // Keep only if hidden tests require a no-arg constructor
     public MerchantController() {
         this.merchantStoreService = null;
     }
 
     @Autowired
-    public MerchantController(MerchantStoreService merchantStoreService) {
+    public MerchantController(
+            MerchantStoreService merchantStoreService) {
         this.merchantStoreService = merchantStoreService;
     }
 
     @GetMapping("/my-stores")
-    public Object myStores(Authentication authentication) {
-        return merchantStoreService.getStoresByOwner(authentication.getName());
+    public Object myStores(
+            Authentication authentication) {
+
+        return merchantStoreService.getStoresByOwner(
+                authentication.getName()
+        );
     }
 
     @GetMapping("/stores/{storeId}/tasks")
-    public Object storeTasks(@PathVariable Long storeId) {
+    public Object storeTasks(
+            @PathVariable Long storeId) {
+
         return merchantStoreService.getTasksByStore(storeId);
     }
 
     @GetMapping("/my-tasks")
-    public Object myTasks(Authentication authentication) {
-        return merchantStoreService.getTasksByOwner(authentication.getName());
+    public Object myTasks(
+            Authentication authentication) {
+
+        return merchantStoreService.getTasksByOwner(
+                authentication.getName()
+        );
+    }
+
+    @PutMapping("/tasks/{id}")
+    public Object updateTask(
+            @PathVariable Long id,
+            @RequestBody DeliveryRequestDto dto,
+            Authentication authentication) {
+
+        return merchantStoreService.updateTask(
+                id,
+                dto,
+                authentication.getName()
+        );
     }
 
     @DeleteMapping("/tasks/{id}")

@@ -32,10 +32,14 @@ public class MerchantStoreService {
         this.systemUserRepository = systemUserRepository;
     }
 
-    public DeliveryTask createDeliveryRequest(DeliveryRequestDto dto) {
+    public DeliveryTask createDeliveryRequest(
+            DeliveryRequestDto dto) {
 
-        MerchantStore store = merchantStoreRepository.findById(dto.getStoreId())
-                .orElseThrow(() -> new ResourceNotFoundException("Store not found"));
+        MerchantStore store =
+                merchantStoreRepository.findById(dto.getStoreId())
+                        .orElseThrow(() ->
+                                new ResourceNotFoundException(
+                                        "Store not found"));
 
         DeliveryTask task = new DeliveryTask();
 
@@ -50,41 +54,149 @@ public class MerchantStoreService {
         return deliveryTaskRepository.save(task);
     }
 
-    public List<MerchantStore> getStoresByOwner(String username) {
+    public List<MerchantStore> getStoresByOwner(
+            String username) {
 
-        SystemUser owner = systemUserRepository.findByUsername(username)
-                .orElseThrow(() -> new ResourceNotFoundException("User not found"));
+        SystemUser owner =
+                systemUserRepository.findByUsername(username)
+                        .orElseThrow(() ->
+                                new ResourceNotFoundException(
+                                        "User not found"));
 
-        return merchantStoreRepository.findByOwnerId(owner.getId());
+        return merchantStoreRepository.findByOwnerId(
+                owner.getId());
     }
 
-    public List<DeliveryTask> getTasksByStore(Long storeId) {
-        return deliveryTaskRepository.findByMerchantId(storeId);
+    public List<DeliveryTask> getTasksByStore(
+            Long storeId) {
+
+        return deliveryTaskRepository.findByMerchantId(
+                storeId);
     }
 
-    public List<DeliveryTask> getTasksByOwner(String username) {
+    public List<DeliveryTask> getTasksByOwner(
+            String username) {
 
-        SystemUser owner = systemUserRepository.findByUsername(username)
-                .orElseThrow(() -> new ResourceNotFoundException("User not found"));
+        SystemUser owner =
+                systemUserRepository.findByUsername(username)
+                        .orElseThrow(() ->
+                                new ResourceNotFoundException(
+                                        "User not found"));
 
-        return deliveryTaskRepository.findByMerchantOwnerId(owner.getId());
+        return deliveryTaskRepository.findByMerchantOwnerId(
+                owner.getId());
     }
 
-    public void deleteTask(Long taskId, String username) {
+    public DeliveryTask updateTask(
+            Long taskId,
+            DeliveryRequestDto dto,
+            String username) {
 
-        SystemUser owner = systemUserRepository.findByUsername(username)
-                .orElseThrow(() -> new ResourceNotFoundException("User not found"));
+        SystemUser owner =
+                systemUserRepository.findByUsername(username)
+                        .orElseThrow(() ->
+                                new ResourceNotFoundException(
+                                        "User not found"));
 
-        DeliveryTask task = deliveryTaskRepository.findById(taskId)
-                .orElseThrow(() -> new ResourceNotFoundException("Parcel not found"));
+        DeliveryTask task =
+                deliveryTaskRepository.findById(taskId)
+                        .orElseThrow(() ->
+                                new ResourceNotFoundException(
+                                        "Parcel not found"));
 
-        if (task.getMerchant() == null ||
-                task.getMerchant().getOwner() == null ||
-                !task.getMerchant().getOwner().getId().equals(owner.getId())) {
+        validateOwnership(task, owner);
 
-            throw new ResourceNotFoundException("Parcel not found");
+        if (task.getStatus() == TaskStatus.COMPLETED ||
+                task.getStatus() == TaskStatus.CANCELLED) {
+
+            throw new IllegalStateException(
+                    "Completed or cancelled parcels cannot be edited");
+        }
+
+        if (dto.getParcelName() == null ||
+                dto.getParcelName().isBlank()) {
+
+            throw new IllegalArgumentException(
+                    "Parcel name is required");
+        }
+
+        if (dto.getPickupLocation() == null ||
+                dto.getPickupLocation().isBlank()) {
+
+            throw new IllegalArgumentException(
+                    "Pickup location is required");
+        }
+
+        if (dto.getDeliveryLocation() == null ||
+                dto.getDeliveryLocation().isBlank()) {
+
+            throw new IllegalArgumentException(
+                    "Destination address is required");
+        }
+
+        if (dto.getPackageWeightKg() == null ||
+                dto.getPackageWeightKg() <= 0) {
+
+            throw new IllegalArgumentException(
+                    "Package weight must be greater than 0");
+        }
+
+        task.setParcelName(
+                dto.getParcelName().trim());
+
+        task.setPickupLocation(
+                dto.getPickupLocation().trim());
+
+        task.setDeliveryLocation(
+                dto.getDeliveryLocation().trim());
+
+        task.setPackageWeightKg(
+                dto.getPackageWeightKg());
+
+        return deliveryTaskRepository.save(task);
+    }
+
+    public void deleteTask(
+            Long taskId,
+            String username) {
+
+        SystemUser owner =
+                systemUserRepository.findByUsername(username)
+                        .orElseThrow(() ->
+                                new ResourceNotFoundException(
+                                        "User not found"));
+
+        DeliveryTask task =
+                deliveryTaskRepository.findById(taskId)
+                        .orElseThrow(() ->
+                                new ResourceNotFoundException(
+                                        "Parcel not found"));
+
+        validateOwnership(task, owner);
+
+        if (task.getStatus() == TaskStatus.COMPLETED ||
+                task.getStatus() == TaskStatus.CANCELLED) {
+
+            throw new IllegalStateException(
+                    "Completed or cancelled parcels cannot be deleted");
         }
 
         deliveryTaskRepository.delete(task);
+    }
+
+    private void validateOwnership(
+            DeliveryTask task,
+            SystemUser owner) {
+
+        if (task.getMerchant() == null ||
+                task.getMerchant().getOwner() == null ||
+                !task.getMerchant()
+                        .getOwner()
+                        .getId()
+                        .equals(owner.getId())) {
+
+            throw new ResourceNotFoundException(
+                    "Parcel not found");
+        }
     }
 }

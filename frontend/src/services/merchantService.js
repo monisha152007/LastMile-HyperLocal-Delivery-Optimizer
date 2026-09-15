@@ -26,6 +26,15 @@ const merchantService = {
     return response.data;
   },
 
+  updateTask: async (taskId, data) => {
+    const response = await api.put(
+      `/api/merchants/tasks/${taskId}`,
+      data
+    );
+
+    return response.data;
+  },
+
   deleteTask: async (taskId) => {
     const response = await api.delete(
       `/api/merchants/tasks/${taskId}`
